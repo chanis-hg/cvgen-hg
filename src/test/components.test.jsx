@@ -162,12 +162,12 @@ describe("Editor", () => {
     await user.type(screen.getByLabelText(/E-mail/), "pas-un-email");
     await user.click(screen.getByRole("button", { name: /Continuer/ }));
     expect(screen.getByText("Adresse e-mail non valide.")).toBeInTheDocument;
-    expect(screen.queryByRole("heading", { name: "Profil", level: 1 })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Formation et expériences", level: 1 })).toBeNull();
 
     await user.clear(screen.getByLabelText(/E-mail/));
     await user.type(screen.getByLabelText(/E-mail/), "a@b.cc");
     await user.click(screen.getByRole("button", { name: /Continuer/ }));
-    expect(await screen.findByRole("heading", { name: "Profil", level: 1 })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Formation et expériences", level: 1 })).toBeTruthy();
   });
 
   it("updates the preview as the user types", async () => {
@@ -202,12 +202,12 @@ describe("list editing (education step)", () => {
       "cvgen:v2",
       JSON.stringify({
         data: {},
-        settings: { step: 2, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
       }),
     );
     const user = userEvent.setup();
     openEditor();
-    await screen.findByRole("heading", { name: "Formation", level: 1 });
+    await screen.findByRole("heading", { name: "Formation et expériences", level: 1 });
     return user;
   }
 
@@ -262,7 +262,7 @@ describe("writing assistant", () => {
       "cvgen:v2",
       JSON.stringify({
         data: { summary: "Je suis bon en React." },
-        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+        settings: { step: 0, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
       }),
     );
     const user = userEvent.setup();
@@ -278,7 +278,7 @@ describe("writing assistant", () => {
       "cvgen:v2",
       JSON.stringify({
         data: {},
-        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+        settings: { step: 0, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
       }),
     );
     const user = userEvent.setup();
@@ -296,7 +296,7 @@ describe("writing assistant", () => {
       "cvgen:v2",
       JSON.stringify({
         data: { summary: "Bonjour" },
-        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+        settings: { step: 0, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
       }),
     );
     const user = userEvent.setup();
@@ -314,7 +314,7 @@ describe("date fields", () => {
       "cvgen:v2",
       JSON.stringify({
         data: {},
-        settings: { step: 2, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
       }),
     );
     const user = userEvent.setup();
@@ -334,7 +334,7 @@ describe("date fields", () => {
       "cvgen:v2",
       JSON.stringify({
         data: { education: [{ id: "e", school: "IFRI", startDate: "09/2024", endDate: "" }] },
-        settings: { step: 2, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
       }),
     );
     const user = userEvent.setup();
@@ -349,7 +349,7 @@ describe("date fields", () => {
       "cvgen:v2",
       JSON.stringify({
         data: { education: [{ id: "e", school: "IFRI", startDate: "rentrée 2024", endDate: "" }] },
-        settings: { step: 2, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
       }),
     );
     const user = userEvent.setup();
@@ -410,6 +410,26 @@ describe("routing", () => {
     expect(await screen.findByRole("button", { name: "Effacer mon CV" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Enregistrer une copie" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Copie de sauvegarde et effacement" })).toBeNull();
+  });
+
+  it("opens the privacy page from the footer and in both languages", () => {
+    window.location.hash = "";
+    render(<App />);
+    fireEvent.click(within(screen.getByRole("contentinfo")).getByRole("button", { name: "Confidentialité" }));
+    expect(window.location.hash).toBe("#/privacy");
+  });
+
+  it("shows the privacy page with the same sections in French and English", async () => {
+    const { PRIVACY } = await import("../data/privacy");
+    expect(PRIVACY.en.sections.map((s) => s.items.length)).toEqual(
+      PRIVACY.fr.sections.map((s) => s.items.length),
+    );
+    expect(PRIVACY.en.sections.map((s) => Boolean(s.links))).toEqual(
+      PRIVACY.fr.sections.map((s) => Boolean(s.links)),
+    );
+    window.location.hash = "#/privacy";
+    render(<App />);
+    expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Confidentialité");
   });
 
   it("puts the language switch in the header, not the footer", () => {

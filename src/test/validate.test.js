@@ -190,8 +190,10 @@ describe("missingImportant", () => {
 
   it("points each gap at the step that fixes it", () => {
     expect(stepForCheck("email")).toBe(0);
-    expect(stepForCheck("education")).toBe(2);
-    expect(stepForCheck("experience")).toBe(3);
+    expect(stepForCheck("summary")).toBe(0);
+    expect(stepForCheck("education")).toBe(1);
+    expect(stepForCheck("experience")).toBe(1);
+    expect(stepForCheck("skills")).toBe(2);
     expect(stepForCheck("inconnu")).toBe(0);
   });
 });

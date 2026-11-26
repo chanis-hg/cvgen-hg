@@ -45,4 +45,29 @@ describe("buildSummaries", () => {
     const v = buildSummaries({ ...input, field: "", domain: "", strength: "" }, "fr");
     v.forEach((text) => expect(text).not.toMatch(/\s{2,}| ,| \./));
   });
+  it("writes correct French without gendered forms for a student", () => {
+    const v = buildSummaries(input, "fr");
+    v.forEach((text) => {
+      expect(text).not.toMatch(/\(e\)|de un |de une /);
+    });
+    expect(v[0]).toContain("je recherche un stage en développement web");
+  });
+  it("lowers the first letter of the target field and cleans the strength", () => {
+    const v = buildSummaries(
+      { ...input, domain: "Développement Full-Stack", strength: "Facilité d'apprentissage." },
+      "fr",
+    );
+    expect(v[0]).toContain("en développement Full-Stack");
+    expect(v[0]).toContain("Mes atouts : facilité d'apprentissage.");
+    expect(v[0]).not.toContain("..");
+  });
+  it("keeps an acronym as typed", () => {
+    expect(buildSummaries({ ...input, domain: "IA" }, "fr")[0]).toContain("en IA");
+  });
+  it("writes the whole sentence in English when the CV is in English", () => {
+    buildSummaries(input, "en").forEach((text) => {
+      expect(text).not.toMatch(/Actuellement|je |stage|Mes atouts/);
+      expect(text).toContain("My strengths: rigueur.");
+    });
+  });
 });

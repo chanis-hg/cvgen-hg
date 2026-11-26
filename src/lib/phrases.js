@@ -56,67 +56,79 @@ export function applyFormula(text, suggestion) {
 }
 
 const FR_LEVELS = {
-  l3: "Étudiant(e) en Licence 3",
-  l2: "Étudiant(e) en Licence 2",
-  l1: "Étudiant(e) en Licence 1",
-  master: "Étudiant(e) en Master",
-  graduate: "Jeune diplômé(e)",
-  worker: "Professionnel(le)",
+  l3: { who: "Actuellement en Licence 3", join: " " },
+  l2: { who: "Actuellement en Licence 2", join: " " },
+  l1: { who: "Actuellement en Licence 1", join: " " },
+  master: { who: "Actuellement en Master", join: " " },
+  graduate: { who: "Récemment diplômé(e)", join: " en " },
+  worker: { who: "Professionnel(le)", join: " en " },
 };
 
 const EN_LEVELS = {
-  l3: "Third-year undergraduate student",
-  l2: "Second-year undergraduate student",
-  l1: "First-year undergraduate student",
-  master: "Master's student",
-  graduate: "Recent graduate",
-  worker: "Professional",
+  l3: { who: "Third-year undergraduate student", join: " in " },
+  l2: { who: "Second-year undergraduate student", join: " in " },
+  l1: { who: "First-year undergraduate student", join: " in " },
+  master: { who: "Master's student", join: " in " },
+  graduate: { who: "Recent graduate", join: " in " },
+  worker: { who: "Professional", join: " in " },
 };
 
 const FR_GOALS = {
-  internship: "un stage",
-  job: "un premier emploi",
-  alternance: "une alternance",
-  freelance: "des missions en freelance",
+  internship: { a: "un stage", of: "d'effectuer un stage" },
+  job: { a: "un premier emploi", of: "de débuter ma carrière" },
+  alternance: { a: "une alternance", of: "d'effectuer une alternance" },
+  freelance: { a: "des missions en freelance", of: "de réaliser des missions en freelance" },
 };
 
 const EN_GOALS = {
-  internship: "an internship",
-  job: "an entry-level job",
-  alternance: "a work-study placement",
-  freelance: "freelance assignments",
+  internship: { a: "an internship", of: "complete an internship" },
+  job: { a: "an entry-level position", of: "start my career" },
+  alternance: { a: "a work-study placement", of: "complete a work-study placement" },
+  freelance: { a: "freelance assignments", of: "deliver freelance assignments" },
 };
 
 export const LEVEL_KEYS = Object.keys(FR_LEVELS);
 export const GOAL_KEYS = Object.keys(FR_GOALS);
 
+function clean(text) {
+  return text
+    .replace(/\s+/g, " ")
+    .replace(/[\s.,;:]+$/, "")
+    .trim();
+}
+
+// "Développement Full-Stack" -> "développement Full-Stack", but "IA" stays "IA"
+function lowerFirst(text) {
+  return /^\p{Lu}\p{Ll}/u.test(text) ? text[0].toLowerCase() + text.slice(1) : text;
+}
+
 export function buildSummaries({ level, field, goal, domain, strength }, lang = "fr") {
   const fr = lang !== "en";
   const levels = fr ? FR_LEVELS : EN_LEVELS;
   const goals = fr ? FR_GOALS : EN_GOALS;
-  const who = levels[level] || levels.l3;
+  const lv = levels[level] || levels.l3;
   const wants = goals[goal] || goals.internship;
-  const f = field.trim();
-  const d = domain.trim();
-  const s = strength.trim();
+  const f = clean(field);
+  const adapt = fr ? lowerFirst : (text) => text;
+  const d = adapt(clean(domain));
+  const s = adapt(clean(strength));
+  const who = f ? `${lv.who}${lv.join}${f}` : lv.who;
 
   if (fr) {
-    const base = f ? `${who} en ${f}` : who;
-    const target = d ? `à la recherche de ${wants} en ${d}` : `à la recherche de ${wants}`;
-    const asset = s ? ` Je mets à votre service ${s}.` : "";
+    const inD = d ? ` en ${d}` : "";
+    const asset = s ? ` Mes atouts : ${s}.` : "";
     return [
-      `${base}, ${target}.${asset}`,
-      `${base} motivé(e) et rigoureux(se), je recherche ${wants}${d ? ` dans le domaine ${d}` : ""} afin de mettre en pratique mes acquis.${asset}`,
-      `${base}. Je souhaite rejoindre une équipe${d ? ` ${d}` : ""} pour ${wants.replace(/^un |^une |^des /, "")} et contribuer concrètement aux projets.${asset}`,
+      `${who}, je recherche ${wants.a}${inD} afin de mettre en pratique mes connaissances dans un cadre professionnel.${asset}`,
+      `${who}, je souhaite mettre mes compétences${inD} au service d'une équipe afin ${wants.of} et de contribuer concrètement à ses projets.${asset}`,
+      `${who}, avec l'envie d'apprendre et de progresser au contact de professionnels, je recherche ${wants.a}${inD}.${asset}`,
     ].map(tidy);
   }
-  const base = f ? `${who} in ${f}` : who;
-  const target = d ? `looking for ${wants} in ${d}` : `looking for ${wants}`;
-  const asset = s ? ` I bring ${s}.` : "";
+  const inD = d ? ` in ${d}` : "";
+  const asset = s ? ` My strengths: ${s}.` : "";
   return [
-    `${base}, ${target}.${asset}`,
-    `${base}, motivated and rigorous, seeking ${wants}${d ? ` in ${d}` : ""} to apply what I have learned.${asset}`,
-    `${base}. I want to join a team${d ? ` in ${d}` : ""} and contribute to real projects.${asset}`,
+    `${who}, seeking ${wants.a}${inD} to apply my knowledge in a professional setting.${asset}`,
+    `${who}, eager to join a team${inD} in order to ${wants.of} and contribute meaningfully to its projects.${asset}`,
+    `${who}. Eager to learn and grow alongside experienced professionals, I am looking for ${wants.a}${inD}.${asset}`,
   ].map(tidy);
 }
 

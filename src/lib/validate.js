@@ -136,10 +136,10 @@ const CHECK_STEP = {
   title: 0,
   email: 0,
   phone: 0,
-  summary: 1,
-  education: 2,
-  experience: 3,
-  skills: 4,
+  summary: 0,
+  education: 1,
+  experience: 1,
+  skills: 2,
 };
 
 export function missingImportant(checks) {

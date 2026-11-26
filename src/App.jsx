@@ -8,8 +8,9 @@ import { SAMPLE_ACCENTS, SAMPLE_LAYOUTS, SAMPLE_SKILL_STYLES, SAMPLE_TITLE_STYLE
 
 const Editor = lazy(() => import("./editor/Editor"));
 const TemplatePicker = lazy(() => import("./components/TemplatePicker"));
+const Privacy = lazy(() => import("./components/Privacy"));
 
-const ROUTES = ["home", "models", "editor"];
+const ROUTES = ["home", "models", "editor", "privacy"];
 
 function readRoute() {
   const name = window.location.hash.replace(/^#\/?/, "");
@@ -85,6 +86,15 @@ export default function App() {
         navigate={navigate}
         hasSaved={cv.hasSaved}
         region={settings.region}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
+  } else if (route === "privacy") {
+    view = (
+      <Privacy
+        navigate={navigate}
+        onLang={(l) => patchSettings({ lang: l })}
         theme={theme}
         onToggleTheme={toggleTheme}
       />

@@ -42,7 +42,10 @@ export default function GrammarCheck({ text, textLang, onApply }) {
               <a href="https://languagetool.org" target="_blank" rel="noreferrer">
                 languagetool.org
               </a>
-              .
+              .{" "}
+              <a href="#/privacy" target="_blank" rel="noreferrer">
+                {t("assist.privacyLink")}
+              </a>
             </span>
           </p>
           <div className={styles.actions}>

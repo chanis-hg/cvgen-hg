@@ -88,6 +88,7 @@ export default {
   "cta.title": "Ready to create your resume?",
   "cta.text": "Six guided steps. No sign-up.",
   "footer.madeBy": "Made by",
+  "footer.privacy": "Privacy",
   "footer.portfolio": "See my portfolio",
   "footer.feedback": "Feedback? Write on WhatsApp",
 
@@ -198,8 +199,10 @@ export default {
   "editor.checksCount": "{ok} criteria out of {total}",
   "editor.preview": "Resume preview",
 
+  "step.about": "Identity and summary",
+  "step.background": "Education and experience",
   "step.identity": "Identity",
-  "step.profile": "Profile",
+  "step.profile": "Summary",
   "step.education": "Education",
   "step.experience": "Experience",
   "step.skills": "Skills",
@@ -371,7 +374,7 @@ export default {
   "assist.spell": "Your browser's spell checker underlines mistakes in this field.",
   "assist.grammar": "Check grammar (optional)",
   "assist.grammarWarn":
-    'This text will be sent to LanguageTool (languagetool.org), a free external service, only if you click "Check". Do not use it for sensitive information.',
+    'This text will be sent to LanguageTool (languagetool.org), a free external service, only if you click "Check". We do not control what this service keeps: do not use it for sensitive information.',
   "assist.grammarRun": "Check",
   "assist.grammarNone": "No mistakes found.",
   "assist.grammarRate": "Service limit reached: try again in a minute.",
@@ -379,6 +382,7 @@ export default {
   "assist.grammarLong": "Text too long to check.",
   "assist.grammarBusy": "Checking",
   "assist.grammarBy": "Service provided by",
+  "assist.privacyLink": "Privacy details",
 
   "check.name": "First and last name filled in",
   "check.title": "Target position filled in",

@@ -16,7 +16,7 @@ import {
 } from "../data/samples";
 import styles from "./Landing.module.css";
 
-function LangToggle({ lang, onChange, label }) {
+export function LangToggle({ lang, onChange, label }) {
   return (
     <div className={styles.segment} role="group" aria-label={label}>
       {["fr", "en"].map((l) => (
@@ -234,6 +234,9 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
               {t("footer.portfolio")}
             </LinkButton>
           </p>
+          <Button variant="ghost" size="small" onClick={() => navigate("privacy")}>
+            {t("footer.privacy")}
+          </Button>
           {WHATSAPP_URL && (
             <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
               {t("footer.feedback")}

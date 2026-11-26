@@ -15,7 +15,7 @@ import InAppNotice from "./InAppNotice";
 import { EducationStep, ExperienceStep, FinishStep, IdentityStep, ProfileStep, SkillsStep } from "./Steps";
 import styles from "./Editor.module.css";
 
-const STEP_KEYS = ["identity", "profile", "education", "experience", "skills", "finish"];
+const STEP_KEYS = ["about", "background", "skills", "finish"];
 const PAGE_CONTENT_PX = 1017;
 const PAGE_PADDING_PX = 53;
 
@@ -174,22 +174,28 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
 
   const stepContent = () => {
     switch (STEP_KEYS[step]) {
-      case "identity":
+      case "about":
         return (
-          <IdentityStep
-            data={data}
-            setField={setField}
-            region={settings.region}
-            showErrors={showErrors}
-            textLang={textLang}
-          />
+          <div className={styles.stack}>
+            <h3 className={styles.subTitle}>{t("step.identity")}</h3>
+            <IdentityStep
+              data={data}
+              setField={setField}
+              region={settings.region}
+              showErrors={showErrors}
+              textLang={textLang}
+            />
+            <h3 className={styles.subTitle}>{t("step.profile")}</h3>
+            <ProfileStep data={data} setField={setField} textLang={textLang} />
+          </div>
         );
-      case "profile":
-        return <ProfileStep data={data} setField={setField} textLang={textLang} />;
-      case "education":
-        return <EducationStep data={data} setField={setField} textLang={textLang} />;
-      case "experience":
-        return <ExperienceStep data={data} setField={setField} textLang={textLang} />;
+      case "background":
+        return (
+          <div className={styles.stack}>
+            <EducationStep data={data} setField={setField} textLang={textLang} />
+            <ExperienceStep data={data} setField={setField} textLang={textLang} />
+          </div>
+        );
       case "skills":
         return <SkillsStep data={data} setField={setField} textLang={textLang} />;
       default:
@@ -512,8 +518,6 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
                     accent={settings.accent}
                     density={settings.density}
                     layout={settings.layout}
-                    titleStyle={settings.titleStyle}
-                    skillStyle={settings.skillStyle}
                     titleStyle={settings.titleStyle}
                     skillStyle={settings.skillStyle}
                   />

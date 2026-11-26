@@ -233,7 +233,7 @@ export function normalizeSettings(raw) {
   if (LAYOUT_IDS.includes(raw.layout)) s.layout = raw.layout;
   if (TITLE_STYLES.includes(raw.titleStyle)) s.titleStyle = raw.titleStyle;
   if (SKILL_STYLES.includes(raw.skillStyle)) s.skillStyle = raw.skillStyle;
-  if (Number.isInteger(raw.step) && raw.step >= 0 && raw.step <= 5) s.step = raw.step;
+  if (Number.isInteger(raw.step) && raw.step >= 0 && raw.step <= 5) s.step = Math.min(raw.step, 3);
   return s;
 }
 

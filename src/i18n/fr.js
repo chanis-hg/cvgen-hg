@@ -91,6 +91,7 @@ export default {
   "cta.title": "Prêt à créer votre CV ?",
   "cta.text": "Six étapes guidées. Aucune inscription.",
   "footer.madeBy": "Fait par",
+  "footer.privacy": "Confidentialité",
   "footer.portfolio": "Voir mon portfolio",
   "footer.feedback": "Un retour ? Écrivez sur WhatsApp",
 
@@ -203,8 +204,10 @@ export default {
   "editor.checksCount": "{ok} critères sur {total}",
   "editor.preview": "Aperçu du CV",
 
+  "step.about": "Identité et accroche",
+  "step.background": "Formation et expériences",
   "step.identity": "Identité",
-  "step.profile": "Profil",
+  "step.profile": "Accroche",
   "step.education": "Formation",
   "step.experience": "Expériences",
   "step.skills": "Compétences",
@@ -390,7 +393,7 @@ export default {
   "assist.spell": "Le correcteur orthographique de votre navigateur souligne les fautes dans ce champ.",
   "assist.grammar": "Vérifier la grammaire (optionnel)",
   "assist.grammarWarn":
-    "Ce texte sera envoyé à LanguageTool (languagetool.org), un service externe gratuit, uniquement si vous cliquez sur « Vérifier ». Ne l'utilisez pas pour des informations sensibles.",
+    "Ce texte sera envoyé à LanguageTool (languagetool.org), un service externe gratuit, uniquement si vous cliquez sur « Vérifier ». Nous ne contrôlons pas ce que ce service en conserve : ne l'utilisez pas pour des informations sensibles.",
   "assist.grammarRun": "Vérifier",
   "assist.grammarNone": "Aucune erreur détectée.",
   "assist.grammarRate": "Limite du service atteinte : réessayez dans une minute.",
@@ -398,6 +401,7 @@ export default {
   "assist.grammarLong": "Texte trop long pour la vérification.",
   "assist.grammarBusy": "Vérification en cours",
   "assist.grammarBy": "Service fourni par",
+  "assist.privacyLink": "Détails sur la confidentialité",
 
   "check.name": "Prénoms et nom renseignés",
   "check.title": "Poste visé renseigné",

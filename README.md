@@ -47,7 +47,7 @@ Un modèle est une simple configuration (ordre des sections, une ou deux colonne
 
 ## Variables d'environnement (facultatives)
 
-- `VITE_PORTFOLIO_URL` : lien du pied de page (par défaut gaiuschanis.netlify.app)
+- `VITE_PORTFOLIO_URL` : lien du pied de page (par défaut gaiuschanis.vercel.app)
 - `VITE_WHATSAPP_URL` : active le lien de retour d'avis par WhatsApp
 
 ## Couleur
@@ -93,4 +93,4 @@ blanc. Pas de vert : « fait » est discret, seul « à faire » ressort.
 
 Code : voir le dépôt. Polices : SIL OFL 1.1 (textes dans `src/assets/fonts` et dans le paquet @fontsource).
 
-Fait par [Gaïus Chanis HONTONWAKOU](https://gaiuschanis.netlify.app)
+Fait par [Gaïus Chanis HONTONWAKOU](https://gaiuschanis.vercel.app)
