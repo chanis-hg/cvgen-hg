@@ -122,6 +122,9 @@ describe("pdfFileName", () => {
   it("builds CV_Prenom_Nom without accents or spaces", () => {
     expect(pdfFileName({ firstName: "Aïcha Marie", lastName: "DOSSOU" })).toBe("CV_Aicha-Marie_DOSSOU");
   });
+  it("uses Resume in English", () => {
+    expect(pdfFileName({ firstName: "Aïcha", lastName: "DOSSOU" }, "en")).toBe("Resume_Aicha_DOSSOU");
+  });
   it("falls back to CV when empty", () => {
     expect(pdfFileName({ firstName: "", lastName: "" })).toBe("CV");
   });

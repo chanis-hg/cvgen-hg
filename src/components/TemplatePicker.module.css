@@ -128,7 +128,22 @@
 /* the sheet is drawn on white, so it needs its own edge against the card */
 .preview {
   display: block;
+  position: relative;
   border-bottom: 1px solid var(--border);
+}
+.sampleBadge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  padding: 3px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 .card:hover {
   transform: translate3d(0, -2px, 0);
@@ -338,6 +353,7 @@
   padding: 18px;
 }
 .sheetPage {
+  position: relative;
   flex: 1 1 320px;
   min-width: 0;
   border: 1px solid var(--border);

@@ -30,6 +30,10 @@ export const EMPTY_DATA = {
   languages: [],
 };
 
+export function hasContent(data) {
+  return Object.values(data).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v)));
+}
+
 /**
  * Accents a CV can be printed in.
  *
@@ -275,7 +279,7 @@ export function importJson(text) {
   return { data: sanitizeData(raw.data, true), settings: normalizeSettings(raw.settings) };
 }
 
-export function pdfFileName(data) {
+export function pdfFileName(data, cvLang = "fr") {
   const clean = (v) =>
     v
       .normalize("NFD")
@@ -283,5 +287,5 @@ export function pdfFileName(data) {
       .replace(/[^A-Za-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "");
   const parts = [clean(data.firstName), clean(data.lastName)].filter(Boolean);
-  return ["CV", ...parts].join("_");
+  return [cvLang === "en" ? "Resume" : "CV", ...parts].join("_");
 }

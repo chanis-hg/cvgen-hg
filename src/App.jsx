@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
-import { I18nProvider } from "./i18n";
+import { I18nProvider, translate } from "./i18n";
 import { useCV } from "./editor/useCV";
 import Landing from "./components/Landing";
 import { useTheme } from "./theme";
@@ -39,6 +39,10 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = settings.lang;
+    document.title = translate(settings.lang, "meta.title");
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", translate(settings.lang, "meta.description"));
   }, [settings.lang]);
 
   // Picking a model brings its layout with it, otherwise someone who chose
@@ -58,6 +62,7 @@ export default function App() {
       settings: {
         ...settings,
         template: id,
+        cvLang: settings.lang,
         layout: SAMPLE_LAYOUTS[id] ?? getTemplate(id).defaultLayout,
         accent: SAMPLE_ACCENTS[id] ?? settings.accent,
         titleStyle: SAMPLE_TITLE_STYLES[id] ?? settings.titleStyle,
@@ -80,7 +85,6 @@ export default function App() {
         navigate={navigate}
         hasSaved={cv.hasSaved}
         region={settings.region}
-        cvLang={settings.cvLang}
         theme={theme}
         onToggleTheme={toggleTheme}
       />

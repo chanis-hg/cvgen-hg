@@ -18,6 +18,13 @@ describe("useCV saving", () => {
     expect(result.current.hasSaved).toBe(false);
   });
 
+  it("does not count a language change on an empty CV as a saved CV", () => {
+    const { result } = renderHook(() => useCV());
+    act(() => result.current.patchSettings({ lang: "en" }));
+    act(() => vi.advanceTimersByTime(350));
+    expect(result.current.hasSaved).toBe(false);
+  });
+
   it("shows saving first, then saved once the write succeeded", () => {
     const { result } = renderHook(() => useCV());
     act(() => result.current.setField("firstName", "Aïcha"));

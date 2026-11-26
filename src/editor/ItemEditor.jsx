@@ -125,7 +125,7 @@ export default function ItemEditor({
     // Un champ ne reçoit de liste que s'il la déclare lui-même. Se fier au
     // nom de la clé mélangerait les rubriques : « name » désigne aussi bien
     // une certification qu'un projet ou une langue.
-    const list = f.suggest ? suggestionsFor(f.suggest) : null;
+    const list = f.suggest ? suggestionsFor(f.suggest, textLang) : null;
     if (list) {
       return (
         <Suggest

@@ -74,6 +74,7 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
           </button>
         </nav>
         <div className={styles.headerRight}>
+          <LangToggle lang={lang} onChange={onLang} label={t("nav.uiLang")} />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <Button variant="accent" onClick={start} className={styles.headerCta}>
             {cta}
@@ -108,10 +109,10 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
                 persuasive thing on the page is the thing being sold */}
               <div className={styles.heroSheet}>
                 <SheetPreview
-                  data={normalizeData(sampleFor("stage"))}
+                  data={normalizeData(sampleFor("stage", lang))}
                   templateId="stage"
                   region="benin"
-                  cvLang="fr"
+                  cvLang={lang}
                   accent={SAMPLE_ACCENTS.stage}
                   layout={SAMPLE_LAYOUTS.stage}
                   titleStyle={SAMPLE_TITLE_STYLES.stage}
@@ -154,10 +155,10 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
               <li key={id} className={styles.shelfItem}>
                 <div className={styles.thumbBox}>
                   <SheetPreview
-                    data={normalizeData(sampleFor(id))}
+                    data={normalizeData(sampleFor(id, lang))}
                     templateId={id}
                     region="benin"
-                    cvLang="fr"
+                    cvLang={lang}
                     accent={SAMPLE_ACCENTS[id]}
                     layout={SAMPLE_LAYOUTS[id]}
                     titleStyle={SAMPLE_TITLE_STYLES[id]}
@@ -224,10 +225,6 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
               <span className={styles.logoText}>{t("app.name")}</span>
             </span>
             <p className={styles.footerLine}>{t("footer.pitch")}</p>
-          </div>
-          <div className={styles.footerLang}>
-            <span className={styles.footerLabel}>{t("nav.uiLang")}</span>
-            <LangToggle lang={lang} onChange={onLang} label={t("nav.uiLang")} />
           </div>
         </div>
         <div className={styles.footerBottom}>

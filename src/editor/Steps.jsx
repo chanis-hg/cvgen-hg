@@ -22,7 +22,7 @@ function errorText(t, code, invalidKey) {
   return t(code === "required" ? ERROR_KEYS.required : invalidKey);
 }
 
-export function IdentityStep({ data, setField, region, showErrors }) {
+export function IdentityStep({ data, setField, region, showErrors, textLang }) {
   const { t } = useI18n();
   const errors = showErrors ? validateIdentity(data) : {};
   const field = (key, extra = {}) => ({
@@ -54,7 +54,7 @@ export function IdentityStep({ data, setField, region, showErrors }) {
         label={t("field.jobTitle")}
         hint={t("field.jobTitle.hint")}
         placeholder={t("field.jobTitle.ph")}
-        options={suggestionsFor("jobTitle")}
+        options={suggestionsFor("jobTitle", textLang)}
         value={data.jobTitle}
         onChange={(v) => setField("jobTitle", v)}
         error={errorText(t, errors.jobTitle)}
@@ -62,6 +62,7 @@ export function IdentityStep({ data, setField, region, showErrors }) {
       <TextField
         label={t("field.email")}
         hint={t("field.email.hint")}
+        placeholder={t("field.email.ph")}
         type="email"
         inputMode="email"
         autoComplete="email"
@@ -335,7 +336,7 @@ export function SkillsStep({ data, setField, textLang }) {
   return (
     <div className={styles.stack}>
       <h3 className={styles.subTitle}>{t("skills.title")}</h3>
-      <SkillsEditor skills={data.skills} onChange={(v) => setField("skills", v)} />
+      <SkillsEditor skills={data.skills} onChange={(v) => setField("skills", v)} lang={textLang} />
       <h3 className={styles.subTitle}>{t("lang.title")}</h3>
       <ItemEditor
         items={data.languages}
@@ -374,7 +375,7 @@ export function FinishStep({ data, settings, checks, onImport, onReset, onDownlo
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "cv-donnees.json";
+    a.download = t("finish.exportFile");
     a.click();
     URL.revokeObjectURL(url);
   };

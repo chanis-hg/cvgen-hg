@@ -1,5 +1,8 @@
 export default {
   "app.name": "Wura",
+  "meta.title": "Wura — Ton parcours, ton atout",
+  "meta.description":
+    "Wura : créez un CV clair en quelques minutes : cinq modèles, mode Bénin ou International, PDF A4 avec texte réel. Gratuit, sans compte.",
   "editor.accent": "Couleur",
   "editor.density": "Densité",
   "editor.density.compact": "Compact",
@@ -91,7 +94,7 @@ export default {
   "footer.portfolio": "Voir mon portfolio",
   "footer.feedback": "Un retour ? Écrivez sur WhatsApp",
 
-  "models.eyebrow": "Étape 0 · Choisir un modèle",
+  "models.eyebrow": "Choisir un modèle",
   "models.title": "Quel est votre point de départ ?",
   "models.text":
     "Chaque modèle place en premier ce que le recruteur cherche dans votre situation. Le CV vu à l'écran est exactement celui du PDF, et vous pouvez changer de modèle sans rien perdre.",
@@ -114,6 +117,7 @@ export default {
   "models.useEmpty": "Prendre le modèle vide",
   "models.close": "Fermer l'aperçu",
   "models.cancel": "Annuler",
+  "models.sampleTag": "Exemple fictif",
   "models.sampleNote":
     "Les informations affichées sont fictives. En partant de cet exemple, vous récupérez la mise en page et le texte, que vous remplacez ensuite par le vôtre.",
   "models.replaceWarn":
@@ -218,6 +222,7 @@ export default {
   "field.email.hint": "Une adresse sérieuse, de préférence prenom.nom.",
   "field.phone": "Téléphone",
   "field.phone.ph": "+229 01 00 00 00 00",
+  "field.email.ph": "aicha.dossou@email.com",
   "field.location": "Ville",
   "field.location.ph": "Cotonou, Bénin",
   "field.linkedin": "LinkedIn",
@@ -412,15 +417,18 @@ export default {
     "Dernière ligne droite : corrigez ce que la vérification signale ci-dessous, relisez l'aperçu, puis téléchargez le PDF.",
   "finish.data": "Vos données",
   "finish.dataText":
-    "Elles restent sur cet appareil. Exportez-les en fichier pour les garder ou les transférer.",
-  "finish.export": "Exporter mes données",
-  "finish.import": "Importer un fichier",
+    "Votre CV est enregistré dans ce navigateur, sur cet appareil. Si vous videz les données du navigateur ou changez d'appareil, il disparaît : enregistrez une copie dans un fichier pour le garder. Sur un appareil partagé, effacez votre CV quand vous avez fini.",
+  "finish.exportFile": "wura-sauvegarde.json",
+  "editor.dataLink": "Copie de sauvegarde et effacement",
+  "finish.export": "Enregistrer une copie",
+  "finish.import": "Restaurer une copie",
   "finish.importError": "Fichier non reconnu ou trop volumineux. Votre CV actuel n'a pas été modifié.",
-  "finish.importOk": "Données importées.",
-  "finish.reset": "Tout effacer",
-  "finish.resetConfirm": "Effacer toutes les données de ce CV ? Cette action est définitive.",
-  "finish.resetYes": "Oui, tout effacer",
-  "finish.resetDone": "Données effacées.",
+  "finish.importOk": "Copie restaurée.",
+  "finish.reset": "Effacer mon CV",
+  "finish.resetConfirm":
+    "Effacer ce CV de cet appareil ? Enregistrez d'abord une copie si vous voulez le garder : cette action est définitive.",
+  "finish.resetYes": "Oui, effacer mon CV",
+  "finish.resetDone": "Votre CV a été effacé de cet appareil.",
   "finish.allOk": "Tout est en ordre, votre CV est prêt.",
   "finish.todoCount": "{n} point(s) à revoir avant d'envoyer :",
   "finish.backToSteps": "Revenir aux étapes",

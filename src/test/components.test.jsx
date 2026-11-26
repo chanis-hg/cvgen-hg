@@ -394,6 +394,36 @@ describe("routing", () => {
     expect(await screen.findByLabelText(/Prénoms/)).toHaveValue("Serge");
   });
 
+  it("labels every example in the gallery as fictional", async () => {
+    window.location.hash = "#/models";
+    render(<App />);
+    const grid = await screen.findByRole("list", { name: "Modèles de CV" });
+    expect(within(grid).getAllByText("Exemple fictif")).toHaveLength(
+      within(grid).getAllByRole("listitem").length,
+    );
+  });
+
+  it("links from any step to the backup and erase options on the last step", async () => {
+    window.location.hash = "#/editor";
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: "Copie de sauvegarde et effacement" }));
+    expect(await screen.findByRole("button", { name: "Effacer mon CV" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Enregistrer une copie" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Copie de sauvegarde et effacement" })).toBeNull();
+  });
+
+  it("puts the language switch in the header, not the footer", () => {
+    window.location.hash = "";
+    render(<App />);
+    const group = screen.getByRole("group", { name: "Langue de l'interface" });
+    expect(within(screen.getByRole("banner")).getByRole("group", { name: "Langue de l'interface" })).toBe(
+      group,
+    );
+    expect(
+      within(screen.getByRole("contentinfo")).queryByRole("group", { name: "Langue de l'interface" }),
+    ).toBeNull();
+  });
+
   it("switches the interface language", async () => {
     window.location.hash = "";
     render(<App />);

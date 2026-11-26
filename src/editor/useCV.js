@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EMPTY_DATA, clearState, defaultSettings, loadState, normalizeData, saveState } from "../data/model";
+import {
+  EMPTY_DATA,
+  clearState,
+  defaultSettings,
+  hasContent,
+  loadState,
+  normalizeData,
+  saveState,
+} from "../data/model";
 
 const SAVE_DELAY = 350;
 
@@ -9,7 +17,7 @@ export function useCV() {
   const [data, setData] = useState(initial.current?.data ?? EMPTY_DATA);
   const [settings, setSettings] = useState(() => initial.current?.settings ?? defaultSettings());
   const [saveStatus, setSaveStatus] = useState(initial.current ? "saved" : "idle");
-  const [hasSaved, setHasSaved] = useState(Boolean(initial.current));
+  const [hasSaved, setHasSaved] = useState(Boolean(initial.current && hasContent(initial.current.data)));
   const timer = useRef(0);
   const pending = useRef(null);
   const afterReset = useRef(null);
@@ -22,7 +30,7 @@ export function useCV() {
     pending.current = null;
     const ok = saveState(nextData, nextSettings);
     setSaveStatus(ok ? "saved" : "error");
-    if (ok) setHasSaved(true);
+    if (ok) setHasSaved(hasContent(nextData));
   }, []);
 
   useEffect(() => {

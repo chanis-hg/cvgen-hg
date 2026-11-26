@@ -57,9 +57,9 @@ export function measureFill(sheet) {
 
 const SAVE_TEXTS = { saving: "editor.saving", saved: "editor.saved", error: "editor.notSaved" };
 
-export function printCV(data) {
+export function printCV(data, cvLang) {
   const previous = document.title;
-  document.title = pdfFileName(data);
+  document.title = pdfFileName(data, cvLang);
   const restore = () => {
     document.title = previous;
     window.removeEventListener("afterprint", restore);
@@ -156,12 +156,12 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
       setMissing(gaps);
       return;
     }
-    printCV(data);
+    printCV(data, settings.cvLang);
   };
 
   const downloadAnyway = () => {
     setMissing(null);
-    printCV(data);
+    printCV(data, settings.cvLang);
   };
 
   const fixFirstGap = () => {
@@ -176,7 +176,13 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
     switch (STEP_KEYS[step]) {
       case "identity":
         return (
-          <IdentityStep data={data} setField={setField} region={settings.region} showErrors={showErrors} />
+          <IdentityStep
+            data={data}
+            setField={setField}
+            region={settings.region}
+            showErrors={showErrors}
+            textLang={textLang}
+          />
         );
       case "profile":
         return <ProfileStep data={data} setField={setField} textLang={textLang} />;
@@ -319,6 +325,11 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
                 </>
               )}
             </p>
+            {step < STEP_KEYS.length - 1 && (
+              <button type="button" className={styles.dataLink} onClick={() => goStep(STEP_KEYS.length - 1)}>
+                {t("editor.dataLink")}
+              </button>
+            )}
           </section>
 
           <section className={styles.right} aria-label={t("editor.preview")}>
@@ -376,78 +387,94 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
                   ))}
                 </div>
               </div>
-              <div className={styles.toolbarGroup}>
-                <span className={styles.toolbarLabel}>{t("editor.layout")}</span>
-                <LayoutPicker
-                  value={settings.layout}
-                  onChange={(id) => patchSettings({ layout: id })}
-                  accentColor={ACCENTS[settings.accent]}
-                />
-              </div>
-              <div className={styles.toolbarGroup}>
-                <span className={styles.toolbarLabel}>{t("editor.accent")}</span>
-                <div className={styles.swatches} role="group" aria-label={t("editor.accent")}>
-                  {ACCENT_IDS.map((id) => (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-pressed={settings.accent === id}
-                      onClick={() => patchSettings({ accent: id })}
-                      className={styles.swatch}
-                      style={{ "--sw": ACCENTS[id] }}
-                      title={t(`editor.accent.${id}`)}
-                    >
-                      <span className={styles.srOnly}>{t(`editor.accent.${id}`)}</span>
-                    </button>
-                  ))}
+              <button
+                type="button"
+                className={styles.toolsToggleInline}
+                aria-expanded={toolsOpen}
+                aria-controls="cv-more-tools"
+                onClick={() => setToolsOpen((v) => !v)}
+              >
+                <Icon name="edit" size={16} />
+                {t("editor.customise")}
+                <Icon name={toolsOpen ? "up" : "down"} size={16} />
+              </button>
+              <div
+                id="cv-more-tools"
+                className={`${styles.moreTools} ${toolsOpen ? styles.moreToolsOpen : ""}`}
+              >
+                <div className={styles.toolbarGroup}>
+                  <span className={styles.toolbarLabel}>{t("editor.layout")}</span>
+                  <LayoutPicker
+                    value={settings.layout}
+                    onChange={(id) => patchSettings({ layout: id })}
+                    accentColor={ACCENTS[settings.accent]}
+                  />
                 </div>
-              </div>
-              <div className={styles.toolbarGroup}>
-                <span className={styles.toolbarLabel}>{t("editor.titleStyle")}</span>
-                <div className={styles.segment} role="group" aria-label={t("editor.titleStyle")}>
-                  {TITLE_STYLES.map((id) => (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-pressed={settings.titleStyle === id}
-                      onClick={() => patchSettings({ titleStyle: id })}
-                      className={styles.segmentButton}
-                    >
-                      {t(`editor.titleStyle.${id}`)}
-                    </button>
-                  ))}
+                <div className={styles.toolbarGroup}>
+                  <span className={styles.toolbarLabel}>{t("editor.accent")}</span>
+                  <div className={styles.swatches} role="group" aria-label={t("editor.accent")}>
+                    {ACCENT_IDS.map((id) => (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={settings.accent === id}
+                        onClick={() => patchSettings({ accent: id })}
+                        className={styles.swatch}
+                        style={{ "--sw": ACCENTS[id] }}
+                        title={t(`editor.accent.${id}`)}
+                      >
+                        <span className={styles.srOnly}>{t(`editor.accent.${id}`)}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div className={styles.toolbarGroup}>
-                <span className={styles.toolbarLabel}>{t("editor.skillStyle")}</span>
-                <div className={styles.segment} role="group" aria-label={t("editor.skillStyle")}>
-                  {SKILL_STYLES.map((id) => (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-pressed={settings.skillStyle === id}
-                      onClick={() => patchSettings({ skillStyle: id })}
-                      className={styles.segmentButton}
-                    >
-                      {t(`editor.skillStyle.${id}`)}
-                    </button>
-                  ))}
+                <div className={styles.toolbarGroup}>
+                  <span className={styles.toolbarLabel}>{t("editor.titleStyle")}</span>
+                  <div className={styles.segment} role="group" aria-label={t("editor.titleStyle")}>
+                    {TITLE_STYLES.map((id) => (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={settings.titleStyle === id}
+                        onClick={() => patchSettings({ titleStyle: id })}
+                        className={styles.segmentButton}
+                      >
+                        {t(`editor.titleStyle.${id}`)}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div className={styles.toolbarGroup}>
-                <span className={styles.toolbarLabel}>{t("editor.density")}</span>
-                <div className={styles.segment} role="group" aria-label={t("editor.density")}>
-                  {DENSITY_IDS.map((id) => (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-pressed={settings.density === id}
-                      onClick={() => patchSettings({ density: id })}
-                      className={styles.segmentButton}
-                    >
-                      {t(`editor.density.${id}`)}
-                    </button>
-                  ))}
+                <div className={styles.toolbarGroup}>
+                  <span className={styles.toolbarLabel}>{t("editor.skillStyle")}</span>
+                  <div className={styles.segment} role="group" aria-label={t("editor.skillStyle")}>
+                    {SKILL_STYLES.map((id) => (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={settings.skillStyle === id}
+                        onClick={() => patchSettings({ skillStyle: id })}
+                        className={styles.segmentButton}
+                      >
+                        {t(`editor.skillStyle.${id}`)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className={styles.toolbarGroup}>
+                  <span className={styles.toolbarLabel}>{t("editor.density")}</span>
+                  <div className={styles.segment} role="group" aria-label={t("editor.density")}>
+                    {DENSITY_IDS.map((id) => (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={settings.density === id}
+                        onClick={() => patchSettings({ density: id })}
+                        className={styles.segmentButton}
+                      >
+                        {t(`editor.density.${id}`)}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

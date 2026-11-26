@@ -19,8 +19,8 @@ export const SAMPLES = {
     location: "Abomey-Calavi, Bénin",
     phone: "+229 01 97 00 14 22",
     email: "aicha.dossou@example.com",
-    linkedin: "linkedin.com/in/aicha-dossou",
-    github: "github.com/aichadossou",
+    linkedin: "linkedin.com/in/exemple-aicha-dossou",
+    github: "github.com/exemple-aichadossou",
     website: "",
     photo: null,
     summary:
@@ -52,7 +52,7 @@ export const SAMPLES = {
       {
         name: "Kandi",
         stack: "React, Vite",
-        link: "github.com/aichadossou/kandi",
+        link: "github.com/exemple-aichadossou/kandi",
         description:
           "Site vitrine pour une couturière du quartier : catalogue de modèles et prise de contact par WhatsApp. Utilisé depuis six mois.",
       },
@@ -73,9 +73,9 @@ export const SAMPLES = {
       { name: "Git" },
     ],
     languages: [
-      { name: "Français", level: 4 },
-      { name: "Fon", level: 4 },
-      { name: "Anglais", level: 2 },
+      { name: "Français", level: 3 },
+      { name: "Fon", level: 3 },
+      { name: "Anglais", level: 1 },
     ],
   },
 
@@ -86,7 +86,7 @@ export const SAMPLES = {
     location: "Cotonou, Bénin",
     phone: "+229 01 97 00 38 07",
     email: "raymond.agossou@example.com",
-    linkedin: "linkedin.com/in/raymond-agossou",
+    linkedin: "linkedin.com/in/exemple-raymond-agossou",
     github: "",
     website: "",
     photo: null,
@@ -140,8 +140,8 @@ export const SAMPLES = {
       { name: "Déclarations fiscales" },
     ],
     languages: [
-      { name: "Français", level: 4 },
-      { name: "Anglais", level: 2 },
+      { name: "Français", level: 3 },
+      { name: "Anglais", level: 1 },
     ],
   },
 
@@ -152,7 +152,7 @@ export const SAMPLES = {
     location: "Porto-Novo, Bénin",
     phone: "+229 01 97 00 52 61",
     email: "nadege.hounkpatin@example.com",
-    linkedin: "linkedin.com/in/nadege-hounkpatin",
+    linkedin: "linkedin.com/in/exemple-nadege-hounkpatin",
     github: "",
     website: "nadegeh.example.com",
     photo: null,
@@ -200,9 +200,9 @@ export const SAMPLES = {
       { name: "Photographie" },
     ],
     languages: [
-      { name: "Français", level: 4 },
-      { name: "Anglais", level: 3 },
-      { name: "Gun", level: 4 },
+      { name: "Français", level: 3 },
+      { name: "Anglais", level: 2 },
+      { name: "Gun", level: 3 },
     ],
   },
 
@@ -213,8 +213,8 @@ export const SAMPLES = {
     location: "Cotonou, Bénin",
     phone: "+229 01 97 00 71 45",
     email: "serge.adjovi@example.com",
-    linkedin: "linkedin.com/in/serge-adjovi",
-    github: "github.com/sergeadjovi",
+    linkedin: "linkedin.com/in/exemple-serge-adjovi",
+    github: "github.com/exemple-sergeadjovi",
     website: "sergeadjovi.example.com",
     photo: null,
     summary:
@@ -253,14 +253,14 @@ export const SAMPLES = {
       {
         name: "Tchiwi",
         stack: "React, Vite, IndexedDB",
-        link: "github.com/sergeadjovi/tchiwi",
+        link: "github.com/exemple-sergeadjovi/tchiwi",
         description:
           "Carnet de commandes hors connexion pour les petits commerces. Se synchronise quand le réseau revient.",
       },
       {
         name: "Zem",
         stack: "JavaScript, Leaflet",
-        link: "github.com/sergeadjovi/zem",
+        link: "github.com/exemple-sergeadjovi/zem",
         description: "Calculateur de tarif de zémidjan à partir de la distance réelle du trajet.",
       },
     ],
@@ -274,8 +274,8 @@ export const SAMPLES = {
       { name: "Figma" },
     ],
     languages: [
-      { name: "Français", level: 4 },
-      { name: "Anglais", level: 3 },
+      { name: "Français", level: 3 },
+      { name: "Anglais", level: 2 },
     ],
   },
 
@@ -286,7 +286,7 @@ export const SAMPLES = {
     location: "Cotonou, Bénin",
     phone: "+229 01 97 00 90 13",
     email: "melanie.soglo@example.com",
-    linkedin: "linkedin.com/in/melanie-soglo",
+    linkedin: "linkedin.com/in/exemple-melanie-soglo",
     github: "",
     website: "melaniesoglo.example.com",
     photo: null,
@@ -341,9 +341,9 @@ export const SAMPLES = {
       { name: "Identité visuelle" },
     ],
     languages: [
-      { name: "Français", level: 4 },
-      { name: "Anglais", level: 2 },
-      { name: "Fon", level: 3 },
+      { name: "Français", level: 3 },
+      { name: "Anglais", level: 1 },
+      { name: "Fon", level: 2 },
     ],
   },
   sobre: {
@@ -353,7 +353,7 @@ export const SAMPLES = {
     location: "Porto-Novo, Bénin",
     phone: "+229 01 95 44 207 18",
     email: "pelagie.tossou@example.com",
-    linkedin: "linkedin.com/in/pelagie-tossou",
+    linkedin: "linkedin.com/in/exemple-pelagie-tossou",
     github: "",
     website: "",
     photo: null,
@@ -419,9 +419,9 @@ export const SAMPLES = {
       { name: "Contrôle interne" },
     ],
     languages: [
-      { name: "Français", level: 4 },
-      { name: "Anglais", level: 2 },
-      { name: "Goun", level: 4 },
+      { name: "Français", level: 3 },
+      { name: "Anglais", level: 1 },
+      { name: "Goun", level: 3 },
     ],
   },
   atelier: {
@@ -431,8 +431,8 @@ export const SAMPLES = {
     location: "Cotonou, Bénin",
     phone: "+229 01 96 31 88 05",
     email: "kevin.ahouandjinou@example.com",
-    linkedin: "linkedin.com/in/kevin-ahouandjinou",
-    github: "github.com/kevinahouandjinou",
+    linkedin: "linkedin.com/in/exemple-kevin-ahouandjinou",
+    github: "github.com/exemple-kevinahouandjinou",
     website: "kevin-a.example.com",
     photo: null,
     summary:
@@ -475,14 +475,14 @@ export const SAMPLES = {
       {
         name: "Tchiwa",
         stack: "React, Vite, Tailwind",
-        link: "github.com/kevinahouandjinou/tchiwa",
+        link: "github.com/exemple-kevinahouandjinou/tchiwa",
         description:
           "Carte des marchés de Cotonou avec horaires et prix indicatifs. Fonctionne hors connexion après la première visite.",
       },
       {
         name: "Gbɛ̀",
         stack: "SVG, JavaScript",
-        link: "github.com/kevinahouandjinou/gbe",
+        link: "github.com/exemple-kevinahouandjinou/gbe",
         description: "Petite bibliothèque de motifs inspirés des tissus béninois, libre d'usage.",
       },
     ],
@@ -495,11 +495,242 @@ export const SAMPLES = {
       { name: "Typographie" },
     ],
     languages: [
-      { name: "Français", level: 4 },
-      { name: "Anglais", level: 3 },
-      { name: "Fon", level: 4 },
+      { name: "Français", level: 3 },
+      { name: "Anglais", level: 2 },
+      { name: "Fon", level: 3 },
     ],
   },
+};
+
+function withText(base, text) {
+  const out = { ...base, ...text };
+  for (const key of ["education", "certifications", "experiences", "projects", "skills", "languages"]) {
+    if (text[key]) out[key] = base[key].map((item, i) => ({ ...item, ...text[key][i] }));
+  }
+  return out;
+}
+
+export const SAMPLES_EN = {
+  stage: withText(SAMPLES.stage, {
+    jobTitle: "Computer science student",
+    location: "Abomey-Calavi, Benin",
+    summary:
+      "Second-year computer science student at IFRI. I am looking for a three-month web development internship to put what I am learning into practice and discover teamwork.",
+    education: [
+      {
+        school: "IFRI — University of Abomey-Calavi",
+        degree: "Bachelor's in Computer Science",
+        detail: "Algorithms, databases, web development.",
+      },
+      { degree: "Baccalauréat (Series D)", detail: "Passed with honours." },
+    ],
+    certifications: [{}, { name: "React Fundamentals" }],
+    projects: [
+      {
+        description:
+          "Showcase site for a local seamstress: catalogue of designs and contact through WhatsApp. In use for six months.",
+      },
+      {
+        name: "Expense Tracker",
+        description:
+          "Small budgeting app that works without a connection, written to practise forms and local storage.",
+      },
+    ],
+    languages: [{ name: "French" }, {}, { name: "English" }],
+  }),
+
+  chrono: withText(SAMPLES.chrono, {
+    jobTitle: "Accountant",
+    location: "Cotonou, Benin",
+    summary:
+      "Eight years of accounting in SMEs and in a firm. I keep complete books from supporting documents to the balance sheet, under SYSCOHADA standards, and I train teams on the tools.",
+    education: [
+      { school: "ENEAM — University of Abomey-Calavi", degree: "Bachelor's in Accounting and Management" },
+    ],
+    certifications: [{ name: "Sage 100 Accounting" }],
+    experiences: [
+      {
+        company: "Tchibozo & Associates",
+        position: "Senior accountant",
+        description:
+          "Keep the complete books of eleven clients, from data entry to the balance sheet. Prepare the monthly tax returns. Trained two assistants on Sage.",
+      },
+      {
+        company: "Ets. Hounkpatin",
+        position: "Accountant",
+        description:
+          "General accounting and payroll for a company of thirty employees. Set up stock tracking, which reduced inventory discrepancies.",
+      },
+      {
+        company: "Tchibozo & Associates",
+        position: "Accounting assistant",
+        description: "Data entry of supporting documents and bank reconciliations.",
+      },
+    ],
+    skills: [{}, {}, { name: "Advanced Excel" }, { name: "Payroll" }, { name: "Tax filings" }],
+    languages: [{ name: "French" }, { name: "English" }],
+  }),
+
+  hybride: withText(SAMPLES.hybride, {
+    jobTitle: "Digital communications officer",
+    location: "Porto-Novo, Benin",
+    summary:
+      "Six years in institutional communications, now moving into digital marketing. I write, manage pages and analyse what posts actually deliver.",
+    education: [
+      {
+        school: "FLLAC — University of Abomey-Calavi",
+        degree: "Bachelor's in Modern Languages and Literature",
+      },
+    ],
+    certifications: [{ name: "Fundamentals of Digital Marketing" }, {}],
+    experiences: [
+      {
+        position: "Communications officer",
+        description:
+          "Writing materials and running social media. The Facebook page grew from 2,000 to 18,000 followers in three years.",
+      },
+      {
+        company: "Porto-Novo City Hall",
+        position: "Communications assistant",
+        description: "Covered municipal events and wrote the quarterly newsletter.",
+      },
+    ],
+    skills: [{ name: "Web writing" }, {}, {}, {}, { name: "Photography" }],
+    languages: [{ name: "French" }, { name: "English" }, { name: "Goun" }],
+  }),
+
+  dev: withText(SAMPLES.dev, {
+    jobTitle: "Web developer",
+    location: "Cotonou, Benin",
+    summary:
+      "Web developer with two years of experience. I build lightweight interfaces designed for slow connections and entry-level phones.",
+    education: [
+      { school: "IFRI — University of Abomey-Calavi", degree: "Bachelor's in Software Engineering" },
+    ],
+    experiences: [
+      {
+        company: "Lumen Agency, Cotonou",
+        position: "Front-end developer",
+        description:
+          "Build client websites in React. Cut the home page weight of the largest client to a third: it now loads in under two seconds on 3G.",
+      },
+      {
+        position: "Web developer",
+        description: "Showcase sites and online shops for shopkeepers in Cotonou and Calavi.",
+      },
+    ],
+    projects: [
+      { description: "Offline order book for small businesses. Syncs when the network comes back." },
+      { description: "Moto-taxi (zémidjan) fare calculator based on the real distance of the trip." },
+    ],
+    languages: [{ name: "French" }, { name: "English" }],
+  }),
+
+  vitrine: withText(SAMPLES.vitrine, {
+    jobTitle: "Graphic designer",
+    location: "Cotonou, Benin",
+    summary:
+      "Graphic designer with four years in brand identity and publishing. I mostly work for local brands that want to stand tall against the big names.",
+    education: [{ school: "IMA — Applied Multimedia Institute", degree: "Bachelor's in Graphic Design" }],
+    experiences: [
+      {
+        position: "Graphic designer",
+        description:
+          "Brand identities and packaging for Beninese food and agriculture brands. About fifteen brand guidelines delivered.",
+      },
+      {
+        company: "Tundé Printing",
+        position: "Layout artist",
+        description: "Page layout and file preparation for offset printing.",
+      },
+    ],
+    projects: [
+      {
+        name: "Adjagbo Collection",
+        description:
+          "Series of posters about the markets of Cotonou, exhibited at the Cultural Centre in 2025.",
+      },
+    ],
+    skills: [{}, {}, {}, {}, { name: "Typography" }, { name: "Brand identity" }],
+    languages: [{ name: "French" }, { name: "English" }, {}],
+  }),
+
+  sobre: withText(SAMPLES.sobre, {
+    jobTitle: "Accounting manager",
+    location: "Porto-Novo, Benin",
+    summary:
+      "Nine years of accounting in SMEs, from the purchase journal to the tax return package. I am looking for an administrative and financial manager position in a growing organisation.",
+    education: [
+      {
+        school: "ENEAM — University of Abomey-Calavi",
+        degree: "Master's in Financial and Accounting Management",
+      },
+      { school: "ENEAM — University of Abomey-Calavi", degree: "Bachelor's in Accounting and Management" },
+    ],
+    certifications: [
+      { name: "Revised SYSCOHADA", issuer: "Order of Chartered Accountants" },
+      { name: "Advanced Excel" },
+    ],
+    experiences: [
+      {
+        position: "Head accountant",
+        company: "Sèmè Distribution Group",
+        description:
+          "Complete accounting for three entities.\nMonthly close reduced from three weeks to eight days.\nSupervision of two accountants and an intern.",
+      },
+      {
+        position: "Accountant",
+        company: "Benin Agro Services",
+        description:
+          "Monthly tax and social security filings.\nBank reconciliations and follow-up of customer receivables.",
+      },
+      {
+        position: "Accounting assistant",
+        company: "Adjakpa & Associates",
+        description: "Data entry of supporting documents and preparation of audit files.",
+      },
+    ],
+    skills: [
+      {},
+      { name: "Sage Accounting" },
+      {},
+      { name: "Tax filings" },
+      { name: "Payroll" },
+      { name: "Internal control" },
+    ],
+    languages: [{ name: "French" }, { name: "English" }, {}],
+  }),
+
+  atelier: withText(SAMPLES.atelier, {
+    jobTitle: "Designer & front-end developer",
+    location: "Cotonou, Benin",
+    summary:
+      "I design interfaces and I code them. Four years working with shopkeepers and associations in Benin, mostly on sites that have to stay fast on a slow network.",
+    education: [{ school: "IFRI — University of Abomey-Calavi", degree: "Bachelor's in Computer Science" }],
+    certifications: [{}, { name: "Figma for Product Teams" }],
+    experiences: [
+      {
+        position: "Front-end developer",
+        description:
+          "Showcase sites and online shops for about ten local clients.\nPage weight cut to a third by reworking images and fonts.\nFigma mockups handed straight over as code.",
+      },
+      {
+        position: "Freelance web designer",
+        company: "Self-employed",
+        description:
+          "Brand identity and website for traders at Dantokpa.\nTraining clients to update their own content.",
+      },
+    ],
+    projects: [
+      {
+        description:
+          "Map of the markets of Cotonou with opening hours and indicative prices. Works offline after the first visit.",
+      },
+      { description: "Small library of patterns inspired by Beninese fabrics, free to use." },
+    ],
+    skills: [{}, {}, {}, { name: "Accessibility" }, { name: "Design systems" }, {}],
+    languages: [{ name: "French" }, { name: "English" }, {}],
+  }),
 };
 
 /**
@@ -551,6 +782,7 @@ export const SAMPLE_ACCENTS = {
 };
 
 /** The sample written for a template, or the student one as a fallback. */
-export function sampleFor(templateId) {
-  return SAMPLES[templateId] || SAMPLES.stage;
+export function sampleFor(templateId, lang = "fr") {
+  const samples = lang === "en" ? SAMPLES_EN : SAMPLES;
+  return samples[templateId] || samples.stage;
 }

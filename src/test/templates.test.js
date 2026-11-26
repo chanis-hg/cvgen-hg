@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SITUATIONS, TEMPLATES, TEMPLATE_IDS, getTemplate, recommend, templatesFor } from "../data/templates";
 import { LAYOUTS, LAYOUT_IDS, getLayout, layoutIsSafe, splitSections } from "../data/layouts";
-import { SAMPLES, SAMPLE_ACCENTS, SAMPLE_LAYOUTS } from "../data/samples";
+import { SAMPLES, SAMPLES_EN, SAMPLE_ACCENTS, SAMPLE_LAYOUTS, sampleFor } from "../data/samples";
 
 const KNOWN = ["summary", "education", "certifications", "projects", "experience", "skills", "languages"];
 
@@ -84,6 +84,38 @@ describe("gallery samples", () => {
       expect(LAYOUT_IDS, id).toContain(SAMPLE_LAYOUTS[id]);
       expect(SAMPLE_ACCENTS[id], id).toBeTruthy();
     }
+  });
+  it("has an English version of every example, with the same shape", () => {
+    for (const id of TEMPLATE_IDS) {
+      const fr = SAMPLES[id];
+      const en = SAMPLES_EN[id];
+      expect(en, id).toBeTruthy();
+      expect(en.summary, id).not.toBe(fr.summary);
+      expect(en.jobTitle, id).not.toBe(fr.jobTitle);
+      expect(en.email, id).toBe(fr.email);
+      for (const key of ["education", "certifications", "experiences", "projects", "skills", "languages"]) {
+        expect(en[key].length, `${id}.${key}`).toBe(fr[key].length);
+      }
+      expect(en.languages[0].name, id).toBe("French");
+    }
+  });
+  it("only uses language levels the editor knows (0 to 3)", () => {
+    for (const id of TEMPLATE_IDS) {
+      for (const l of SAMPLES[id].languages) expect([0, 1, 2, 3], `${id}: ${l.name}`).toContain(l.level);
+    }
+  });
+  it("only uses obviously invented profile links in the examples", () => {
+    for (const id of TEMPLATE_IDS) {
+      const d = SAMPLES[id];
+      if (d.linkedin) expect(d.linkedin, id).toMatch(/linkedin\.com\/in\/exemple-/);
+      if (d.github) expect(d.github, id).toMatch(/github\.com\/exemple-/);
+      for (const item of d.projects) if (item.link) expect(item.link, id).toMatch(/github\.com\/exemple-/);
+    }
+  });
+  it("picks the example by language", () => {
+    expect(sampleFor("stage", "en").jobTitle).toBe("Computer science student");
+    expect(sampleFor("stage", "fr").jobTitle).toBe("Étudiante en informatique");
+    expect(sampleFor("stage").jobTitle).toBe("Étudiante en informatique");
   });
   it("shows a different geometry on every card", () => {
     const used = TEMPLATE_IDS.map((id) => SAMPLE_LAYOUTS[id]);

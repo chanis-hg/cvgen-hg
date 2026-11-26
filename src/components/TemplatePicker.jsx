@@ -103,11 +103,10 @@ export default function TemplatePicker({
   navigate,
   hasSaved,
   region = "benin",
-  cvLang = "fr",
   theme,
   onToggleTheme,
 }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [situation, setSituation] = useState("all");
   const [openId, setOpenId] = useState(null);
   const [confirming, setConfirming] = useState(false);
@@ -118,10 +117,10 @@ export default function TemplatePicker({
   const samples = useMemo(() => {
     const out = {};
     Object.keys(TEMPLATES).forEach((id) => {
-      out[id] = normalizeData(sampleFor(id));
+      out[id] = normalizeData(sampleFor(id, lang));
     });
     return out;
-  }, []);
+  }, [lang]);
 
   const close = () => {
     setOpenId(null);
@@ -181,11 +180,12 @@ export default function TemplatePicker({
                   onClick={() => setOpenId(id)}
                 >
                   <span className={styles.preview}>
+                    <span className={styles.sampleBadge}>{t("models.sampleTag")}</span>
                     <SheetPreview
                       data={samples[id]}
                       templateId={id}
                       region={region}
-                      cvLang={cvLang}
+                      cvLang={lang}
                       accent={SAMPLE_ACCENTS[id]}
                       layout={SAMPLE_LAYOUTS[id]}
                       titleStyle={SAMPLE_TITLE_STYLES[id]}
@@ -227,11 +227,12 @@ export default function TemplatePicker({
             </div>
             <div className={styles.sheetBody}>
               <div className={styles.sheetPage}>
+                <span className={styles.sampleBadge}>{t("models.sampleTag")}</span>
                 <SheetPreview
                   data={samples[openId]}
                   templateId={openId}
                   region={region}
-                  cvLang={cvLang}
+                  cvLang={lang}
                   accent={SAMPLE_ACCENTS[openId]}
                   layout={SAMPLE_LAYOUTS[openId]}
                   titleStyle={SAMPLE_TITLE_STYLES[openId]}

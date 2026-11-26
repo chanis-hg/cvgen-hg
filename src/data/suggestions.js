@@ -1,3 +1,12 @@
+import {
+  CERT_ISSUERS_EN,
+  DEGREES_EN,
+  JOB_TITLES_EN,
+  LANGUAGES_EN,
+  SCHOOLS_EN,
+  SKILLS_EN,
+} from "./suggestions.en";
+
 // Listes de suggestions, une par champ. Elles ne se mélangent jamais : une
 // langue n'apparaît pas dans les compétences, un établissement n'apparaît
 // pas dans les diplômes. Une liste qui propose n'importe quoi fait perdre
@@ -374,6 +383,21 @@ export const TECH_STACK = [
 // Quel champ reçoit quelle liste. Un champ absent d'ici n'a pas de
 // suggestions, et c'est voulu : un résumé personnel, un nom de projet ou
 // un nom d'entreprise n'a rien à faire dans une liste toute faite.
+const translate = (list, words) => [...new Set(list.map((item) => words[item] ?? item))];
+
+const JOB_TITLES_IN_ENGLISH = translate(JOB_TITLES, JOB_TITLES_EN);
+
+const SUGGESTIONS_EN = {
+  skills: translate(SKILLS, SKILLS_EN),
+  languages: translate(LANGUAGES, LANGUAGES_EN),
+  school: translate(SCHOOLS, SCHOOLS_EN),
+  degree: translate(DEGREES, DEGREES_EN),
+  jobTitle: JOB_TITLES_IN_ENGLISH,
+  position: JOB_TITLES_IN_ENGLISH,
+  issuer: translate(CERT_ISSUERS, CERT_ISSUERS_EN),
+  stack: TECH_STACK,
+};
+
 export const SUGGESTIONS = {
   skills: SKILLS,
   languages: LANGUAGES,
@@ -385,6 +409,7 @@ export const SUGGESTIONS = {
   stack: TECH_STACK,
 };
 
-export function suggestionsFor(field) {
-  return SUGGESTIONS[field] ?? null;
+export function suggestionsFor(field, lang = "fr") {
+  const lists = lang === "en" ? SUGGESTIONS_EN : SUGGESTIONS;
+  return lists[field] ?? null;
 }

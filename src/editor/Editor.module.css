@@ -598,6 +598,18 @@
   color: var(--ink-soft);
   transition: color var(--t-base) var(--e-out);
 }
+.dataLink {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
 .saveDot {
   width: 7px;
   height: 7px;
@@ -622,6 +634,33 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+}
+.toolsToggleInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+.toolsToggleInline[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+.moreTools {
+  display: none;
+}
+.moreToolsOpen {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: flex-end;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
 }
 .toolbarGroup {
   display: flex;
@@ -930,5 +969,12 @@
   }
   .toolbarOpen {
     display: flex;
+  }
+  .toolsToggleInline {
+    display: none;
+  }
+  .moreTools,
+  .moreToolsOpen {
+    display: contents;
   }
 }

@@ -7,7 +7,7 @@ import { suggestionsFor } from "../data/suggestions";
 import Icon from "../components/Icon";
 import styles from "./Editor.module.css";
 
-export default function SkillsEditor({ skills, onChange }) {
+export default function SkillsEditor({ skills, onChange, lang }) {
   const { t } = useI18n();
   const [value, setValue] = useState("");
 
@@ -15,8 +15,8 @@ export default function SkillsEditor({ skills, onChange }) {
   // compétence déjà ajoutée n'aide personne et allonge le défilement.
   const options = useMemo(() => {
     const taken = new Set(skills.map((s) => s.name.toLowerCase()));
-    return suggestionsFor("skills").filter((name) => !taken.has(name.toLowerCase()));
-  }, [skills]);
+    return suggestionsFor("skills", lang).filter((name) => !taken.has(name.toLowerCase()));
+  }, [skills, lang]);
 
   const addNames = (raw) => {
     // La saisie séparée par des virgules reste acceptée : quelqu'un qui
