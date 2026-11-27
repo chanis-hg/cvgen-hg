@@ -28,8 +28,10 @@ describe("search engine basics", () => {
     expect(titles.size).toBe(GUIDES.length + 1);
   });
 
-  it("serves clean addresses and describes the app to crawlers", () => {
-    expect(JSON.parse(read("vercel.json")).cleanUrls).toBe(true);
+  it("serves guides on clean addresses without redirecting .html files and describes the app to crawlers", () => {
+    const config = JSON.parse(read("vercel.json"));
+    expect(config.cleanUrls).toBeUndefined();
+    expect(config.rewrites).toContainEqual({ source: "/guides/:slug", destination: "/guides/:slug.html" });
     expect(read("index.html")).toContain("application/ld+json");
     expect(read("index.html")).toContain("<noscript>");
   });
