@@ -1,0 +1,100 @@
+diff --git a/src/components/TemplatePicker.jsx b/src/components/TemplatePicker.jsx
+index 79a7086..3f58b36 100644
+--- a/src/components/TemplatePicker.jsx
++++ b/src/components/TemplatePicker.jsx
+@@ -180,6 +180,7 @@ export default function TemplatePicker({
+                   onClick={() => setOpenId(id)}
+                 >
+                   <span className={styles.preview}>
++                    <span className={styles.sampleBadge}>{t("models.sampleTag")}</span>
+                     <SheetPreview
+                       data={samples[id]}
+                       templateId={id}
+@@ -226,6 +227,7 @@ export default function TemplatePicker({
+             </div>
+             <div className={styles.sheetBody}>
+               <div className={styles.sheetPage}>
++                <span className={styles.sampleBadge}>{t("models.sampleTag")}</span>
+                 <SheetPreview
+                   data={samples[openId]}
+                   templateId={openId}
+diff --git a/src/components/TemplatePicker.module.css b/src/components/TemplatePicker.module.css
+index e45b7f3..4b42fcd 100644
+--- a/src/components/TemplatePicker.module.css
++++ b/src/components/TemplatePicker.module.css
+@@ -128,8 +128,23 @@
+ /* the sheet is drawn on white, so it needs its own edge against the card */
+ .preview {
+   display: block;
++  position: relative;
+   border-bottom: 1px solid var(--border);
+ }
++.sampleBadge {
++  position: absolute;
++  right: 8px;
++  bottom: 8px;
++  z-index: 1;
++  padding: 3px 9px;
++  border: 1px solid var(--border-strong);
++  border-radius: 999px;
++  background: var(--surface);
++  color: var(--ink-soft);
++  font-size: 11px;
++  font-weight: 600;
++  line-height: 1.4;
++}
+ .card:hover {
+   transform: translate3d(0, -2px, 0);
+   box-shadow: var(--shadow);
+@@ -338,6 +353,7 @@
+   padding: 18px;
+ }
+ .sheetPage {
++  position: relative;
+   flex: 1 1 320px;
+   min-width: 0;
+   border: 1px solid var(--border);
+diff --git a/src/i18n/en.js b/src/i18n/en.js
+index d6271ab..4ab45b6 100644
+--- a/src/i18n/en.js
++++ b/src/i18n/en.js
+@@ -114,6 +114,7 @@ export default {
+   "models.useEmpty": "Take the empty template",
+   "models.close": "Close the preview",
+   "models.cancel": "Cancel",
++  "models.sampleTag": "Fictional example",
+   "models.sampleNote":
+     "The details shown are fictional. Starting from this example gives you the layout and the wording, which you then replace with your own.",
+   "models.replaceWarn":
+diff --git a/src/i18n/fr.js b/src/i18n/fr.js
+index 942d5d4..3d6aa7b 100644
+--- a/src/i18n/fr.js
++++ b/src/i18n/fr.js
+@@ -117,6 +117,7 @@ export default {
+   "models.useEmpty": "Prendre le modèle vide",
+   "models.close": "Fermer l'aperçu",
+   "models.cancel": "Annuler",
++  "models.sampleTag": "Exemple fictif",
+   "models.sampleNote":
+     "Les informations affichées sont fictives. En partant de cet exemple, vous récupérez la mise en page et le texte, que vous remplacez ensuite par le vôtre.",
+   "models.replaceWarn":
+diff --git a/src/test/components.test.jsx b/src/test/components.test.jsx
+index d48866e..e170241 100644
+--- a/src/test/components.test.jsx
++++ b/src/test/components.test.jsx
+@@ -394,6 +394,15 @@ describe("routing", () => {
+     expect(await screen.findByLabelText(/Prénoms/)).toHaveValue("Serge");
+   });
+ 
++  it("labels every example in the gallery as fictional", async () => {
++    window.location.hash = "#/models";
++    render(<App />);
++    const grid = await screen.findByRole("list", { name: "Modèles de CV" });
++    expect(within(grid).getAllByText("Exemple fictif")).toHaveLength(
++      within(grid).getAllByRole("listitem").length,
++    );
++  });
++
+   it("puts the language switch in the header, not the footer", () => {
+     window.location.hash = "";
+     render(<App />);

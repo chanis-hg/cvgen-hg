@@ -1,0 +1,270 @@
+diff --git a/src/data/samples.js b/src/data/samples.js
+index 15f5a2a..0679d59 100644
+--- a/src/data/samples.js
++++ b/src/data/samples.js
+@@ -19,8 +19,8 @@ export const SAMPLES = {
+     location: "Abomey-Calavi, Bénin",
+     phone: "+229 01 97 00 14 22",
+     email: "aicha.dossou@example.com",
+-    linkedin: "linkedin.com/in/aicha-dossou",
+-    github: "github.com/aichadossou",
++    linkedin: "linkedin.com/in/exemple-aicha-dossou",
++    github: "github.com/exemple-aichadossou",
+     website: "",
+     photo: null,
+     summary:
+@@ -52,7 +52,7 @@ export const SAMPLES = {
+       {
+         name: "Kandi",
+         stack: "React, Vite",
+-        link: "github.com/aichadossou/kandi",
++        link: "github.com/exemple-aichadossou/kandi",
+         description:
+           "Site vitrine pour une couturière du quartier : catalogue de modèles et prise de contact par WhatsApp. Utilisé depuis six mois.",
+       },
+@@ -86,7 +86,7 @@ export const SAMPLES = {
+     location: "Cotonou, Bénin",
+     phone: "+229 01 97 00 38 07",
+     email: "raymond.agossou@example.com",
+-    linkedin: "linkedin.com/in/raymond-agossou",
++    linkedin: "linkedin.com/in/exemple-raymond-agossou",
+     github: "",
+     website: "",
+     photo: null,
+@@ -152,7 +152,7 @@ export const SAMPLES = {
+     location: "Porto-Novo, Bénin",
+     phone: "+229 01 97 00 52 61",
+     email: "nadege.hounkpatin@example.com",
+-    linkedin: "linkedin.com/in/nadege-hounkpatin",
++    linkedin: "linkedin.com/in/exemple-nadege-hounkpatin",
+     github: "",
+     website: "nadegeh.example.com",
+     photo: null,
+@@ -213,8 +213,8 @@ export const SAMPLES = {
+     location: "Cotonou, Bénin",
+     phone: "+229 01 97 00 71 45",
+     email: "serge.adjovi@example.com",
+-    linkedin: "linkedin.com/in/serge-adjovi",
+-    github: "github.com/sergeadjovi",
++    linkedin: "linkedin.com/in/exemple-serge-adjovi",
++    github: "github.com/exemple-sergeadjovi",
+     website: "sergeadjovi.example.com",
+     photo: null,
+     summary:
+@@ -253,14 +253,14 @@ export const SAMPLES = {
+       {
+         name: "Tchiwi",
+         stack: "React, Vite, IndexedDB",
+-        link: "github.com/sergeadjovi/tchiwi",
++        link: "github.com/exemple-sergeadjovi/tchiwi",
+         description:
+           "Carnet de commandes hors connexion pour les petits commerces. Se synchronise quand le réseau revient.",
+       },
+       {
+         name: "Zem",
+         stack: "JavaScript, Leaflet",
+-        link: "github.com/sergeadjovi/zem",
++        link: "github.com/exemple-sergeadjovi/zem",
+         description: "Calculateur de tarif de zémidjan à partir de la distance réelle du trajet.",
+       },
+     ],
+@@ -286,7 +286,7 @@ export const SAMPLES = {
+     location: "Cotonou, Bénin",
+     phone: "+229 01 97 00 90 13",
+     email: "melanie.soglo@example.com",
+-    linkedin: "linkedin.com/in/melanie-soglo",
++    linkedin: "linkedin.com/in/exemple-melanie-soglo",
+     github: "",
+     website: "melaniesoglo.example.com",
+     photo: null,
+@@ -353,7 +353,7 @@ export const SAMPLES = {
+     location: "Porto-Novo, Bénin",
+     phone: "+229 01 95 44 207 18",
+     email: "pelagie.tossou@example.com",
+-    linkedin: "linkedin.com/in/pelagie-tossou",
++    linkedin: "linkedin.com/in/exemple-pelagie-tossou",
+     github: "",
+     website: "",
+     photo: null,
+@@ -431,8 +431,8 @@ export const SAMPLES = {
+     location: "Cotonou, Bénin",
+     phone: "+229 01 96 31 88 05",
+     email: "kevin.ahouandjinou@example.com",
+-    linkedin: "linkedin.com/in/kevin-ahouandjinou",
+-    github: "github.com/kevinahouandjinou",
++    linkedin: "linkedin.com/in/exemple-kevin-ahouandjinou",
++    github: "github.com/exemple-kevinahouandjinou",
+     website: "kevin-a.example.com",
+     photo: null,
+     summary:
+@@ -475,14 +475,14 @@ export const SAMPLES = {
+       {
+         name: "Tchiwa",
+         stack: "React, Vite, Tailwind",
+-        link: "github.com/kevinahouandjinou/tchiwa",
++        link: "github.com/exemple-kevinahouandjinou/tchiwa",
+         description:
+           "Carte des marchés de Cotonou avec horaires et prix indicatifs. Fonctionne hors connexion après la première visite.",
+       },
+       {
+         name: "Gbɛ̀",
+         stack: "SVG, JavaScript",
+-        link: "github.com/kevinahouandjinou/gbe",
++        link: "github.com/exemple-kevinahouandjinou/gbe",
+         description: "Petite bibliothèque de motifs inspirés des tissus béninois, libre d'usage.",
+       },
+     ],
+diff --git a/src/editor/Editor.jsx b/src/editor/Editor.jsx
+index 6a52d7c..3752a76 100644
+--- a/src/editor/Editor.jsx
++++ b/src/editor/Editor.jsx
+@@ -325,6 +325,11 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
+                 </>
+               )}
+             </p>
++            {step < STEP_KEYS.length - 1 && (
++              <button type="button" className={styles.dataLink} onClick={() => goStep(STEP_KEYS.length - 1)}>
++                {t("editor.dataLink")}
++              </button>
++            )}
+           </section>
+ 
+           <section className={styles.right} aria-label={t("editor.preview")}>
+diff --git a/src/editor/Editor.module.css b/src/editor/Editor.module.css
+index b3d1581..67efdbf 100644
+--- a/src/editor/Editor.module.css
++++ b/src/editor/Editor.module.css
+@@ -598,6 +598,18 @@
+   color: var(--ink-soft);
+   transition: color var(--t-base) var(--e-out);
+ }
++.dataLink {
++  display: block;
++  margin-top: 4px;
++  padding: 6px 0;
++  border: 0;
++  background: none;
++  color: var(--accent-ink);
++  font-size: 13px;
++  text-decoration: underline;
++  text-underline-offset: 3px;
++  cursor: pointer;
++}
+ .saveDot {
+   width: 7px;
+   height: 7px;
+diff --git a/src/editor/Steps.jsx b/src/editor/Steps.jsx
+index 4afefe0..552d618 100644
+--- a/src/editor/Steps.jsx
++++ b/src/editor/Steps.jsx
+@@ -375,7 +375,7 @@ export function FinishStep({ data, settings, checks, onImport, onReset, onDownlo
+     const url = URL.createObjectURL(blob);
+     const a = document.createElement("a");
+     a.href = url;
+-    a.download = "cv-donnees.json";
++    a.download = t("finish.exportFile");
+     a.click();
+     URL.revokeObjectURL(url);
+   };
+diff --git a/src/i18n/en.js b/src/i18n/en.js
+index 4ab45b6..8378a87 100644
+--- a/src/i18n/en.js
++++ b/src/i18n/en.js
+@@ -397,15 +397,19 @@ export default {
+   "finish.text":
+     "Last stretch: fix what the check below flags, proofread the preview, then download the PDF.",
+   "finish.data": "Your data",
+-  "finish.dataText": "It stays on this device. Export it to a file to keep it or move it.",
+-  "finish.export": "Export my data",
+-  "finish.import": "Import a file",
++  "finish.dataText":
++    "Your resume is saved in this browser, on this device. If you clear the browser data or switch device, it is gone: save a copy to a file to keep it. On a shared device, erase your resume when you are done.",
++  "finish.exportFile": "wura-backup.json",
++  "editor.dataLink": "Backup and erase my data",
++  "finish.export": "Save a backup copy",
++  "finish.import": "Restore from a file",
+   "finish.importError": "Unrecognized or too large file. Your current resume was not changed.",
+-  "finish.importOk": "Data imported.",
+-  "finish.reset": "Erase everything",
+-  "finish.resetConfirm": "Erase all data of this resume? This cannot be undone.",
+-  "finish.resetYes": "Yes, erase everything",
+-  "finish.resetDone": "Data erased.",
++  "finish.importOk": "Backup restored.",
++  "finish.reset": "Erase my resume",
++  "finish.resetConfirm":
++    "Erase this resume from this device? Save a backup copy first if you want to keep it: this cannot be undone.",
++  "finish.resetYes": "Yes, erase my resume",
++  "finish.resetDone": "Your resume was erased from this device.",
+   "finish.allOk": "Everything checks out, your resume is ready.",
+   "finish.todoCount": "{n} point(s) to review before sending:",
+   "finish.backToSteps": "Back to the steps",
+diff --git a/src/i18n/fr.js b/src/i18n/fr.js
+index 3d6aa7b..f540a4f 100644
+--- a/src/i18n/fr.js
++++ b/src/i18n/fr.js
+@@ -417,15 +417,18 @@ export default {
+     "Dernière ligne droite : corrigez ce que la vérification signale ci-dessous, relisez l'aperçu, puis téléchargez le PDF.",
+   "finish.data": "Vos données",
+   "finish.dataText":
+-    "Elles restent sur cet appareil. Exportez-les en fichier pour les garder ou les transférer.",
+-  "finish.export": "Exporter mes données",
+-  "finish.import": "Importer un fichier",
++    "Votre CV est enregistré dans ce navigateur, sur cet appareil. Si vous videz les données du navigateur ou changez d'appareil, il disparaît : enregistrez une copie dans un fichier pour le garder. Sur un appareil partagé, effacez votre CV quand vous avez fini.",
++  "finish.exportFile": "wura-sauvegarde.json",
++  "editor.dataLink": "Copie de sauvegarde et effacement",
++  "finish.export": "Enregistrer une copie",
++  "finish.import": "Restaurer une copie",
+   "finish.importError": "Fichier non reconnu ou trop volumineux. Votre CV actuel n'a pas été modifié.",
+-  "finish.importOk": "Données importées.",
+-  "finish.reset": "Tout effacer",
+-  "finish.resetConfirm": "Effacer toutes les données de ce CV ? Cette action est définitive.",
+-  "finish.resetYes": "Oui, tout effacer",
+-  "finish.resetDone": "Données effacées.",
++  "finish.importOk": "Copie restaurée.",
++  "finish.reset": "Effacer mon CV",
++  "finish.resetConfirm":
++    "Effacer ce CV de cet appareil ? Enregistrez d'abord une copie si vous voulez le garder : cette action est définitive.",
++  "finish.resetYes": "Oui, effacer mon CV",
++  "finish.resetDone": "Votre CV a été effacé de cet appareil.",
+   "finish.allOk": "Tout est en ordre, votre CV est prêt.",
+   "finish.todoCount": "{n} point(s) à revoir avant d'envoyer :",
+   "finish.backToSteps": "Revenir aux étapes",
+diff --git a/src/test/components.test.jsx b/src/test/components.test.jsx
+index e170241..7ec8bc0 100644
+--- a/src/test/components.test.jsx
++++ b/src/test/components.test.jsx
+@@ -403,6 +403,15 @@ describe("routing", () => {
+     );
+   });
+ 
++  it("links from any step to the backup and erase options on the last step", async () => {
++    window.location.hash = "#/editor";
++    render(<App />);
++    fireEvent.click(await screen.findByRole("button", { name: "Copie de sauvegarde et effacement" }));
++    expect(await screen.findByRole("button", { name: "Effacer mon CV" })).toBeTruthy();
++    expect(screen.getByRole("button", { name: "Enregistrer une copie" })).toBeTruthy();
++    expect(screen.queryByRole("button", { name: "Copie de sauvegarde et effacement" })).toBeNull();
++  });
++
+   it("puts the language switch in the header, not the footer", () => {
+     window.location.hash = "";
+     render(<App />);
+diff --git a/src/test/templates.test.js b/src/test/templates.test.js
+index a881c15..f015e6b 100644
+--- a/src/test/templates.test.js
++++ b/src/test/templates.test.js
+@@ -104,6 +104,14 @@ describe("gallery samples", () => {
+       for (const l of SAMPLES[id].languages) expect([0, 1, 2, 3], `${id}: ${l.name}`).toContain(l.level);
+     }
+   });
++  it("only uses obviously invented profile links in the examples", () => {
++    for (const id of TEMPLATE_IDS) {
++      const d = SAMPLES[id];
++      if (d.linkedin) expect(d.linkedin, id).toMatch(/linkedin\.com\/in\/exemple-/);
++      if (d.github) expect(d.github, id).toMatch(/github\.com\/exemple-/);
++      for (const item of d.projects) if (item.link) expect(item.link, id).toMatch(/github\.com\/exemple-/);
++    }
++  });
+   it("picks the example by language", () => {
+     expect(sampleFor("stage", "en").jobTitle).toBe("Computer science student");
+     expect(sampleFor("stage", "fr").jobTitle).toBe("Étudiante en informatique");

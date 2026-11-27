@@ -1,0 +1,213 @@
+diff --git a/src/components/Landing.jsx b/src/components/Landing.jsx
+index 9cd383f..2cecb36 100644
+--- a/src/components/Landing.jsx
++++ b/src/components/Landing.jsx
+@@ -74,6 +74,7 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
+           </button>
+         </nav>
+         <div className={styles.headerRight}>
++          <LangToggle lang={lang} onChange={onLang} label={t("nav.uiLang")} />
+           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+           <Button variant="accent" onClick={start} className={styles.headerCta}>
+             {cta}
+@@ -225,10 +226,6 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
+             </span>
+             <p className={styles.footerLine}>{t("footer.pitch")}</p>
+           </div>
+-          <div className={styles.footerLang}>
+-            <span className={styles.footerLabel}>{t("nav.uiLang")}</span>
+-            <LangToggle lang={lang} onChange={onLang} label={t("nav.uiLang")} />
+-          </div>
+         </div>
+         <div className={styles.footerBottom}>
+           <p>
+diff --git a/src/components/Landing.module.css b/src/components/Landing.module.css
+index 68170bd..5ed19b7 100644
+--- a/src/components/Landing.module.css
++++ b/src/components/Landing.module.css
+@@ -103,10 +103,21 @@
+   min-height: 44px;
+ }
+ @media (max-width: 420px) {
++  .headerRight {
++    gap: 6px;
++  }
+   .headerCta {
+-    padding: 0 14px;
++    padding: 0 12px;
+     font-size: 14px;
+   }
++  .segmentButton {
++    padding: 0 10px;
++  }
++}
++@media (max-width: 400px) {
++  .headerCta {
++    display: none;
++  }
+ }
+ .segment {
+   display: inline-flex;
+@@ -135,6 +146,14 @@
+   color: var(--ink);
+   box-shadow: 0 1px 3px rgb(20 19 15 / 15%);
+ }
++.header[data-stuck="false"] .segment {
++  background: rgb(255 255 255 / 10%);
++}
++.header[data-stuck="false"] .segmentButton[aria-pressed="true"] {
++  background: rgb(255 255 255 / 20%);
++  color: #fff;
++  box-shadow: none;
++}
+ 
+ /* ------------------------------------------------------------------ *
+  * Le héros. Fond bleu nuit dans les deux thèmes : c'est ce qui donne
+@@ -571,17 +590,6 @@
+   line-height: 1.6;
+   color: var(--muted);
+ }
+-.footerLang {
+-  display: flex;
+-  flex-direction: column;
+-  gap: 8px;
+-}
+-.footerLabel {
+-  font-size: 11px;
+-  letter-spacing: 0.16em;
+-  text-transform: uppercase;
+-  color: var(--muted);
+-}
+ .footerBottom {
+   display: flex;
+   flex-wrap: wrap;
+diff --git a/src/data/samples.js b/src/data/samples.js
+index 5a9bda9..15f5a2a 100644
+--- a/src/data/samples.js
++++ b/src/data/samples.js
+@@ -73,9 +73,9 @@ export const SAMPLES = {
+       { name: "Git" },
+     ],
+     languages: [
+-      { name: "Français", level: 4 },
+-      { name: "Fon", level: 4 },
+-      { name: "Anglais", level: 2 },
++      { name: "Français", level: 3 },
++      { name: "Fon", level: 3 },
++      { name: "Anglais", level: 1 },
+     ],
+   },
+ 
+@@ -140,8 +140,8 @@ export const SAMPLES = {
+       { name: "Déclarations fiscales" },
+     ],
+     languages: [
+-      { name: "Français", level: 4 },
+-      { name: "Anglais", level: 2 },
++      { name: "Français", level: 3 },
++      { name: "Anglais", level: 1 },
+     ],
+   },
+ 
+@@ -200,9 +200,9 @@ export const SAMPLES = {
+       { name: "Photographie" },
+     ],
+     languages: [
+-      { name: "Français", level: 4 },
+-      { name: "Anglais", level: 3 },
+-      { name: "Gun", level: 4 },
++      { name: "Français", level: 3 },
++      { name: "Anglais", level: 2 },
++      { name: "Gun", level: 3 },
+     ],
+   },
+ 
+@@ -274,8 +274,8 @@ export const SAMPLES = {
+       { name: "Figma" },
+     ],
+     languages: [
+-      { name: "Français", level: 4 },
+-      { name: "Anglais", level: 3 },
++      { name: "Français", level: 3 },
++      { name: "Anglais", level: 2 },
+     ],
+   },
+ 
+@@ -341,9 +341,9 @@ export const SAMPLES = {
+       { name: "Identité visuelle" },
+     ],
+     languages: [
+-      { name: "Français", level: 4 },
+-      { name: "Anglais", level: 2 },
+-      { name: "Fon", level: 3 },
++      { name: "Français", level: 3 },
++      { name: "Anglais", level: 1 },
++      { name: "Fon", level: 2 },
+     ],
+   },
+   sobre: {
+@@ -419,9 +419,9 @@ export const SAMPLES = {
+       { name: "Contrôle interne" },
+     ],
+     languages: [
+-      { name: "Français", level: 4 },
+-      { name: "Anglais", level: 2 },
+-      { name: "Goun", level: 4 },
++      { name: "Français", level: 3 },
++      { name: "Anglais", level: 1 },
++      { name: "Goun", level: 3 },
+     ],
+   },
+   atelier: {
+@@ -495,9 +495,9 @@ export const SAMPLES = {
+       { name: "Typographie" },
+     ],
+     languages: [
+-      { name: "Français", level: 4 },
+-      { name: "Anglais", level: 3 },
+-      { name: "Fon", level: 4 },
++      { name: "Français", level: 3 },
++      { name: "Anglais", level: 2 },
++      { name: "Fon", level: 3 },
+     ],
+   },
+ };
+diff --git a/src/test/components.test.jsx b/src/test/components.test.jsx
+index b3ed16e..d48866e 100644
+--- a/src/test/components.test.jsx
++++ b/src/test/components.test.jsx
+@@ -394,6 +394,18 @@ describe("routing", () => {
+     expect(await screen.findByLabelText(/Prénoms/)).toHaveValue("Serge");
+   });
+ 
++  it("puts the language switch in the header, not the footer", () => {
++    window.location.hash = "";
++    render(<App />);
++    const group = screen.getByRole("group", { name: "Langue de l'interface" });
++    expect(within(screen.getByRole("banner")).getByRole("group", { name: "Langue de l'interface" })).toBe(
++      group,
++    );
++    expect(
++      within(screen.getByRole("contentinfo")).queryByRole("group", { name: "Langue de l'interface" }),
++    ).toBeNull();
++  });
++
+   it("switches the interface language", async () => {
+     window.location.hash = "";
+     render(<App />);
+diff --git a/src/test/templates.test.js b/src/test/templates.test.js
+index ff5d04a..a881c15 100644
+--- a/src/test/templates.test.js
++++ b/src/test/templates.test.js
+@@ -99,6 +99,11 @@ describe("gallery samples", () => {
+       expect(en.languages[0].name, id).toBe("French");
+     }
+   });
++  it("only uses language levels the editor knows (0 to 3)", () => {
++    for (const id of TEMPLATE_IDS) {
++      for (const l of SAMPLES[id].languages) expect([0, 1, 2, 3], `${id}: ${l.name}`).toContain(l.level);
++    }
++  });
+   it("picks the example by language", () => {
+     expect(sampleFor("stage", "en").jobTitle).toBe("Computer science student");
+     expect(sampleFor("stage", "fr").jobTitle).toBe("Étudiante en informatique");

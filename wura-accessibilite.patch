@@ -1,0 +1,241 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index 1b48828..5b1422f 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -40,11 +40,12 @@ export default function App() {
+ 
+   useEffect(() => {
+     document.documentElement.lang = settings.lang;
+-    document.title = translate(settings.lang, "meta.title");
++    const key = route === "home" ? "meta.title" : `meta.title.${route}`;
++    document.title = translate(settings.lang, key);
+     document
+       .querySelector('meta[name="description"]')
+       ?.setAttribute("content", translate(settings.lang, "meta.description"));
+-  }, [settings.lang]);
++  }, [settings.lang, route]);
+ 
+   // Picking a model brings its layout with it, otherwise someone who chose
+   // the dark-column card in the gallery would land on a plain single column
+diff --git a/src/editor/Editor.jsx b/src/editor/Editor.jsx
+index e466e03..2de570a 100644
+--- a/src/editor/Editor.jsx
++++ b/src/editor/Editor.jsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useMemo, useState } from "react";
++import { useEffect, useMemo, useRef, useState } from "react";
+ import { createPortal } from "react-dom";
+ import { useI18n } from "../i18n";
+ import { getTemplate } from "../data/templates";
+@@ -86,6 +86,16 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
+   const template = getTemplate(settings.template);
+   const textLang = settings.cvLang;
+ 
++  const titleRef = useRef(null);
++  const firstStep = useRef(true);
++  useEffect(() => {
++    if (firstStep.current) {
++      firstStep.current = false;
++      return;
++    }
++    titleRef.current?.focus({ preventScroll: true });
++  }, [step]);
++
+   const goStep = (n) => patchSettings({ step: Math.max(0, Math.min(STEP_KEYS.length - 1, n)) });
+ 
+   const next = () => {
+@@ -177,7 +187,7 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
+       case "about":
+         return (
+           <div className={styles.stack}>
+-            <h3 className={styles.subTitle}>{t("step.identity")}</h3>
++            <h2 className={styles.subTitle}>{t("step.identity")}</h2>
+             <IdentityStep
+               data={data}
+               setField={setField}
+@@ -185,7 +195,7 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
+               showErrors={showErrors}
+               textLang={textLang}
+             />
+-            <h3 className={styles.subTitle}>{t("step.profile")}</h3>
++            <h2 className={styles.subTitle}>{t("step.profile")}</h2>
+             <ProfileStep data={data} setField={setField} textLang={textLang} />
+           </div>
+         );
+@@ -300,7 +310,9 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
+               <p className={styles.stepCount}>
+                 {t("editor.stepOf", { n: step + 1, total: STEP_KEYS.length })}
+               </p>
+-              <h1 className={styles.stepTitle}>{t(`step.${STEP_KEYS[step]}`)}</h1>
++              <h1 ref={titleRef} tabIndex={-1} className={styles.stepTitle}>
++                {t(`step.${STEP_KEYS[step]}`)}
++              </h1>
+               {stepContent()}
+             </div>
+             <div className={styles.nav}>
+diff --git a/src/editor/Editor.module.css b/src/editor/Editor.module.css
+index 67efdbf..19df7d1 100644
+--- a/src/editor/Editor.module.css
++++ b/src/editor/Editor.module.css
+@@ -273,6 +273,9 @@
+   font-size: 28px;
+   margin: 4px 0 20px;
+ }
++.stepTitle:focus {
++  outline: none;
++}
+ .subTitle {
+   font-size: 19px;
+   margin-top: 8px;
+diff --git a/src/editor/Steps.jsx b/src/editor/Steps.jsx
+index 552d618..5668241 100644
+--- a/src/editor/Steps.jsx
++++ b/src/editor/Steps.jsx
+@@ -205,7 +205,7 @@ export function EducationStep({ data, setField, textLang }) {
+   ];
+   return (
+     <div className={styles.stack}>
+-      <h3 className={styles.subTitle}>{t("edu.title")}</h3>
++      <h2 className={styles.subTitle}>{t("edu.title")}</h2>
+       <p className={styles.mutedSmall}>{t("edu.hint")}</p>
+       <ItemEditor
+         items={data.education}
+@@ -230,7 +230,7 @@ export function EducationStep({ data, setField, textLang }) {
+         emptyText={t("edu.emptyText")}
+         textLang={textLang}
+       />
+-      <h3 className={styles.subTitle}>{t("cert.title")}</h3>
++      <h2 className={styles.subTitle}>{t("cert.title")}</h2>
+       <ItemEditor
+         items={data.certifications}
+         onChange={(v) => setField("certifications", v)}
+@@ -281,7 +281,7 @@ export function ExperienceStep({ data, setField, textLang }) {
+   ];
+   return (
+     <div className={styles.stack}>
+-      <h3 className={styles.subTitle}>{t("exp.title")}</h3>
++      <h2 className={styles.subTitle}>{t("exp.title")}</h2>
+       <ItemEditor
+         items={data.experiences}
+         onChange={(v) => setField("experiences", v)}
+@@ -305,7 +305,7 @@ export function ExperienceStep({ data, setField, textLang }) {
+         emptyText={t("exp.emptyText")}
+         textLang={textLang}
+       />
+-      <h3 className={styles.subTitle}>{t("proj.title")}</h3>
++      <h2 className={styles.subTitle}>{t("proj.title")}</h2>
+       <ItemEditor
+         items={data.projects}
+         onChange={(v) => setField("projects", v)}
+@@ -335,9 +335,9 @@ export function SkillsStep({ data, setField, textLang }) {
+   ];
+   return (
+     <div className={styles.stack}>
+-      <h3 className={styles.subTitle}>{t("skills.title")}</h3>
++      <h2 className={styles.subTitle}>{t("skills.title")}</h2>
+       <SkillsEditor skills={data.skills} onChange={(v) => setField("skills", v)} lang={textLang} />
+-      <h3 className={styles.subTitle}>{t("lang.title")}</h3>
++      <h2 className={styles.subTitle}>{t("lang.title")}</h2>
+       <ItemEditor
+         items={data.languages}
+         onChange={(v) => setField("languages", v)}
+@@ -408,7 +408,7 @@ export function FinishStep({ data, settings, checks, onImport, onReset, onDownlo
+       {/* The instruction above asks the user to act on the check, so the check
+           belongs here and not below a full A4 sheet in the other panel. */}
+       <div className={styles.card}>
+-        <h3 className={styles.subTitle}>{t("editor.checks")}</h3>
++        <h2 className={styles.subTitle}>{t("editor.checks")}</h2>
+         {todo.length === 0 ? (
+           <p className={styles.checkAllOk}>
+             <Icon name="check" size={18} />
+@@ -458,7 +458,7 @@ export function FinishStep({ data, settings, checks, onImport, onReset, onDownlo
+       </p>
+ 
+       <div className={styles.card}>
+-        <h3 className={styles.subTitle}>{t("finish.data")}</h3>
++        <h2 className={styles.subTitle}>{t("finish.data")}</h2>
+         <p className={styles.mutedSmall}>{t("finish.dataText")}</p>
+         <div className={styles.actions}>
+           <Button variant="secondary" size="small" onClick={doExport}>
+diff --git a/src/i18n/en.js b/src/i18n/en.js
+index 6b48199..a1b362e 100644
+--- a/src/i18n/en.js
++++ b/src/i18n/en.js
+@@ -1,6 +1,9 @@
+ export default {
+   "app.name": "Wura",
+   "meta.title": "Wura — Your path, your edge",
++  "meta.title.models": "Templates — Wura",
++  "meta.title.editor": "Editor — Wura",
++  "meta.title.privacy": "Privacy — Wura",
+   "meta.description":
+     "Wura: build a clear resume in minutes: five templates, Benin or International mode, A4 PDF with real text. Free, no account.",
+   "editor.accent": "Colour",
+diff --git a/src/i18n/fr.js b/src/i18n/fr.js
+index 6e29297..41eb74b 100644
+--- a/src/i18n/fr.js
++++ b/src/i18n/fr.js
+@@ -1,6 +1,9 @@
+ export default {
+   "app.name": "Wura",
+   "meta.title": "Wura — Ton parcours, ton atout",
++  "meta.title.models": "Modèles — Wura",
++  "meta.title.editor": "Éditeur — Wura",
++  "meta.title.privacy": "Confidentialité — Wura",
+   "meta.description":
+     "Wura : créez un CV clair en quelques minutes : cinq modèles, mode Bénin ou International, PDF A4 avec texte réel. Gratuit, sans compte.",
+   "editor.accent": "Couleur",
+diff --git a/src/test/components.test.jsx b/src/test/components.test.jsx
+index 167593d..216c58e 100644
+--- a/src/test/components.test.jsx
++++ b/src/test/components.test.jsx
+@@ -1,5 +1,5 @@
+ import { describe, expect, it, vi } from "vitest";
+-import { fireEvent, render, screen, within } from "@testing-library/react";
++import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+ import userEvent from "@testing-library/user-event";
+ import App from "../App";
+ import CVSheet from "../components/CVSheet";
+@@ -371,6 +371,42 @@ describe("routing", () => {
+     expect(within(grid).getAllByRole("button")).toHaveLength(TEMPLATE_IDS.length);
+   });
+ 
++  it("gives each screen its own page title", async () => {
++    for (const [hash, title] of [
++      ["", "Wura — Ton parcours, ton atout"],
++      ["#/models", "Modèles — Wura"],
++      ["#/editor", "Éditeur — Wura"],
++      ["#/privacy", "Confidentialité — Wura"],
++    ]) {
++      window.location.hash = hash;
++      const { unmount } = render(<App />);
++      await waitFor(() => expect(document.title).toBe(title));
++      unmount();
++    }
++  });
++
++  it("moves the focus to the step title when the step changes", async () => {
++    const user = userEvent.setup();
++    localStorage.setItem(
++      "cvgen:v2",
++      JSON.stringify({
++        data: {
++          firstName: "A",
++          lastName: "B",
++          jobTitle: "Dev",
++          email: "a@b.cc",
++          phone: "+229 01 97 00 00 00",
++        },
++        settings: { step: 0, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
++      }),
++    );
++    window.location.hash = "#/editor";
++    render(<App />);
++    await user.click(await screen.findByRole("button", { name: /Continuer/ }));
++    const title = await screen.findByRole("heading", { name: "Formation et expériences", level: 1 });
++    expect(document.activeElement).toBe(title);
++  });
++
+   it("opens a filled sample and offers both ways to use the template", async () => {
+     const user = userEvent.setup();
+     window.location.hash = "#/models";

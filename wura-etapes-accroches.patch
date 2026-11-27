@@ -1,0 +1,416 @@
+diff --git a/README.md b/README.md
+index e781b01..d95fca9 100644
+--- a/README.md
++++ b/README.md
+@@ -47,7 +47,7 @@ Un modèle est une simple configuration (ordre des sections, une ou deux colonne
+ 
+ ## Variables d'environnement (facultatives)
+ 
+-- `VITE_PORTFOLIO_URL` : lien du pied de page (par défaut gaiuschanis.netlify.app)
++- `VITE_PORTFOLIO_URL` : lien du pied de page (par défaut gaiuschanis.vercel.app)
+ - `VITE_WHATSAPP_URL` : active le lien de retour d'avis par WhatsApp
+ 
+ ## Couleur
+@@ -93,4 +93,4 @@ blanc. Pas de vert : « fait » est discret, seul « à faire » ressort.
+ 
+ Code : voir le dépôt. Polices : SIL OFL 1.1 (textes dans `src/assets/fonts` et dans le paquet @fontsource).
+ 
+-Fait par [Gaïus Chanis HONTONWAKOU](https://gaiuschanis.netlify.app)
++Fait par [Gaïus Chanis HONTONWAKOU](https://gaiuschanis.vercel.app)
+diff --git a/src/data/model.js b/src/data/model.js
+index d5ab989..7168cfe 100644
+--- a/src/data/model.js
++++ b/src/data/model.js
+@@ -233,7 +233,7 @@ export function normalizeSettings(raw) {
+   if (LAYOUT_IDS.includes(raw.layout)) s.layout = raw.layout;
+   if (TITLE_STYLES.includes(raw.titleStyle)) s.titleStyle = raw.titleStyle;
+   if (SKILL_STYLES.includes(raw.skillStyle)) s.skillStyle = raw.skillStyle;
+-  if (Number.isInteger(raw.step) && raw.step >= 0 && raw.step <= 5) s.step = raw.step;
++  if (Number.isInteger(raw.step) && raw.step >= 0 && raw.step <= 5) s.step = Math.min(raw.step, 3);
+   return s;
+ }
+ 
+diff --git a/src/editor/Editor.jsx b/src/editor/Editor.jsx
+index 3752a76..e466e03 100644
+--- a/src/editor/Editor.jsx
++++ b/src/editor/Editor.jsx
+@@ -15,7 +15,7 @@ import InAppNotice from "./InAppNotice";
+ import { EducationStep, ExperienceStep, FinishStep, IdentityStep, ProfileStep, SkillsStep } from "./Steps";
+ import styles from "./Editor.module.css";
+ 
+-const STEP_KEYS = ["identity", "profile", "education", "experience", "skills", "finish"];
++const STEP_KEYS = ["about", "background", "skills", "finish"];
+ const PAGE_CONTENT_PX = 1017;
+ const PAGE_PADDING_PX = 53;
+ 
+@@ -174,22 +174,28 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
+ 
+   const stepContent = () => {
+     switch (STEP_KEYS[step]) {
+-      case "identity":
++      case "about":
+         return (
+-          <IdentityStep
+-            data={data}
+-            setField={setField}
+-            region={settings.region}
+-            showErrors={showErrors}
+-            textLang={textLang}
+-          />
++          <div className={styles.stack}>
++            <h3 className={styles.subTitle}>{t("step.identity")}</h3>
++            <IdentityStep
++              data={data}
++              setField={setField}
++              region={settings.region}
++              showErrors={showErrors}
++              textLang={textLang}
++            />
++            <h3 className={styles.subTitle}>{t("step.profile")}</h3>
++            <ProfileStep data={data} setField={setField} textLang={textLang} />
++          </div>
++        );
++      case "background":
++        return (
++          <div className={styles.stack}>
++            <EducationStep data={data} setField={setField} textLang={textLang} />
++            <ExperienceStep data={data} setField={setField} textLang={textLang} />
++          </div>
+         );
+-      case "profile":
+-        return <ProfileStep data={data} setField={setField} textLang={textLang} />;
+-      case "education":
+-        return <EducationStep data={data} setField={setField} textLang={textLang} />;
+-      case "experience":
+-        return <ExperienceStep data={data} setField={setField} textLang={textLang} />;
+       case "skills":
+         return <SkillsStep data={data} setField={setField} textLang={textLang} />;
+       default:
+@@ -514,8 +520,6 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
+                     layout={settings.layout}
+                     titleStyle={settings.titleStyle}
+                     skillStyle={settings.skillStyle}
+-                    titleStyle={settings.titleStyle}
+-                    skillStyle={settings.skillStyle}
+                   />
+                 </div>
+               </FitPage>
+diff --git a/src/i18n/en.js b/src/i18n/en.js
+index a653922..6b48199 100644
+--- a/src/i18n/en.js
++++ b/src/i18n/en.js
+@@ -199,8 +199,10 @@ export default {
+   "editor.checksCount": "{ok} criteria out of {total}",
+   "editor.preview": "Resume preview",
+ 
++  "step.about": "Identity and summary",
++  "step.background": "Education and experience",
+   "step.identity": "Identity",
+-  "step.profile": "Profile",
++  "step.profile": "Summary",
+   "step.education": "Education",
+   "step.experience": "Experience",
+   "step.skills": "Skills",
+diff --git a/src/i18n/fr.js b/src/i18n/fr.js
+index 3321720..6e29297 100644
+--- a/src/i18n/fr.js
++++ b/src/i18n/fr.js
+@@ -204,8 +204,10 @@ export default {
+   "editor.checksCount": "{ok} critères sur {total}",
+   "editor.preview": "Aperçu du CV",
+ 
++  "step.about": "Identité et accroche",
++  "step.background": "Formation et expériences",
+   "step.identity": "Identité",
+-  "step.profile": "Profil",
++  "step.profile": "Accroche",
+   "step.education": "Formation",
+   "step.experience": "Expériences",
+   "step.skills": "Compétences",
+diff --git a/src/lib/config.js b/src/lib/config.js
+index 9855d6e..7e5b24b 100644
+--- a/src/lib/config.js
++++ b/src/lib/config.js
+@@ -1,3 +1,3 @@
+-export const PORTFOLIO_URL = import.meta.env.VITE_PORTFOLIO_URL || "https://gaiuschanis.netlify.app";
++export const PORTFOLIO_URL = import.meta.env.VITE_PORTFOLIO_URL || "https://gaiuschanis.vercel.app";
+ export const WHATSAPP_URL = import.meta.env.VITE_WHATSAPP_URL || "";
+ export const AUTHOR = "Gaïus Chanis HONTONWAKOU";
+diff --git a/src/lib/phrases.js b/src/lib/phrases.js
+index c2ccce0..1705b0f 100644
+--- a/src/lib/phrases.js
++++ b/src/lib/phrases.js
+@@ -56,67 +56,79 @@ export function applyFormula(text, suggestion) {
+ }
+ 
+ const FR_LEVELS = {
+-  l3: "Étudiant(e) en Licence 3",
+-  l2: "Étudiant(e) en Licence 2",
+-  l1: "Étudiant(e) en Licence 1",
+-  master: "Étudiant(e) en Master",
+-  graduate: "Jeune diplômé(e)",
+-  worker: "Professionnel(le)",
++  l3: { who: "Actuellement en Licence 3", join: " " },
++  l2: { who: "Actuellement en Licence 2", join: " " },
++  l1: { who: "Actuellement en Licence 1", join: " " },
++  master: { who: "Actuellement en Master", join: " " },
++  graduate: { who: "Récemment diplômé(e)", join: " en " },
++  worker: { who: "Professionnel(le)", join: " en " },
+ };
+ 
+ const EN_LEVELS = {
+-  l3: "Third-year undergraduate student",
+-  l2: "Second-year undergraduate student",
+-  l1: "First-year undergraduate student",
+-  master: "Master's student",
+-  graduate: "Recent graduate",
+-  worker: "Professional",
++  l3: { who: "Third-year undergraduate student", join: " in " },
++  l2: { who: "Second-year undergraduate student", join: " in " },
++  l1: { who: "First-year undergraduate student", join: " in " },
++  master: { who: "Master's student", join: " in " },
++  graduate: { who: "Recent graduate", join: " in " },
++  worker: { who: "Professional", join: " in " },
+ };
+ 
+ const FR_GOALS = {
+-  internship: "un stage",
+-  job: "un premier emploi",
+-  alternance: "une alternance",
+-  freelance: "des missions en freelance",
++  internship: { a: "un stage", of: "d'effectuer un stage" },
++  job: { a: "un premier emploi", of: "de débuter ma carrière" },
++  alternance: { a: "une alternance", of: "d'effectuer une alternance" },
++  freelance: { a: "des missions en freelance", of: "de réaliser des missions en freelance" },
+ };
+ 
+ const EN_GOALS = {
+-  internship: "an internship",
+-  job: "an entry-level job",
+-  alternance: "a work-study placement",
+-  freelance: "freelance assignments",
++  internship: { a: "an internship", of: "complete an internship" },
++  job: { a: "an entry-level position", of: "start my career" },
++  alternance: { a: "a work-study placement", of: "complete a work-study placement" },
++  freelance: { a: "freelance assignments", of: "deliver freelance assignments" },
+ };
+ 
+ export const LEVEL_KEYS = Object.keys(FR_LEVELS);
+ export const GOAL_KEYS = Object.keys(FR_GOALS);
+ 
++function clean(text) {
++  return text
++    .replace(/\s+/g, " ")
++    .replace(/[\s.,;:]+$/, "")
++    .trim();
++}
++
++// "Développement Full-Stack" -> "développement Full-Stack", but "IA" stays "IA"
++function lowerFirst(text) {
++  return /^\p{Lu}\p{Ll}/u.test(text) ? text[0].toLowerCase() + text.slice(1) : text;
++}
++
+ export function buildSummaries({ level, field, goal, domain, strength }, lang = "fr") {
+   const fr = lang !== "en";
+   const levels = fr ? FR_LEVELS : EN_LEVELS;
+   const goals = fr ? FR_GOALS : EN_GOALS;
+-  const who = levels[level] || levels.l3;
++  const lv = levels[level] || levels.l3;
+   const wants = goals[goal] || goals.internship;
+-  const f = field.trim();
+-  const d = domain.trim();
+-  const s = strength.trim();
++  const f = clean(field);
++  const adapt = fr ? lowerFirst : (text) => text;
++  const d = adapt(clean(domain));
++  const s = adapt(clean(strength));
++  const who = f ? `${lv.who}${lv.join}${f}` : lv.who;
+ 
+   if (fr) {
+-    const base = f ? `${who} en ${f}` : who;
+-    const target = d ? `à la recherche de ${wants} en ${d}` : `à la recherche de ${wants}`;
+-    const asset = s ? ` Je mets à votre service ${s}.` : "";
++    const inD = d ? ` en ${d}` : "";
++    const asset = s ? ` Mes atouts : ${s}.` : "";
+     return [
+-      `${base}, ${target}.${asset}`,
+-      `${base} motivé(e) et rigoureux(se), je recherche ${wants}${d ? ` dans le domaine ${d}` : ""} afin de mettre en pratique mes acquis.${asset}`,
+-      `${base}. Je souhaite rejoindre une équipe${d ? ` ${d}` : ""} pour ${wants.replace(/^un |^une |^des /, "")} et contribuer concrètement aux projets.${asset}`,
++      `${who}, je recherche ${wants.a}${inD} afin de mettre en pratique mes connaissances dans un cadre professionnel.${asset}`,
++      `${who}, je souhaite mettre mes compétences${inD} au service d'une équipe afin ${wants.of} et de contribuer concrètement à ses projets.${asset}`,
++      `${who}, avec l'envie d'apprendre et de progresser au contact de professionnels, je recherche ${wants.a}${inD}.${asset}`,
+     ].map(tidy);
+   }
+-  const base = f ? `${who} in ${f}` : who;
+-  const target = d ? `looking for ${wants} in ${d}` : `looking for ${wants}`;
+-  const asset = s ? ` I bring ${s}.` : "";
++  const inD = d ? ` in ${d}` : "";
++  const asset = s ? ` My strengths: ${s}.` : "";
+   return [
+-    `${base}, ${target}.${asset}`,
+-    `${base}, motivated and rigorous, seeking ${wants}${d ? ` in ${d}` : ""} to apply what I have learned.${asset}`,
+-    `${base}. I want to join a team${d ? ` in ${d}` : ""} and contribute to real projects.${asset}`,
++    `${who}, seeking ${wants.a}${inD} to apply my knowledge in a professional setting.${asset}`,
++    `${who}, eager to join a team${inD} in order to ${wants.of} and contribute meaningfully to its projects.${asset}`,
++    `${who}. Eager to learn and grow alongside experienced professionals, I am looking for ${wants.a}${inD}.${asset}`,
+   ].map(tidy);
+ }
+ 
+diff --git a/src/lib/validate.js b/src/lib/validate.js
+index b7d4e80..3c73634 100644
+--- a/src/lib/validate.js
++++ b/src/lib/validate.js
+@@ -136,10 +136,10 @@ const CHECK_STEP = {
+   title: 0,
+   email: 0,
+   phone: 0,
+-  summary: 1,
+-  education: 2,
+-  experience: 3,
+-  skills: 4,
++  summary: 0,
++  education: 1,
++  experience: 1,
++  skills: 2,
+ };
+ 
+ export function missingImportant(checks) {
+diff --git a/src/test/components.test.jsx b/src/test/components.test.jsx
+index b7b6c4a..167593d 100644
+--- a/src/test/components.test.jsx
++++ b/src/test/components.test.jsx
+@@ -162,12 +162,12 @@ describe("Editor", () => {
+     await user.type(screen.getByLabelText(/E-mail/), "pas-un-email");
+     await user.click(screen.getByRole("button", { name: /Continuer/ }));
+     expect(screen.getByText("Adresse e-mail non valide.")).toBeInTheDocument;
+-    expect(screen.queryByRole("heading", { name: "Profil", level: 1 })).toBeNull();
++    expect(screen.queryByRole("heading", { name: "Formation et expériences", level: 1 })).toBeNull();
+ 
+     await user.clear(screen.getByLabelText(/E-mail/));
+     await user.type(screen.getByLabelText(/E-mail/), "a@b.cc");
+     await user.click(screen.getByRole("button", { name: /Continuer/ }));
+-    expect(await screen.findByRole("heading", { name: "Profil", level: 1 })).toBeTruthy();
++    expect(await screen.findByRole("heading", { name: "Formation et expériences", level: 1 })).toBeTruthy();
+   });
+ 
+   it("updates the preview as the user types", async () => {
+@@ -202,12 +202,12 @@ describe("list editing (education step)", () => {
+       "cvgen:v2",
+       JSON.stringify({
+         data: {},
+-        settings: { step: 2, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
++        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+       }),
+     );
+     const user = userEvent.setup();
+     openEditor();
+-    await screen.findByRole("heading", { name: "Formation", level: 1 });
++    await screen.findByRole("heading", { name: "Formation et expériences", level: 1 });
+     return user;
+   }
+ 
+@@ -262,7 +262,7 @@ describe("writing assistant", () => {
+       "cvgen:v2",
+       JSON.stringify({
+         data: { summary: "Je suis bon en React." },
+-        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
++        settings: { step: 0, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+       }),
+     );
+     const user = userEvent.setup();
+@@ -278,7 +278,7 @@ describe("writing assistant", () => {
+       "cvgen:v2",
+       JSON.stringify({
+         data: {},
+-        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
++        settings: { step: 0, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+       }),
+     );
+     const user = userEvent.setup();
+@@ -296,7 +296,7 @@ describe("writing assistant", () => {
+       "cvgen:v2",
+       JSON.stringify({
+         data: { summary: "Bonjour" },
+-        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
++        settings: { step: 0, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+       }),
+     );
+     const user = userEvent.setup();
+@@ -314,7 +314,7 @@ describe("date fields", () => {
+       "cvgen:v2",
+       JSON.stringify({
+         data: {},
+-        settings: { step: 2, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
++        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+       }),
+     );
+     const user = userEvent.setup();
+@@ -334,7 +334,7 @@ describe("date fields", () => {
+       "cvgen:v2",
+       JSON.stringify({
+         data: { education: [{ id: "e", school: "IFRI", startDate: "09/2024", endDate: "" }] },
+-        settings: { step: 2, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
++        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+       }),
+     );
+     const user = userEvent.setup();
+@@ -349,7 +349,7 @@ describe("date fields", () => {
+       "cvgen:v2",
+       JSON.stringify({
+         data: { education: [{ id: "e", school: "IFRI", startDate: "rentrée 2024", endDate: "" }] },
+-        settings: { step: 2, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
++        settings: { step: 1, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+       }),
+     );
+     const user = userEvent.setup();
+diff --git a/src/test/phrases.test.js b/src/test/phrases.test.js
+index b9f62d1..1ba2228 100644
+--- a/src/test/phrases.test.js
++++ b/src/test/phrases.test.js
+@@ -45,4 +45,29 @@ describe("buildSummaries", () => {
+     const v = buildSummaries({ ...input, field: "", domain: "", strength: "" }, "fr");
+     v.forEach((text) => expect(text).not.toMatch(/\s{2,}| ,| \./));
+   });
++  it("writes correct French without gendered forms for a student", () => {
++    const v = buildSummaries(input, "fr");
++    v.forEach((text) => {
++      expect(text).not.toMatch(/\(e\)|de un |de une /);
++    });
++    expect(v[0]).toContain("je recherche un stage en développement web");
++  });
++  it("lowers the first letter of the target field and cleans the strength", () => {
++    const v = buildSummaries(
++      { ...input, domain: "Développement Full-Stack", strength: "Facilité d'apprentissage." },
++      "fr",
++    );
++    expect(v[0]).toContain("en développement Full-Stack");
++    expect(v[0]).toContain("Mes atouts : facilité d'apprentissage.");
++    expect(v[0]).not.toContain("..");
++  });
++  it("keeps an acronym as typed", () => {
++    expect(buildSummaries({ ...input, domain: "IA" }, "fr")[0]).toContain("en IA");
++  });
++  it("writes the whole sentence in English when the CV is in English", () => {
++    buildSummaries(input, "en").forEach((text) => {
++      expect(text).not.toMatch(/Actuellement|je |stage|Mes atouts/);
++      expect(text).toContain("My strengths: rigueur.");
++    });
++  });
+ });
+diff --git a/src/test/validate.test.js b/src/test/validate.test.js
+index 8c220ee..178b4ba 100644
+--- a/src/test/validate.test.js
++++ b/src/test/validate.test.js
+@@ -190,8 +190,10 @@ describe("missingImportant", () => {
+ 
+   it("points each gap at the step that fixes it", () => {
+     expect(stepForCheck("email")).toBe(0);
+-    expect(stepForCheck("education")).toBe(2);
+-    expect(stepForCheck("experience")).toBe(3);
++    expect(stepForCheck("summary")).toBe(0);
++    expect(stepForCheck("education")).toBe(1);
++    expect(stepForCheck("experience")).toBe(1);
++    expect(stepForCheck("skills")).toBe(2);
+     expect(stepForCheck("inconnu")).toBe(0);
+   });
+ });

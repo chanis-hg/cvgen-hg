@@ -1,0 +1,784 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index 2cc6fa7..e341e84 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -62,6 +62,7 @@ export default function App() {
+       settings: {
+         ...settings,
+         template: id,
++        cvLang: settings.lang,
+         layout: SAMPLE_LAYOUTS[id] ?? getTemplate(id).defaultLayout,
+         accent: SAMPLE_ACCENTS[id] ?? settings.accent,
+         titleStyle: SAMPLE_TITLE_STYLES[id] ?? settings.titleStyle,
+@@ -84,7 +85,6 @@ export default function App() {
+         navigate={navigate}
+         hasSaved={cv.hasSaved}
+         region={settings.region}
+-        cvLang={settings.cvLang}
+         theme={theme}
+         onToggleTheme={toggleTheme}
+       />
+diff --git a/src/components/Landing.jsx b/src/components/Landing.jsx
+index 3eda4fa..9cd383f 100644
+--- a/src/components/Landing.jsx
++++ b/src/components/Landing.jsx
+@@ -108,10 +108,10 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
+                 persuasive thing on the page is the thing being sold */}
+               <div className={styles.heroSheet}>
+                 <SheetPreview
+-                  data={normalizeData(sampleFor("stage"))}
++                  data={normalizeData(sampleFor("stage", lang))}
+                   templateId="stage"
+                   region="benin"
+-                  cvLang="fr"
++                  cvLang={lang}
+                   accent={SAMPLE_ACCENTS.stage}
+                   layout={SAMPLE_LAYOUTS.stage}
+                   titleStyle={SAMPLE_TITLE_STYLES.stage}
+@@ -154,10 +154,10 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
+               <li key={id} className={styles.shelfItem}>
+                 <div className={styles.thumbBox}>
+                   <SheetPreview
+-                    data={normalizeData(sampleFor(id))}
++                    data={normalizeData(sampleFor(id, lang))}
+                     templateId={id}
+                     region="benin"
+-                    cvLang="fr"
++                    cvLang={lang}
+                     accent={SAMPLE_ACCENTS[id]}
+                     layout={SAMPLE_LAYOUTS[id]}
+                     titleStyle={SAMPLE_TITLE_STYLES[id]}
+diff --git a/src/components/TemplatePicker.jsx b/src/components/TemplatePicker.jsx
+index 4fffdc6..79a7086 100644
+--- a/src/components/TemplatePicker.jsx
++++ b/src/components/TemplatePicker.jsx
+@@ -103,11 +103,10 @@ export default function TemplatePicker({
+   navigate,
+   hasSaved,
+   region = "benin",
+-  cvLang = "fr",
+   theme,
+   onToggleTheme,
+ }) {
+-  const { t } = useI18n();
++  const { t, lang } = useI18n();
+   const [situation, setSituation] = useState("all");
+   const [openId, setOpenId] = useState(null);
+   const [confirming, setConfirming] = useState(false);
+@@ -118,10 +117,10 @@ export default function TemplatePicker({
+   const samples = useMemo(() => {
+     const out = {};
+     Object.keys(TEMPLATES).forEach((id) => {
+-      out[id] = normalizeData(sampleFor(id));
++      out[id] = normalizeData(sampleFor(id, lang));
+     });
+     return out;
+-  }, []);
++  }, [lang]);
+ 
+   const close = () => {
+     setOpenId(null);
+@@ -185,7 +184,7 @@ export default function TemplatePicker({
+                       data={samples[id]}
+                       templateId={id}
+                       region={region}
+-                      cvLang={cvLang}
++                      cvLang={lang}
+                       accent={SAMPLE_ACCENTS[id]}
+                       layout={SAMPLE_LAYOUTS[id]}
+                       titleStyle={SAMPLE_TITLE_STYLES[id]}
+@@ -231,7 +230,7 @@ export default function TemplatePicker({
+                   data={samples[openId]}
+                   templateId={openId}
+                   region={region}
+-                  cvLang={cvLang}
++                  cvLang={lang}
+                   accent={SAMPLE_ACCENTS[openId]}
+                   layout={SAMPLE_LAYOUTS[openId]}
+                   titleStyle={SAMPLE_TITLE_STYLES[openId]}
+diff --git a/src/data/samples.js b/src/data/samples.js
+index e03ab26..5a9bda9 100644
+--- a/src/data/samples.js
++++ b/src/data/samples.js
+@@ -502,6 +502,237 @@ export const SAMPLES = {
+   },
+ };
+ 
++function withText(base, text) {
++  const out = { ...base, ...text };
++  for (const key of ["education", "certifications", "experiences", "projects", "skills", "languages"]) {
++    if (text[key]) out[key] = base[key].map((item, i) => ({ ...item, ...text[key][i] }));
++  }
++  return out;
++}
++
++export const SAMPLES_EN = {
++  stage: withText(SAMPLES.stage, {
++    jobTitle: "Computer science student",
++    location: "Abomey-Calavi, Benin",
++    summary:
++      "Second-year computer science student at IFRI. I am looking for a three-month web development internship to put what I am learning into practice and discover teamwork.",
++    education: [
++      {
++        school: "IFRI — University of Abomey-Calavi",
++        degree: "Bachelor's in Computer Science",
++        detail: "Algorithms, databases, web development.",
++      },
++      { degree: "Baccalauréat (Series D)", detail: "Passed with honours." },
++    ],
++    certifications: [{}, { name: "React Fundamentals" }],
++    projects: [
++      {
++        description:
++          "Showcase site for a local seamstress: catalogue of designs and contact through WhatsApp. In use for six months.",
++      },
++      {
++        name: "Expense Tracker",
++        description:
++          "Small budgeting app that works without a connection, written to practise forms and local storage.",
++      },
++    ],
++    languages: [{ name: "French" }, {}, { name: "English" }],
++  }),
++
++  chrono: withText(SAMPLES.chrono, {
++    jobTitle: "Accountant",
++    location: "Cotonou, Benin",
++    summary:
++      "Eight years of accounting in SMEs and in a firm. I keep complete books from supporting documents to the balance sheet, under SYSCOHADA standards, and I train teams on the tools.",
++    education: [
++      { school: "ENEAM — University of Abomey-Calavi", degree: "Bachelor's in Accounting and Management" },
++    ],
++    certifications: [{ name: "Sage 100 Accounting" }],
++    experiences: [
++      {
++        company: "Tchibozo & Associates",
++        position: "Senior accountant",
++        description:
++          "Keep the complete books of eleven clients, from data entry to the balance sheet. Prepare the monthly tax returns. Trained two assistants on Sage.",
++      },
++      {
++        company: "Ets. Hounkpatin",
++        position: "Accountant",
++        description:
++          "General accounting and payroll for a company of thirty employees. Set up stock tracking, which reduced inventory discrepancies.",
++      },
++      {
++        company: "Tchibozo & Associates",
++        position: "Accounting assistant",
++        description: "Data entry of supporting documents and bank reconciliations.",
++      },
++    ],
++    skills: [{}, {}, { name: "Advanced Excel" }, { name: "Payroll" }, { name: "Tax filings" }],
++    languages: [{ name: "French" }, { name: "English" }],
++  }),
++
++  hybride: withText(SAMPLES.hybride, {
++    jobTitle: "Digital communications officer",
++    location: "Porto-Novo, Benin",
++    summary:
++      "Six years in institutional communications, now moving into digital marketing. I write, manage pages and analyse what posts actually deliver.",
++    education: [
++      {
++        school: "FLLAC — University of Abomey-Calavi",
++        degree: "Bachelor's in Modern Languages and Literature",
++      },
++    ],
++    certifications: [{ name: "Fundamentals of Digital Marketing" }, {}],
++    experiences: [
++      {
++        position: "Communications officer",
++        description:
++          "Writing materials and running social media. The Facebook page grew from 2,000 to 18,000 followers in three years.",
++      },
++      {
++        company: "Porto-Novo City Hall",
++        position: "Communications assistant",
++        description: "Covered municipal events and wrote the quarterly newsletter.",
++      },
++    ],
++    skills: [{ name: "Web writing" }, {}, {}, {}, { name: "Photography" }],
++    languages: [{ name: "French" }, { name: "English" }, { name: "Goun" }],
++  }),
++
++  dev: withText(SAMPLES.dev, {
++    jobTitle: "Web developer",
++    location: "Cotonou, Benin",
++    summary:
++      "Web developer with two years of experience. I build lightweight interfaces designed for slow connections and entry-level phones.",
++    education: [
++      { school: "IFRI — University of Abomey-Calavi", degree: "Bachelor's in Software Engineering" },
++    ],
++    experiences: [
++      {
++        company: "Lumen Agency, Cotonou",
++        position: "Front-end developer",
++        description:
++          "Build client websites in React. Cut the home page weight of the largest client to a third: it now loads in under two seconds on 3G.",
++      },
++      {
++        position: "Web developer",
++        description: "Showcase sites and online shops for shopkeepers in Cotonou and Calavi.",
++      },
++    ],
++    projects: [
++      { description: "Offline order book for small businesses. Syncs when the network comes back." },
++      { description: "Moto-taxi (zémidjan) fare calculator based on the real distance of the trip." },
++    ],
++    languages: [{ name: "French" }, { name: "English" }],
++  }),
++
++  vitrine: withText(SAMPLES.vitrine, {
++    jobTitle: "Graphic designer",
++    location: "Cotonou, Benin",
++    summary:
++      "Graphic designer with four years in brand identity and publishing. I mostly work for local brands that want to stand tall against the big names.",
++    education: [{ school: "IMA — Applied Multimedia Institute", degree: "Bachelor's in Graphic Design" }],
++    experiences: [
++      {
++        position: "Graphic designer",
++        description:
++          "Brand identities and packaging for Beninese food and agriculture brands. About fifteen brand guidelines delivered.",
++      },
++      {
++        company: "Tundé Printing",
++        position: "Layout artist",
++        description: "Page layout and file preparation for offset printing.",
++      },
++    ],
++    projects: [
++      {
++        name: "Adjagbo Collection",
++        description:
++          "Series of posters about the markets of Cotonou, exhibited at the Cultural Centre in 2025.",
++      },
++    ],
++    skills: [{}, {}, {}, {}, { name: "Typography" }, { name: "Brand identity" }],
++    languages: [{ name: "French" }, { name: "English" }, {}],
++  }),
++
++  sobre: withText(SAMPLES.sobre, {
++    jobTitle: "Accounting manager",
++    location: "Porto-Novo, Benin",
++    summary:
++      "Nine years of accounting in SMEs, from the purchase journal to the tax return package. I am looking for an administrative and financial manager position in a growing organisation.",
++    education: [
++      {
++        school: "ENEAM — University of Abomey-Calavi",
++        degree: "Master's in Financial and Accounting Management",
++      },
++      { school: "ENEAM — University of Abomey-Calavi", degree: "Bachelor's in Accounting and Management" },
++    ],
++    certifications: [
++      { name: "Revised SYSCOHADA", issuer: "Order of Chartered Accountants" },
++      { name: "Advanced Excel" },
++    ],
++    experiences: [
++      {
++        position: "Head accountant",
++        company: "Sèmè Distribution Group",
++        description:
++          "Complete accounting for three entities.\nMonthly close reduced from three weeks to eight days.\nSupervision of two accountants and an intern.",
++      },
++      {
++        position: "Accountant",
++        company: "Benin Agro Services",
++        description:
++          "Monthly tax and social security filings.\nBank reconciliations and follow-up of customer receivables.",
++      },
++      {
++        position: "Accounting assistant",
++        company: "Adjakpa & Associates",
++        description: "Data entry of supporting documents and preparation of audit files.",
++      },
++    ],
++    skills: [
++      {},
++      { name: "Sage Accounting" },
++      {},
++      { name: "Tax filings" },
++      { name: "Payroll" },
++      { name: "Internal control" },
++    ],
++    languages: [{ name: "French" }, { name: "English" }, {}],
++  }),
++
++  atelier: withText(SAMPLES.atelier, {
++    jobTitle: "Designer & front-end developer",
++    location: "Cotonou, Benin",
++    summary:
++      "I design interfaces and I code them. Four years working with shopkeepers and associations in Benin, mostly on sites that have to stay fast on a slow network.",
++    education: [{ school: "IFRI — University of Abomey-Calavi", degree: "Bachelor's in Computer Science" }],
++    certifications: [{}, { name: "Figma for Product Teams" }],
++    experiences: [
++      {
++        position: "Front-end developer",
++        description:
++          "Showcase sites and online shops for about ten local clients.\nPage weight cut to a third by reworking images and fonts.\nFigma mockups handed straight over as code.",
++      },
++      {
++        position: "Freelance web designer",
++        company: "Self-employed",
++        description:
++          "Brand identity and website for traders at Dantokpa.\nTraining clients to update their own content.",
++      },
++    ],
++    projects: [
++      {
++        description:
++          "Map of the markets of Cotonou with opening hours and indicative prices. Works offline after the first visit.",
++      },
++      { description: "Small library of patterns inspired by Beninese fabrics, free to use." },
++    ],
++    skills: [{}, {}, {}, { name: "Accessibility" }, { name: "Design systems" }, {}],
++    languages: [{ name: "French" }, { name: "English" }, {}],
++  }),
++};
++
+ /**
+  * A different accent per sample, so the gallery shows the colour choice
+  * existing rather than describing it. These are only the examples' colours;
+@@ -551,6 +782,7 @@ export const SAMPLE_ACCENTS = {
+ };
+ 
+ /** The sample written for a template, or the student one as a fallback. */
+-export function sampleFor(templateId) {
+-  return SAMPLES[templateId] || SAMPLES.stage;
++export function sampleFor(templateId, lang = "fr") {
++  const samples = lang === "en" ? SAMPLES_EN : SAMPLES;
++  return samples[templateId] || samples.stage;
+ }
+diff --git a/src/data/suggestions.en.js b/src/data/suggestions.en.js
+new file mode 100644
+index 0000000..aea91a0
+--- /dev/null
++++ b/src/data/suggestions.en.js
+@@ -0,0 +1,202 @@
++export const SKILLS_EN = {
++  "API REST": "REST API",
++  "Tests unitaires": "Unit testing",
++  "Accessibilité web": "Web accessibility",
++  "Référencement (SEO)": "SEO",
++  Statistiques: "Statistics",
++  "Analyse de données": "Data analysis",
++  "Modélisation financière": "Financial modelling",
++  "Montage vidéo": "Video editing",
++  Photographie: "Photography",
++  "Identité visuelle": "Brand identity",
++  Maquettage: "Wireframing",
++  "Saisie de données": "Data entry",
++  "Rédaction administrative": "Administrative writing",
++  "Classement et archivage": "Filing and archiving",
++  "Accueil et standard": "Reception and switchboard",
++  "Comptabilité générale": "General accounting",
++  "Sage Comptabilité": "Sage Accounting",
++  "Sage Paie": "Sage Payroll",
++  "Déclarations fiscales": "Tax filings",
++  "Rapprochement bancaire": "Bank reconciliation",
++  "Gestion de la paie": "Payroll management",
++  "Contrôle de gestion": "Management accounting",
++  "Audit interne": "Internal audit",
++  "Rédaction d'actes": "Legal drafting",
++  "Gestion de projet": "Project management",
++  "Méthode agile": "Agile methodology",
++  "Prospection commerciale": "Sales prospecting",
++  Négociation: "Negotiation",
++  "Service client": "Customer service",
++  "Gestion des stocks": "Inventory management",
++  Caisse: "Cash handling",
++  "Rédaction web": "Web writing",
++  "Création de contenu": "Content creation",
++  "Relations presse": "Press relations",
++  "Organisation d'événements": "Event planning",
++  "Marketing digital": "Digital marketing",
++  "Publicité en ligne": "Online advertising",
++  "Premiers secours": "First aid",
++  "Soins infirmiers": "Nursing care",
++  "Hygiène et sécurité": "Health and safety",
++  "Préparation de cours": "Lesson planning",
++  "Encadrement de groupe": "Group supervision",
++  Tutorat: "Tutoring",
++  "Maintenance informatique": "IT maintenance",
++  "Réseaux informatiques": "Computer networking",
++  "Électricité bâtiment": "Building electrics",
++  Soudure: "Welding",
++  "Mécanique automobile": "Automotive mechanics",
++  "Froid et climatisation": "Refrigeration and air conditioning",
++  Couture: "Sewing",
++  "Conduite (permis B)": "Driving (category B licence)",
++  Topographie: "Surveying",
++  "Dessin technique": "Technical drawing",
++  Agronomie: "Agronomy",
++  Élevage: "Livestock farming",
++  "Transformation agroalimentaire": "Food processing",
++};
++
++export const LANGUAGES_EN = {
++  Français: "French",
++  Anglais: "English",
++  "Peulh (Fulfulde)": "Fula (Fulfulde)",
++  Espagnol: "Spanish",
++  Allemand: "German",
++  Arabe: "Arabic",
++  "Chinois (mandarin)": "Chinese (Mandarin)",
++  Portugais: "Portuguese",
++  Italien: "Italian",
++  Russe: "Russian",
++  Turc: "Turkish",
++  "Langue des signes": "Sign language",
++};
++
++export const SCHOOLS_EN = {
++  "Université d'Abomey-Calavi (UAC)": "University of Abomey-Calavi (UAC)",
++  "Université de Parakou (UP)": "University of Parakou (UP)",
++  "Université Nationale des Sciences, Technologies, Ingénierie et Mathématiques (UNSTIM)":
++    "National University of Science, Technology, Engineering and Mathematics (UNSTIM)",
++  "Université Nationale d'Agriculture (UNA)": "National University of Agriculture (UNA)",
++  "IFRI — Institut de Formation et de Recherche en Informatique":
++    "IFRI — Institute of Training and Research in Computer Science",
++  "ENEAM — École Nationale d'Économie Appliquée et de Management":
++    "ENEAM — National School of Applied Economics and Management",
++  "EPAC — École Polytechnique d'Abomey-Calavi": "EPAC — Polytechnic School of Abomey-Calavi",
++  "ENAM — École Nationale d'Administration et de Magistrature":
++    "ENAM — National School of Administration and Magistracy",
++  "ENS — École Normale Supérieure de Porto-Novo": "ENS — Higher Teacher Training College of Porto-Novo",
++  "IMSP — Institut de Mathématiques et de Sciences Physiques":
++    "IMSP — Institute of Mathematics and Physical Sciences",
++  "FASEG — Faculté des Sciences Économiques et de Gestion": "FASEG — Faculty of Economics and Management",
++  "FADESP — Faculté de Droit et de Sciences Politiques": "FADESP — Faculty of Law and Political Science",
++  "FAST — Faculté des Sciences et Techniques": "FAST — Faculty of Science and Technology",
++  "FLASH — Faculté des Lettres, Arts et Sciences Humaines": "FLASH — Faculty of Arts and Humanities",
++  "FSS — Faculté des Sciences de la Santé": "FSS — Faculty of Health Sciences",
++  "INJEPS — Institut National de la Jeunesse, de l'Éducation Physique et du Sport":
++    "INJEPS — National Institute of Youth, Physical Education and Sport",
++  "INMeS — Institut National Médico-Sanitaire": "INMeS — National Medical and Health Institute",
++  "UCAO — Université Catholique de l'Afrique de l'Ouest": "UCAO — Catholic University of West Africa",
++  "ESGIS Bénin": "ESGIS Benin",
++  "HECM — Haute École de Commerce et de Management": "HECM — Higher School of Commerce and Management",
++  "PIGIER Bénin": "PIGIER Benin",
++  "IMA — Institut de Multimédia Appliqué": "IMA — Applied Multimedia Institute",
++  "Lycée technique": "Technical high school",
++  "Centre de formation professionnelle": "Vocational training centre",
++};
++
++export const DEGREES_EN = {
++  "Licence en informatique": "Bachelor's in Computer Science",
++  "Licence en génie logiciel": "Bachelor's in Software Engineering",
++  "Licence en sciences économiques": "Bachelor's in Economics",
++  "Licence en gestion": "Bachelor's in Management",
++  "Licence en comptabilité et gestion": "Bachelor's in Accounting and Management",
++  "Licence en droit": "Bachelor's in Law",
++  "Licence en communication": "Bachelor's in Communication",
++  "Licence en lettres modernes": "Bachelor's in Modern Languages and Literature",
++  "Licence en anglais": "Bachelor's in English",
++  "Licence professionnelle": "Professional Bachelor's degree",
++  "Master en informatique": "Master's in Computer Science",
++  "Master en gestion": "Master's in Management",
++  "Master en finance": "Master's in Finance",
++  "Master en droit": "Master's in Law",
++  "Master en communication": "Master's in Communication",
++  "Master en sciences de l'éducation": "Master's in Education Sciences",
++  Doctorat: "PhD",
++  "DUT — Diplôme Universitaire de Technologie": "DUT — University Diploma of Technology",
++  "BTS — Brevet de Technicien Supérieur": "BTS — Advanced Technician Certificate",
++  "Baccalauréat série A": "Baccalauréat (Series A)",
++  "Baccalauréat série B": "Baccalauréat (Series B)",
++  "Baccalauréat série C": "Baccalauréat (Series C)",
++  "Baccalauréat série D": "Baccalauréat (Series D)",
++  "Baccalauréat série E": "Baccalauréat (Series E)",
++  "Baccalauréat série F": "Baccalauréat (Series F)",
++  "Baccalauréat série G": "Baccalauréat (Series G)",
++  "BEPC — Brevet d'Études du Premier Cycle": "BEPC — Lower Secondary Certificate",
++  "CAP — Certificat d'Aptitude Professionnelle": "CAP — Vocational Aptitude Certificate",
++  "Formation professionnelle": "Vocational training",
++};
++
++export const JOB_TITLES_EN = {
++  "Développeur web": "Web developer",
++  "Développeuse web": "Web developer",
++  "Développeur front-end": "Front-end developer",
++  "Développeur back-end": "Back-end developer",
++  "Développeur full-stack": "Full-stack developer",
++  "Développeur mobile": "Mobile developer",
++  "Intégrateur web": "Web integrator",
++  "Administrateur systèmes et réseaux": "Systems and network administrator",
++  "Technicien informatique": "IT technician",
++  "Technicien de maintenance": "Maintenance technician",
++  "Analyste de données": "Data analyst",
++  "Chef de projet digital": "Digital project manager",
++  "Designer graphique": "Graphic designer",
++  "Designer UI/UX": "UI/UX designer",
++  Infographiste: "Graphic artist",
++  "Monteur vidéo": "Video editor",
++  "Chargé de communication": "Communications officer",
++  "Chargé de marketing digital": "Digital marketing officer",
++  "Rédacteur web": "Web writer",
++  "Assistant de communication": "Communications assistant",
++  Comptable: "Accountant",
++  "Aide-comptable": "Accounting clerk",
++  "Assistant comptable": "Accounting assistant",
++  "Chef comptable": "Chief accountant",
++  "Contrôleur de gestion": "Management controller",
++  "Auditeur junior": "Junior auditor",
++  "Gestionnaire de portefeuille clients": "Client portfolio manager",
++  "Agent de microfinance": "Microfinance officer",
++  Caissier: "Cashier",
++  "Agent commercial": "Sales agent",
++  "Commercial terrain": "Field sales representative",
++  "Chargé de clientèle": "Customer relations officer",
++  "Assistant administratif": "Administrative assistant",
++  Secrétaire: "Secretary",
++  "Assistant de direction": "Executive assistant",
++  "Gestionnaire des ressources humaines": "Human resources manager",
++  "Assistant RH": "HR assistant",
++  Logisticien: "Logistics officer",
++  Magasinier: "Storekeeper",
++  "Gestionnaire de stocks": "Inventory manager",
++  "Agent de saisie": "Data entry clerk",
++  Enseignant: "Teacher",
++  "Professeur de collège": "Secondary school teacher",
++  Répétiteur: "Private tutor",
++  Formateur: "Trainer",
++  Infirmier: "Nurse",
++  "Aide-soignant": "Nursing assistant",
++  "Technicien de laboratoire": "Laboratory technician",
++  Agronome: "Agronomist",
++  "Technicien agricole": "Agricultural technician",
++  "Chargé de projet": "Project officer",
++  Stagiaire: "Intern",
++  "Stagiaire en développement web": "Web development intern",
++  "Stagiaire en comptabilité": "Accounting intern",
++};
++
++export const CERT_ISSUERS_EN = {
++  "Ordre des experts-comptables": "Order of Chartered Accountants",
++  "Chambre de Commerce et d'Industrie du Bénin": "Chamber of Commerce and Industry of Benin",
++  "Croix-Rouge": "Red Cross",
++  "Autre organisme": "Other organisation",
++};
+diff --git a/src/data/suggestions.js b/src/data/suggestions.js
+index 95f393e..e1bba5a 100644
+--- a/src/data/suggestions.js
++++ b/src/data/suggestions.js
+@@ -1,3 +1,12 @@
++import {
++  CERT_ISSUERS_EN,
++  DEGREES_EN,
++  JOB_TITLES_EN,
++  LANGUAGES_EN,
++  SCHOOLS_EN,
++  SKILLS_EN,
++} from "./suggestions.en";
++
+ // Listes de suggestions, une par champ. Elles ne se mélangent jamais : une
+ // langue n'apparaît pas dans les compétences, un établissement n'apparaît
+ // pas dans les diplômes. Une liste qui propose n'importe quoi fait perdre
+@@ -374,6 +383,21 @@ export const TECH_STACK = [
+ // Quel champ reçoit quelle liste. Un champ absent d'ici n'a pas de
+ // suggestions, et c'est voulu : un résumé personnel, un nom de projet ou
+ // un nom d'entreprise n'a rien à faire dans une liste toute faite.
++const translate = (list, words) => [...new Set(list.map((item) => words[item] ?? item))];
++
++const JOB_TITLES_IN_ENGLISH = translate(JOB_TITLES, JOB_TITLES_EN);
++
++const SUGGESTIONS_EN = {
++  skills: translate(SKILLS, SKILLS_EN),
++  languages: translate(LANGUAGES, LANGUAGES_EN),
++  school: translate(SCHOOLS, SCHOOLS_EN),
++  degree: translate(DEGREES, DEGREES_EN),
++  jobTitle: JOB_TITLES_IN_ENGLISH,
++  position: JOB_TITLES_IN_ENGLISH,
++  issuer: translate(CERT_ISSUERS, CERT_ISSUERS_EN),
++  stack: TECH_STACK,
++};
++
+ export const SUGGESTIONS = {
+   skills: SKILLS,
+   languages: LANGUAGES,
+@@ -385,6 +409,7 @@ export const SUGGESTIONS = {
+   stack: TECH_STACK,
+ };
+ 
+-export function suggestionsFor(field) {
+-  return SUGGESTIONS[field] ?? null;
++export function suggestionsFor(field, lang = "fr") {
++  const lists = lang === "en" ? SUGGESTIONS_EN : SUGGESTIONS;
++  return lists[field] ?? null;
+ }
+diff --git a/src/editor/Editor.jsx b/src/editor/Editor.jsx
+index 569e7d2..27f522a 100644
+--- a/src/editor/Editor.jsx
++++ b/src/editor/Editor.jsx
+@@ -176,7 +176,13 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
+     switch (STEP_KEYS[step]) {
+       case "identity":
+         return (
+-          <IdentityStep data={data} setField={setField} region={settings.region} showErrors={showErrors} />
++          <IdentityStep
++            data={data}
++            setField={setField}
++            region={settings.region}
++            showErrors={showErrors}
++            textLang={textLang}
++          />
+         );
+       case "profile":
+         return <ProfileStep data={data} setField={setField} textLang={textLang} />;
+diff --git a/src/editor/ItemEditor.jsx b/src/editor/ItemEditor.jsx
+index b4733e9..0a7ead7 100644
+--- a/src/editor/ItemEditor.jsx
++++ b/src/editor/ItemEditor.jsx
+@@ -125,7 +125,7 @@ export default function ItemEditor({
+     // Un champ ne reçoit de liste que s'il la déclare lui-même. Se fier au
+     // nom de la clé mélangerait les rubriques : « name » désigne aussi bien
+     // une certification qu'un projet ou une langue.
+-    const list = f.suggest ? suggestionsFor(f.suggest) : null;
++    const list = f.suggest ? suggestionsFor(f.suggest, textLang) : null;
+     if (list) {
+       return (
+         <Suggest
+diff --git a/src/editor/SkillsEditor.jsx b/src/editor/SkillsEditor.jsx
+index 390c3bd..e702d57 100644
+--- a/src/editor/SkillsEditor.jsx
++++ b/src/editor/SkillsEditor.jsx
+@@ -7,7 +7,7 @@ import { suggestionsFor } from "../data/suggestions";
+ import Icon from "../components/Icon";
+ import styles from "./Editor.module.css";
+ 
+-export default function SkillsEditor({ skills, onChange }) {
++export default function SkillsEditor({ skills, onChange, lang }) {
+   const { t } = useI18n();
+   const [value, setValue] = useState("");
+ 
+@@ -15,8 +15,8 @@ export default function SkillsEditor({ skills, onChange }) {
+   // compétence déjà ajoutée n'aide personne et allonge le défilement.
+   const options = useMemo(() => {
+     const taken = new Set(skills.map((s) => s.name.toLowerCase()));
+-    return suggestionsFor("skills").filter((name) => !taken.has(name.toLowerCase()));
+-  }, [skills]);
++    return suggestionsFor("skills", lang).filter((name) => !taken.has(name.toLowerCase()));
++  }, [skills, lang]);
+ 
+   const addNames = (raw) => {
+     // La saisie séparée par des virgules reste acceptée : quelqu'un qui
+diff --git a/src/editor/Steps.jsx b/src/editor/Steps.jsx
+index 5a3fd4e..254fcfa 100644
+--- a/src/editor/Steps.jsx
++++ b/src/editor/Steps.jsx
+@@ -22,7 +22,7 @@ function errorText(t, code, invalidKey) {
+   return t(code === "required" ? ERROR_KEYS.required : invalidKey);
+ }
+ 
+-export function IdentityStep({ data, setField, region, showErrors }) {
++export function IdentityStep({ data, setField, region, showErrors, textLang }) {
+   const { t } = useI18n();
+   const errors = showErrors ? validateIdentity(data) : {};
+   const field = (key, extra = {}) => ({
+@@ -54,7 +54,7 @@ export function IdentityStep({ data, setField, region, showErrors }) {
+         label={t("field.jobTitle")}
+         hint={t("field.jobTitle.hint")}
+         placeholder={t("field.jobTitle.ph")}
+-        options={suggestionsFor("jobTitle")}
++        options={suggestionsFor("jobTitle", textLang)}
+         value={data.jobTitle}
+         onChange={(v) => setField("jobTitle", v)}
+         error={errorText(t, errors.jobTitle)}
+@@ -335,7 +335,7 @@ export function SkillsStep({ data, setField, textLang }) {
+   return (
+     <div className={styles.stack}>
+       <h3 className={styles.subTitle}>{t("skills.title")}</h3>
+-      <SkillsEditor skills={data.skills} onChange={(v) => setField("skills", v)} />
++      <SkillsEditor skills={data.skills} onChange={(v) => setField("skills", v)} lang={textLang} />
+       <h3 className={styles.subTitle}>{t("lang.title")}</h3>
+       <ItemEditor
+         items={data.languages}
+diff --git a/src/test/suggestions.test.js b/src/test/suggestions.test.js
+new file mode 100644
+index 0000000..d1c56bf
+--- /dev/null
++++ b/src/test/suggestions.test.js
+@@ -0,0 +1,45 @@
++import { describe, expect, it } from "vitest";
++import { SUGGESTIONS, suggestionsFor } from "../data/suggestions";
++import {
++  CERT_ISSUERS_EN,
++  DEGREES_EN,
++  JOB_TITLES_EN,
++  LANGUAGES_EN,
++  SCHOOLS_EN,
++  SKILLS_EN,
++} from "../data/suggestions.en";
++
++describe("suggestion lists by language", () => {
++  it("only translates entries that exist in the French lists", () => {
++    const pairs = [
++      ["skills", SKILLS_EN],
++      ["languages", LANGUAGES_EN],
++      ["school", SCHOOLS_EN],
++      ["degree", DEGREES_EN],
++      ["jobTitle", JOB_TITLES_EN],
++      ["issuer", CERT_ISSUERS_EN],
++    ];
++    for (const [field, words] of pairs) {
++      for (const french of Object.keys(words)) {
++        expect(SUGGESTIONS[field], `${field}: ${french}`).toContain(french);
++      }
++    }
++  });
++
++  it("gives English entries without duplicates", () => {
++    for (const field of ["skills", "languages", "school", "degree", "jobTitle", "issuer"]) {
++      const list = suggestionsFor(field, "en");
++      expect(new Set(list).size, field).toBe(list.length);
++    }
++  });
++
++  it("falls back to French when no language is given", () => {
++    expect(suggestionsFor("languages")).toContain("Français");
++    expect(suggestionsFor("languages", "en")).toContain("French");
++    expect(suggestionsFor("languages", "en")).not.toContain("Français");
++  });
++
++  it("returns null for a field without a list", () => {
++    expect(suggestionsFor("nope", "en")).toBeNull();
++  });
++});
+diff --git a/src/test/templates.test.js b/src/test/templates.test.js
+index 566bc95..ff5d04a 100644
+--- a/src/test/templates.test.js
++++ b/src/test/templates.test.js
+@@ -1,7 +1,7 @@
+ import { describe, expect, it } from "vitest";
+ import { SITUATIONS, TEMPLATES, TEMPLATE_IDS, getTemplate, recommend, templatesFor } from "../data/templates";
+ import { LAYOUTS, LAYOUT_IDS, getLayout, layoutIsSafe, splitSections } from "../data/layouts";
+-import { SAMPLES, SAMPLE_ACCENTS, SAMPLE_LAYOUTS } from "../data/samples";
++import { SAMPLES, SAMPLES_EN, SAMPLE_ACCENTS, SAMPLE_LAYOUTS, sampleFor } from "../data/samples";
+ 
+ const KNOWN = ["summary", "education", "certifications", "projects", "experience", "skills", "languages"];
+ 
+@@ -85,6 +85,25 @@ describe("gallery samples", () => {
+       expect(SAMPLE_ACCENTS[id], id).toBeTruthy();
+     }
+   });
++  it("has an English version of every example, with the same shape", () => {
++    for (const id of TEMPLATE_IDS) {
++      const fr = SAMPLES[id];
++      const en = SAMPLES_EN[id];
++      expect(en, id).toBeTruthy();
++      expect(en.summary, id).not.toBe(fr.summary);
++      expect(en.jobTitle, id).not.toBe(fr.jobTitle);
++      expect(en.email, id).toBe(fr.email);
++      for (const key of ["education", "certifications", "experiences", "projects", "skills", "languages"]) {
++        expect(en[key].length, `${id}.${key}`).toBe(fr[key].length);
++      }
++      expect(en.languages[0].name, id).toBe("French");
++    }
++  });
++  it("picks the example by language", () => {
++    expect(sampleFor("stage", "en").jobTitle).toBe("Computer science student");
++    expect(sampleFor("stage", "fr").jobTitle).toBe("Étudiante en informatique");
++    expect(sampleFor("stage").jobTitle).toBe("Étudiante en informatique");
++  });
+   it("shows a different geometry on every card", () => {
+     const used = TEMPLATE_IDS.map((id) => SAMPLE_LAYOUTS[id]);
+     expect(new Set(used).size).toBe(used.length);

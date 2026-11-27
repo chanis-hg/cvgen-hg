@@ -1,0 +1,349 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index ce2ab8e..2cc6fa7 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -1,5 +1,5 @@
+ import { Suspense, lazy, useCallback, useEffect, useState } from "react";
+-import { I18nProvider } from "./i18n";
++import { I18nProvider, translate } from "./i18n";
+ import { useCV } from "./editor/useCV";
+ import Landing from "./components/Landing";
+ import { useTheme } from "./theme";
+@@ -39,6 +39,10 @@ export default function App() {
+ 
+   useEffect(() => {
+     document.documentElement.lang = settings.lang;
++    document.title = translate(settings.lang, "meta.title");
++    document
++      .querySelector('meta[name="description"]')
++      ?.setAttribute("content", translate(settings.lang, "meta.description"));
+   }, [settings.lang]);
+ 
+   // Picking a model brings its layout with it, otherwise someone who chose
+diff --git a/src/data/model.js b/src/data/model.js
+index fa6108b..d5ab989 100644
+--- a/src/data/model.js
++++ b/src/data/model.js
+@@ -30,6 +30,10 @@ export const EMPTY_DATA = {
+   languages: [],
+ };
+ 
++export function hasContent(data) {
++  return Object.values(data).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v)));
++}
++
+ /**
+  * Accents a CV can be printed in.
+  *
+@@ -275,7 +279,7 @@ export function importJson(text) {
+   return { data: sanitizeData(raw.data, true), settings: normalizeSettings(raw.settings) };
+ }
+ 
+-export function pdfFileName(data) {
++export function pdfFileName(data, cvLang = "fr") {
+   const clean = (v) =>
+     v
+       .normalize("NFD")
+@@ -283,5 +287,5 @@ export function pdfFileName(data) {
+       .replace(/[^A-Za-z0-9]+/g, "-")
+       .replace(/^-+|-+$/g, "");
+   const parts = [clean(data.firstName), clean(data.lastName)].filter(Boolean);
+-  return ["CV", ...parts].join("_");
++  return [cvLang === "en" ? "Resume" : "CV", ...parts].join("_");
+ }
+diff --git a/src/editor/Editor.jsx b/src/editor/Editor.jsx
+index 0a8ed26..569e7d2 100644
+--- a/src/editor/Editor.jsx
++++ b/src/editor/Editor.jsx
+@@ -57,9 +57,9 @@ export function measureFill(sheet) {
+ 
+ const SAVE_TEXTS = { saving: "editor.saving", saved: "editor.saved", error: "editor.notSaved" };
+ 
+-export function printCV(data) {
++export function printCV(data, cvLang) {
+   const previous = document.title;
+-  document.title = pdfFileName(data);
++  document.title = pdfFileName(data, cvLang);
+   const restore = () => {
+     document.title = previous;
+     window.removeEventListener("afterprint", restore);
+@@ -156,12 +156,12 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
+       setMissing(gaps);
+       return;
+     }
+-    printCV(data);
++    printCV(data, settings.cvLang);
+   };
+ 
+   const downloadAnyway = () => {
+     setMissing(null);
+-    printCV(data);
++    printCV(data, settings.cvLang);
+   };
+ 
+   const fixFirstGap = () => {
+diff --git a/src/editor/useCV.js b/src/editor/useCV.js
+index 2aaf9f3..d12dc5b 100644
+--- a/src/editor/useCV.js
++++ b/src/editor/useCV.js
+@@ -1,5 +1,13 @@
+ import { useCallback, useEffect, useRef, useState } from "react";
+-import { EMPTY_DATA, clearState, defaultSettings, loadState, normalizeData, saveState } from "../data/model";
++import {
++  EMPTY_DATA,
++  clearState,
++  defaultSettings,
++  hasContent,
++  loadState,
++  normalizeData,
++  saveState,
++} from "../data/model";
+ 
+ const SAVE_DELAY = 350;
+ 
+@@ -9,7 +17,7 @@ export function useCV() {
+   const [data, setData] = useState(initial.current?.data ?? EMPTY_DATA);
+   const [settings, setSettings] = useState(() => initial.current?.settings ?? defaultSettings());
+   const [saveStatus, setSaveStatus] = useState(initial.current ? "saved" : "idle");
+-  const [hasSaved, setHasSaved] = useState(Boolean(initial.current));
++  const [hasSaved, setHasSaved] = useState(Boolean(initial.current && hasContent(initial.current.data)));
+   const timer = useRef(0);
+   const pending = useRef(null);
+   const afterReset = useRef(null);
+@@ -22,7 +30,7 @@ export function useCV() {
+     pending.current = null;
+     const ok = saveState(nextData, nextSettings);
+     setSaveStatus(ok ? "saved" : "error");
+-    if (ok) setHasSaved(true);
++    if (ok) setHasSaved(hasContent(nextData));
+   }, []);
+ 
+   useEffect(() => {
+diff --git a/src/i18n/en.js b/src/i18n/en.js
+index 3efe758..bc01083 100644
+--- a/src/i18n/en.js
++++ b/src/i18n/en.js
+@@ -1,5 +1,8 @@
+ export default {
+   "app.name": "Wura",
++  "meta.title": "Wura — Your path, your edge",
++  "meta.description":
++    "Wura: build a clear resume in minutes: five templates, Benin or International mode, A4 PDF with real text. Free, no account.",
+   "editor.accent": "Colour",
+   "editor.density": "Density",
+   "editor.density.compact": "Compact",
+@@ -13,13 +16,13 @@ export default {
+   "editor.accent.clay": "Clay",
+   "editor.accent.plum": "Plum",
+   "editor.accent.copper": "Copper",
+-  "footer.pitch": "A clear CV, free, no account. Everything stays on your device.",
++  "footer.pitch": "A clear resume, free, no account. Everything stays on your device.",
+   "nav.modelsShort": "Templates",
+   "nav.main": "Main navigation",
+   "nav.home": "Home",
+   "nav.backHome": "Back to home",
+-  "nav.create": "Create my CV",
+-  "nav.continue": "Continue my CV",
++  "nav.create": "Create my resume",
++  "nav.continue": "Continue my resume",
+   "nav.models": "See the 5 templates",
+   "nav.example": "See an example",
+   "nav.uiLang": "Interface language",
+@@ -29,7 +32,7 @@ export default {
+   "hero.title1": "Your path,",
+   "hero.title2": "your strongest card.",
+   "hero.sub":
+-    "Fill it in step by step, watch your CV take shape, download a clear PDF that recruiters read fast.",
++    "Fill it in step by step, watch your resume take shape, download a clear PDF that recruiters read fast.",
+   "hero.sample": "Fictional example",
+   "sample.name": "Aïcha DOSSOU",
+   "sample.title": "Junior web developer",
+@@ -41,17 +44,17 @@ export default {
+   "sample.educationText": "BSc Computer Science · University of Abomey-Calavi · 2024 - 2027",
+   "sample.projects": "Projects",
+   "sample.projectsText": "Showcase for craftspeople · React, Laravel",
+-  "sample.check": "CV check: 4 criteria out of 5",
++  "sample.check": "Resume check: 4 criteria out of 5",
+ 
+   "how.eyebrow": "How it works",
+-  "how.title": "Three steps, one clean CV.",
++  "how.title": "Three steps, one clean resume.",
+   "how.1.title": "Fill in step by step",
+   "how.1.text":
+     "Identity, profile, education, experience, projects, skills. Writing tips under the fields and a local assistant to build your opening line.",
+-  "how.2.title": "See the CV live",
++  "how.2.title": "See the resume live",
+   "how.2.text": "Every letter shows up on the sheet right away. A check tells you what is missing.",
+   "how.3.title": "Download the PDF",
+-  "how.3.text": "Selectable text, clickable links, A4 format. File named CV_Firstname_Lastname.pdf.",
++  "how.3.text": "Selectable text, clickable links, A4 format. File named Resume_Firstname_Lastname.pdf.",
+ 
+   "landingModels.eyebrow": "Templates",
+   "landingModels.title": "A template for every situation.",
+@@ -61,7 +64,7 @@ export default {
+   "benin.eyebrow": "Made for Benin",
+   "benin.title": "One switch, two uses.",
+   "benin.text":
+-    "Many local employers expect information that does not belong on an international CV. Pick the mode that fits the job offer.",
++    "Many local employers expect information that does not belong on an international resume. Pick the mode that fits the job offer.",
+   "benin.modeBenin": "Benin mode",
+   "benin.modeBeninText": "Civil status, photo, mention of references.",
+   "benin.modeIntl": "International mode",
+@@ -78,11 +81,11 @@ export default {
+   "faq.3.a":
+     "Single-column templates are built for it: real text, classic headings, no tables. No tool can guarantee the result in every system. The two-column Showcase template does not offer that guarantee.",
+   "faq.4.q": "Can I use it on a weak connection?",
+-  "faq.4.a": "Yes. The site is light, works offline after a first visit and saves your CV automatically.",
++  "faq.4.a": "Yes. The site is light, works offline after a first visit and saves your resume automatically.",
+   "faq.5.q": "How do I get the PDF?",
+   "faq.5.a": 'The button opens your device\'s print window: choose "Save as PDF" as the printer.',
+ 
+-  "cta.title": "Ready to create your CV?",
++  "cta.title": "Ready to create your resume?",
+   "cta.text": "Six guided steps. No sign-up.",
+   "footer.madeBy": "Made by",
+   "footer.portfolio": "See my portfolio",
+@@ -91,7 +94,7 @@ export default {
+   "models.eyebrow": "Step 0 · Choose a template",
+   "models.title": "What is your starting point?",
+   "models.text":
+-    "Each template puts first what the recruiter looks for in your situation. The CV on screen is exactly the one in the PDF, and you can switch templates without losing anything.",
++    "Each template puts first what the recruiter looks for in your situation. The resume on screen is exactly the one in the PDF, and you can switch templates without losing anything.",
+   "models.filter.student": "Student, first internship",
+   "models.filter.experienced": "With experience",
+   "models.filter.change": "Career change or return",
+@@ -104,9 +107,9 @@ export default {
+   "models.sees": "The recruiter sees first",
+   "models.order": "Order",
+   "models.use": "Use this template",
+-  "models.gridLabel": "CV templates",
++  "models.gridLabel": "Resume templates",
+   "models.lead":
+-    "Every template is shown filled in with a sample CV. Open one to see it full size, then start from that example and replace the details with your own.",
++    "Every template is shown filled in with a sample resume. Open one to see it full size, then start from that example and replace the details with your own.",
+   "models.startFrom": "Start from this example",
+   "models.useEmpty": "Take the empty template",
+   "models.close": "Close the preview",
+@@ -114,8 +117,8 @@ export default {
+   "models.sampleNote":
+     "The details shown are fictional. Starting from this example gives you the layout and the wording, which you then replace with your own.",
+   "models.replaceWarn":
+-    "You already have a saved CV. Starting from this example will replace all of its content, and that cannot be undone.",
+-  "models.replaceYes": "Replace my CV",
++    "You already have a saved resume. Starting from this example will replace all of its content, and that cannot be undone.",
++  "models.replaceYes": "Replace my resume",
+   "models.current": "Current template",
+   "models.ats": "Readable by tracking systems",
+   "models.noAts": "Column reading order is not guaranteed by every tracking system. Avoid for online forms.",
+@@ -173,10 +176,10 @@ export default {
+   "editor.region": "Mode",
+   "editor.region.benin": "Benin",
+   "editor.region.international": "International",
+-  "editor.cvLang": "CV language",
++  "editor.cvLang": "Resume language",
+   "editor.download": "Download the PDF",
+   "editor.emptyError":
+-    "Your CV is empty: a blank page cannot be downloaded. Fill in at least your name and one section (job title, profile, education, skills...).",
++    "Your resume is empty: a blank page cannot be downloaded. Fill in at least your name and one section (job title, profile, education, skills...).",
+   "editor.downloadHint": 'In the window that opens, choose "Save as PDF".',
+   "editor.downloadDone":
+     'The print window has opened: choose "Save as PDF". If nothing appears, try again or open the site in Chrome.',
+@@ -190,9 +193,9 @@ export default {
+   "editor.saving": "Saving…",
+   "editor.saved": "Saved on this device",
+   "editor.notSaved": "Cannot save: browser storage is blocked or full.",
+-  "editor.checks": "CV check",
++  "editor.checks": "Resume check",
+   "editor.checksCount": "{ok} criteria out of {total}",
+-  "editor.preview": "CV preview",
++  "editor.preview": "Resume preview",
+ 
+   "step.identity": "Identity",
+   "step.profile": "Profile",
+@@ -253,7 +256,7 @@ export default {
+ 
+   "date.month": "Month",
+   "date.year": "Year",
+-  "date.kept": "Currently on the CV: {value}. Pick a month and a year to replace it.",
++  "date.kept": "Currently on the resume: {value}. Pick a month and a year to replace it.",
+   "date.months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+ 
+   "list.add": "Add",
+@@ -395,13 +398,13 @@ export default {
+   "finish.dataText": "It stays on this device. Export it to a file to keep it or move it.",
+   "finish.export": "Export my data",
+   "finish.import": "Import a file",
+-  "finish.importError": "Unrecognized or too large file. Your current CV was not changed.",
++  "finish.importError": "Unrecognized or too large file. Your current resume was not changed.",
+   "finish.importOk": "Data imported.",
+   "finish.reset": "Erase everything",
+-  "finish.resetConfirm": "Erase all data of this CV? This cannot be undone.",
++  "finish.resetConfirm": "Erase all data of this resume? This cannot be undone.",
+   "finish.resetYes": "Yes, erase everything",
+   "finish.resetDone": "Data erased.",
+-  "finish.allOk": "Everything checks out, your CV is ready.",
++  "finish.allOk": "Everything checks out, your resume is ready.",
+   "finish.todoCount": "{n} point(s) to review before sending:",
+   "finish.backToSteps": "Back to the steps",
+ 
+@@ -438,13 +441,13 @@ export default {
+   "suggest.listLabel": "Suggestions",
+   "gate.title": "Some important details are missing",
+   "gate.text": "A recruiter needs these to reach you or to make sense of your background:",
+-  "gate.ask": "You can fill them in now, or download the CV as it is.",
++  "gate.ask": "You can fill them in now, or download the resume as it is.",
+   "gate.fix": "Fill them in",
+   "gate.anyway": "Download anyway",
+   "editor.customise": "Customise",
+   "check.figures.how":
+     "“Grew the page from 500 to 2,000 followers” says what you produced. “Social media management” only says where you sat.",
+   "check.summary.how": "Too short and nobody knows what you are after. Too long and nobody reads to the end.",
+-  "check.skills.how": "Many recruiters filter by keyword. Below three, a CV rarely comes up.",
++  "check.skills.how": "Many recruiters filter by keyword. Below three, a resume rarely comes up.",
+   "editor.tips": "Going further",
+ };
+diff --git a/src/i18n/fr.js b/src/i18n/fr.js
+index 30ad887..f16f22e 100644
+--- a/src/i18n/fr.js
++++ b/src/i18n/fr.js
+@@ -1,5 +1,8 @@
+ export default {
+   "app.name": "Wura",
++  "meta.title": "Wura — Ton parcours, ton atout",
++  "meta.description":
++    "Wura : créez un CV clair en quelques minutes : cinq modèles, mode Bénin ou International, PDF A4 avec texte réel. Gratuit, sans compte.",
+   "editor.accent": "Couleur",
+   "editor.density": "Densité",
+   "editor.density.compact": "Compact",
+diff --git a/src/test/model.test.js b/src/test/model.test.js
+index 316f694..6d684e7 100644
+--- a/src/test/model.test.js
++++ b/src/test/model.test.js
+@@ -122,6 +122,9 @@ describe("pdfFileName", () => {
+   it("builds CV_Prenom_Nom without accents or spaces", () => {
+     expect(pdfFileName({ firstName: "Aïcha Marie", lastName: "DOSSOU" })).toBe("CV_Aicha-Marie_DOSSOU");
+   });
++  it("uses Resume in English", () => {
++    expect(pdfFileName({ firstName: "Aïcha", lastName: "DOSSOU" }, "en")).toBe("Resume_Aicha_DOSSOU");
++  });
+   it("falls back to CV when empty", () => {
+     expect(pdfFileName({ firstName: "", lastName: "" })).toBe("CV");
+   });
+diff --git a/src/test/useCV.test.jsx b/src/test/useCV.test.jsx
+index 94004d7..ed2f67b 100644
+--- a/src/test/useCV.test.jsx
++++ b/src/test/useCV.test.jsx
+@@ -18,6 +18,13 @@ describe("useCV saving", () => {
+     expect(result.current.hasSaved).toBe(false);
+   });
+ 
++  it("does not count a language change on an empty CV as a saved CV", () => {
++    const { result } = renderHook(() => useCV());
++    act(() => result.current.patchSettings({ lang: "en" }));
++    act(() => vi.advanceTimersByTime(350));
++    expect(result.current.hasSaved).toBe(false);
++  });
++
+   it("shows saving first, then saved once the write succeeded", () => {
+     const { result } = renderHook(() => useCV());
+     act(() => result.current.setField("firstName", "Aïcha"));
