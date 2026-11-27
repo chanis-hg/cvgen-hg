@@ -3,6 +3,7 @@ import { I18nProvider, translate } from "./i18n";
 import { useCV } from "./editor/useCV";
 import Landing from "./components/Landing";
 import { useTheme } from "./theme";
+import { track } from "./lib/analytics";
 import { getTemplate } from "./data/templates";
 import { SAMPLE_ACCENTS, SAMPLE_LAYOUTS, SAMPLE_SKILL_STYLES, SAMPLE_TITLE_STYLES } from "./data/samples";
 
@@ -59,6 +60,7 @@ export default function App() {
   // opens on the first step so the very next thing the person sees is their
   // own name replacing the example's.
   const useSample = (id, data) => {
+    track("sample_used", { template: id });
     cv.replaceAll({
       data,
       settings: {

@@ -1,0 +1,36 @@
+import { readFileSync, existsSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+const read = (path) => readFileSync(path, "utf8");
+const GUIDES = ["cv-stage-benin", "cv-benin-photo-etat-civil", "resume-english"];
+
+describe("search engine basics", () => {
+  it("lists every page in the sitemap and points robots.txt at it", () => {
+    const sitemap = read("public/sitemap.xml");
+    expect(sitemap).toContain("https://wura-cv.vercel.app/</loc>");
+    for (const slug of GUIDES) {
+      expect(sitemap).toContain(`/guides/${slug}</loc>`);
+      expect(existsSync(`public/guides/${slug}.html`)).toBe(true);
+    }
+    expect(read("public/robots.txt")).toContain("Sitemap: https://wura-cv.vercel.app/sitemap.xml");
+  });
+
+  it("gives each guide its own title, description and canonical address", () => {
+    const titles = new Set();
+    for (const slug of [...GUIDES, "index"]) {
+      const page = read(`public/guides/${slug}.html`);
+      const title = page.match(/<title>(.*?)<\/title>/)[1];
+      titles.add(title);
+      expect(page).toMatch(/<meta name="description" content="[^"]{60,}/);
+      expect(page).toContain('rel="canonical"');
+      expect(page).toMatch(/<h1>.+<\/h1>/);
+    }
+    expect(titles.size).toBe(GUIDES.length + 1);
+  });
+
+  it("serves clean addresses and describes the app to crawlers", () => {
+    expect(JSON.parse(read("vercel.json")).cleanUrls).toBe(true);
+    expect(read("index.html")).toContain("application/ld+json");
+    expect(read("index.html")).toContain("<noscript>");
+  });
+});

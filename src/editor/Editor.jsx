@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "../i18n";
+import { track } from "../lib/analytics";
 import { getTemplate } from "../data/templates";
 import { ACCENTS, ACCENT_IDS, DENSITY_IDS, SKILL_STYLES, TITLE_STYLES, pdfFileName } from "../data/model";
 import { hasCvContent, missingImportant, runChecks, stepForCheck, validateIdentity } from "../lib/validate";
@@ -58,6 +59,7 @@ export function measureFill(sheet) {
 const SAVE_TEXTS = { saving: "editor.saving", saved: "editor.saved", error: "editor.notSaved" };
 
 export function printCV(data, cvLang) {
+  track("pdf_download", { lang: cvLang });
   const previous = document.title;
   document.title = pdfFileName(data, cvLang);
   const restore = () => {

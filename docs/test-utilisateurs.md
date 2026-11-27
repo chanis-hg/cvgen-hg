@@ -19,13 +19,13 @@ Objectif : vérifier que quelqu'un qui n'a jamais vu Wura arrive à produire un 
 
 ## Ce qu'on mesure
 
-| Mesure | Objectif |
-| --- | --- |
-| Tâche 1 réussie sans aide | au moins 4 personnes sur 5 |
-| Temps pour un CV complet | moins de 10 minutes |
-| PDF téléchargé et lisible | 5 sur 5 |
-| Tâche 5 (effacer) trouvée sans aide | au moins 4 sur 5 |
-| Phrase d'accroche proposée jugée utilisable | au moins 4 sur 5 |
+| Mesure                                      | Objectif                   |
+| ------------------------------------------- | -------------------------- |
+| Tâche 1 réussie sans aide                   | au moins 4 personnes sur 5 |
+| Temps pour un CV complet                    | moins de 10 minutes        |
+| PDF téléchargé et lisible                   | 5 sur 5                    |
+| Tâche 5 (effacer) trouvée sans aide         | au moins 4 sur 5           |
+| Phrase d'accroche proposée jugée utilisable | au moins 4 sur 5           |
 
 Ces seuils sont des hypothèses de départ. Ajuste-les après les 2 premiers tests.
 

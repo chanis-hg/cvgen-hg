@@ -371,6 +371,24 @@ describe("routing", () => {
     expect(within(grid).getAllByRole("button")).toHaveLength(TEMPLATE_IDS.length);
   });
 
+  it("shares the site through WhatsApp when the browser has no share sheet", async () => {
+    const user = userEvent.setup();
+    const open = vi.fn();
+    vi.stubGlobal("open", open);
+    window.location.hash = "";
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "Partager Wura" }));
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(open.mock.calls[0][0]).toContain("https://wa.me/?text=");
+    vi.unstubAllGlobals();
+  });
+
+  it("tells visitors about the anonymous statistics on the privacy page", async () => {
+    window.location.hash = "#/privacy";
+    render(<App />);
+    expect(await screen.findByText(/Vercel Web Analytics : pages vues/)).toBeInTheDocument();
+  });
+
   it("gives each screen its own page title", async () => {
     for (const [hash, title] of [
       ["", "Wura — Ton parcours, ton atout"],

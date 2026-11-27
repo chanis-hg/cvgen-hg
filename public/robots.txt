@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://wura-cv.vercel.app/sitemap.xml

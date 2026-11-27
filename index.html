@@ -40,9 +40,33 @@
         } catch (e) {}
       })();
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Wura",
+        "url": "https://wura-cv.vercel.app/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["fr", "en"],
+        "description": "Créateur de CV gratuit, sans compte : PDF A4, mode Bénin ou International, français et anglais.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "XOF" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 640px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif">
+        <h1>Wura : créez votre CV en quelques minutes</h1>
+        <p>
+          Wura est un créateur de CV gratuit, sans compte. Votre CV reste sur votre appareil. Mode Bénin ou
+          International, français ou anglais, PDF A4.
+        </p>
+        <p>Ce site a besoin de JavaScript pour fonctionner. Vous pouvez en attendant lire nos guides.</p>
+        <p><a href="/guides/">Guides pour faire un bon CV</a></p>
+      </main>
+    </noscript>
     <div id="print-root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
