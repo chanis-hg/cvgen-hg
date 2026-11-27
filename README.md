@@ -48,6 +48,7 @@ Un modèle est une simple configuration (ordre des sections, une ou deux colonne
 ## Variables d'environnement (facultatives)
 
 - `VITE_PORTFOLIO_URL` : lien du pied de page (par défaut gaiuschanis.vercel.app)
+- `VITE_CONTACT_EMAIL` : adresse affichée sur la page de confidentialité (rien n'est affiché si elle est vide)
 - `VITE_WHATSAPP_URL` : active le lien de retour d'avis par WhatsApp
 
 ## Couleur

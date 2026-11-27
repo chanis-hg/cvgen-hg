@@ -1,6 +1,9 @@
 export default {
   "app.name": "Wura",
   "meta.title": "Wura — Ton parcours, ton atout",
+  "meta.title.models": "Modèles — Wura",
+  "meta.title.editor": "Éditeur — Wura",
+  "meta.title.privacy": "Confidentialité — Wura",
   "meta.description":
     "Wura : créez un CV clair en quelques minutes : cinq modèles, mode Bénin ou International, PDF A4 avec texte réel. Gratuit, sans compte.",
   "editor.accent": "Couleur",
@@ -247,7 +250,8 @@ export default {
   "field.maritalStatus": "Situation familiale",
   "field.maritalStatus.ph": "Célibataire",
   "field.civilTitle": "État civil (mode Bénin)",
-  "field.civilHint": "Ces informations n'apparaissent que dans le mode Bénin.",
+  "field.civilHint":
+    "Facultatif : ne remplissez que ce que l'offre demande. Ces informations n'apparaissent que dans le mode Bénin.",
   "field.summary": "Accroche professionnelle",
   "field.summary.ph": "Étudiant en Licence 3, je recherche un stage de trois mois en développement web.",
   "field.summary.count": "{n} caractères — visez entre 60 et 400",

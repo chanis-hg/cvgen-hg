@@ -1,6 +1,6 @@
 import { useI18n } from "../i18n";
 import { PRIVACY } from "../data/privacy";
-import { PORTFOLIO_URL } from "../lib/config";
+import { CONTACT_EMAIL, PORTFOLIO_URL } from "../lib/config";
 import Icon from "./Icon";
 import ThemeToggle from "./ThemeToggle";
 import { LangToggle } from "./Landing";
@@ -53,6 +53,12 @@ export default function Privacy({ navigate, onLang, theme, onToggleTheme }) {
           <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
             {PORTFOLIO_URL.replace(/^https?:\/\//, "")}
           </a>
+          {CONTACT_EMAIL && (
+            <>
+              {" · "}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </>
+          )}
         </p>
       </main>
     </div>

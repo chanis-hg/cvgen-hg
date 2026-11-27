@@ -31,7 +31,9 @@ export default function PhotoField({ photo, onChange }) {
 
   return (
     <div className={styles.photoField}>
-      <p className={styles.fieldLabel}>{t("field.photo")}</p>
+      <p className={styles.fieldLabel}>
+        {t("field.photo")} <span className={styles.mutedSmall}>({t("field.optional")})</span>
+      </p>
       <div className={styles.photoRow}>
         <div className={styles.photoCircle}>
           {photo ? <img src={photo} alt="" /> : <Icon name="user" size={32} />}

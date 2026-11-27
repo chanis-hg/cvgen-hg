@@ -1,6 +1,9 @@
 export default {
   "app.name": "Wura",
   "meta.title": "Wura — Your path, your edge",
+  "meta.title.models": "Templates — Wura",
+  "meta.title.editor": "Editor — Wura",
+  "meta.title.privacy": "Privacy — Wura",
   "meta.description":
     "Wura: build a clear resume in minutes: five templates, Benin or International mode, A4 PDF with real text. Free, no account.",
   "editor.accent": "Colour",
@@ -242,7 +245,8 @@ export default {
   "field.maritalStatus": "Marital status",
   "field.maritalStatus.ph": "Single",
   "field.civilTitle": "Civil status (Benin mode)",
-  "field.civilHint": "This information only appears in Benin mode.",
+  "field.civilHint":
+    "Optional: only fill in what the job posting asks for. This information only appears in Benin mode.",
   "field.summary": "Professional summary",
   "field.summary.ph": "Third-year student looking for a three-month web development internship.",
   "field.summary.count": "{n} characters — aim for 60 to 400",

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "../App";
 import CVSheet from "../components/CVSheet";
@@ -369,6 +369,42 @@ describe("routing", () => {
     render(<App />);
     const grid = await screen.findByRole("list", { name: "Modèles de CV" });
     expect(within(grid).getAllByRole("button")).toHaveLength(TEMPLATE_IDS.length);
+  });
+
+  it("gives each screen its own page title", async () => {
+    for (const [hash, title] of [
+      ["", "Wura — Ton parcours, ton atout"],
+      ["#/models", "Modèles — Wura"],
+      ["#/editor", "Éditeur — Wura"],
+      ["#/privacy", "Confidentialité — Wura"],
+    ]) {
+      window.location.hash = hash;
+      const { unmount } = render(<App />);
+      await waitFor(() => expect(document.title).toBe(title));
+      unmount();
+    }
+  });
+
+  it("moves the focus to the step title when the step changes", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(
+      "cvgen:v2",
+      JSON.stringify({
+        data: {
+          firstName: "A",
+          lastName: "B",
+          jobTitle: "Dev",
+          email: "a@b.cc",
+          phone: "+229 01 97 00 00 00",
+        },
+        settings: { step: 0, region: "benin", cvLang: "fr", lang: "fr", template: "stage" },
+      }),
+    );
+    window.location.hash = "#/editor";
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /Continuer/ }));
+    const title = await screen.findByRole("heading", { name: "Formation et expériences", level: 1 });
+    expect(document.activeElement).toBe(title);
   });
 
   it("opens a filled sample and offers both ways to use the template", async () => {

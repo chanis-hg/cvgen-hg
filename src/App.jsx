@@ -40,11 +40,12 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = settings.lang;
-    document.title = translate(settings.lang, "meta.title");
+    const key = route === "home" ? "meta.title" : `meta.title.${route}`;
+    document.title = translate(settings.lang, key);
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", translate(settings.lang, "meta.description"));
-  }, [settings.lang]);
+  }, [settings.lang, route]);
 
   // Picking a model brings its layout with it, otherwise someone who chose
   // the dark-column card in the gallery would land on a plain single column

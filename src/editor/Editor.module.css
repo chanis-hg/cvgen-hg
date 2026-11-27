@@ -273,6 +273,9 @@
   font-size: 28px;
   margin: 4px 0 20px;
 }
+.stepTitle:focus {
+  outline: none;
+}
 .subTitle {
   font-size: 19px;
   margin-top: 8px;

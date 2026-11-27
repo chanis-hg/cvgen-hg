@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "../i18n";
 import { getTemplate } from "../data/templates";
@@ -85,6 +85,16 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
   const isFinish = STEP_KEYS[step] === "finish";
   const template = getTemplate(settings.template);
   const textLang = settings.cvLang;
+
+  const titleRef = useRef(null);
+  const firstStep = useRef(true);
+  useEffect(() => {
+    if (firstStep.current) {
+      firstStep.current = false;
+      return;
+    }
+    titleRef.current?.focus({ preventScroll: true });
+  }, [step]);
 
   const goStep = (n) => patchSettings({ step: Math.max(0, Math.min(STEP_KEYS.length - 1, n)) });
 
@@ -177,7 +187,7 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
       case "about":
         return (
           <div className={styles.stack}>
-            <h3 className={styles.subTitle}>{t("step.identity")}</h3>
+            <h2 className={styles.subTitle}>{t("step.identity")}</h2>
             <IdentityStep
               data={data}
               setField={setField}
@@ -185,7 +195,7 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
               showErrors={showErrors}
               textLang={textLang}
             />
-            <h3 className={styles.subTitle}>{t("step.profile")}</h3>
+            <h2 className={styles.subTitle}>{t("step.profile")}</h2>
             <ProfileStep data={data} setField={setField} textLang={textLang} />
           </div>
         );
@@ -300,7 +310,9 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
               <p className={styles.stepCount}>
                 {t("editor.stepOf", { n: step + 1, total: STEP_KEYS.length })}
               </p>
-              <h1 className={styles.stepTitle}>{t(`step.${STEP_KEYS[step]}`)}</h1>
+              <h1 ref={titleRef} tabIndex={-1} className={styles.stepTitle}>
+                {t(`step.${STEP_KEYS[step]}`)}
+              </h1>
               {stepContent()}
             </div>
             <div className={styles.nav}>

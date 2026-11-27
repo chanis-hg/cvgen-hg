@@ -121,17 +121,33 @@ export function IdentityStep({ data, setField, region, showErrors, textLang }) {
             <legend>{t("field.civilTitle")}</legend>
             <p className={styles.mutedSmall}>{t("field.civilHint")}</p>
             <Row>
-              <TextField label={t("field.birthDate")} placeholder="12/03/2003" {...field("birthDate")} />
-              <TextField label={t("field.birthPlace")} placeholder="Cotonou" {...field("birthPlace")} />
+              <TextField
+                label={t("field.birthDate")}
+                optional
+                optionalLabel={t("field.optional")}
+                placeholder="12/03/2003"
+                {...field("birthDate")}
+              />
+              <TextField
+                label={t("field.birthPlace")}
+                optional
+                optionalLabel={t("field.optional")}
+                placeholder="Cotonou"
+                {...field("birthPlace")}
+              />
             </Row>
             <Row>
               <TextField
                 label={t("field.nationality")}
+                optional
+                optionalLabel={t("field.optional")}
                 placeholder={t("field.nationality.ph")}
                 {...field("nationality")}
               />
               <TextField
                 label={t("field.maritalStatus")}
+                optional
+                optionalLabel={t("field.optional")}
                 placeholder={t("field.maritalStatus.ph")}
                 {...field("maritalStatus")}
               />
@@ -205,7 +221,7 @@ export function EducationStep({ data, setField, textLang }) {
   ];
   return (
     <div className={styles.stack}>
-      <h3 className={styles.subTitle}>{t("edu.title")}</h3>
+      <h2 className={styles.subTitle}>{t("edu.title")}</h2>
       <p className={styles.mutedSmall}>{t("edu.hint")}</p>
       <ItemEditor
         items={data.education}
@@ -230,7 +246,7 @@ export function EducationStep({ data, setField, textLang }) {
         emptyText={t("edu.emptyText")}
         textLang={textLang}
       />
-      <h3 className={styles.subTitle}>{t("cert.title")}</h3>
+      <h2 className={styles.subTitle}>{t("cert.title")}</h2>
       <ItemEditor
         items={data.certifications}
         onChange={(v) => setField("certifications", v)}
@@ -281,7 +297,7 @@ export function ExperienceStep({ data, setField, textLang }) {
   ];
   return (
     <div className={styles.stack}>
-      <h3 className={styles.subTitle}>{t("exp.title")}</h3>
+      <h2 className={styles.subTitle}>{t("exp.title")}</h2>
       <ItemEditor
         items={data.experiences}
         onChange={(v) => setField("experiences", v)}
@@ -305,7 +321,7 @@ export function ExperienceStep({ data, setField, textLang }) {
         emptyText={t("exp.emptyText")}
         textLang={textLang}
       />
-      <h3 className={styles.subTitle}>{t("proj.title")}</h3>
+      <h2 className={styles.subTitle}>{t("proj.title")}</h2>
       <ItemEditor
         items={data.projects}
         onChange={(v) => setField("projects", v)}
@@ -335,9 +351,9 @@ export function SkillsStep({ data, setField, textLang }) {
   ];
   return (
     <div className={styles.stack}>
-      <h3 className={styles.subTitle}>{t("skills.title")}</h3>
+      <h2 className={styles.subTitle}>{t("skills.title")}</h2>
       <SkillsEditor skills={data.skills} onChange={(v) => setField("skills", v)} lang={textLang} />
-      <h3 className={styles.subTitle}>{t("lang.title")}</h3>
+      <h2 className={styles.subTitle}>{t("lang.title")}</h2>
       <ItemEditor
         items={data.languages}
         onChange={(v) => setField("languages", v)}
@@ -408,7 +424,7 @@ export function FinishStep({ data, settings, checks, onImport, onReset, onDownlo
       {/* The instruction above asks the user to act on the check, so the check
           belongs here and not below a full A4 sheet in the other panel. */}
       <div className={styles.card}>
-        <h3 className={styles.subTitle}>{t("editor.checks")}</h3>
+        <h2 className={styles.subTitle}>{t("editor.checks")}</h2>
         {todo.length === 0 ? (
           <p className={styles.checkAllOk}>
             <Icon name="check" size={18} />
@@ -458,7 +474,7 @@ export function FinishStep({ data, settings, checks, onImport, onReset, onDownlo
       </p>
 
       <div className={styles.card}>
-        <h3 className={styles.subTitle}>{t("finish.data")}</h3>
+        <h2 className={styles.subTitle}>{t("finish.data")}</h2>
         <p className={styles.mutedSmall}>{t("finish.dataText")}</p>
         <div className={styles.actions}>
           <Button variant="secondary" size="small" onClick={doExport}>
