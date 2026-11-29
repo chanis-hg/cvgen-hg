@@ -47,6 +47,24 @@ export const TEMPLATES = {
     situations: ["creative", "dev"],
     sections: ["summary", "projects", "experience", "education", "certifications", "skills", "languages"],
   },
+  horizon: {
+    id: "horizon",
+    defaultLayout: "ronde",
+    situations: ["student", "experienced"],
+    sections: ["summary", "experience", "education", "projects", "certifications", "skills", "languages"],
+  },
+  reperes: {
+    id: "reperes",
+    defaultLayout: "datesGauche",
+    situations: ["experienced", "change"],
+    sections: ["summary", "experience", "education", "skills", "certifications", "languages"],
+  },
+  aube: {
+    id: "aube",
+    defaultLayout: "pastel",
+    situations: ["dev", "student"],
+    sections: ["summary", "experience", "projects", "education", "skills", "certifications", "languages"],
+  },
 };
 
 export const TEMPLATE_IDS = Object.keys(TEMPLATES);

@@ -500,6 +500,247 @@ export const SAMPLES = {
       { name: "Fon", level: 3 },
     ],
   },
+
+  horizon: {
+    firstName: "Fadilath",
+    lastName: "ALAO",
+    jobTitle: "Assistante commerciale",
+    location: "Porto-Novo, Bénin",
+    phone: "+229 01 97 00 61 90",
+    email: "fadilath.alao@example.com",
+    linkedin: "linkedin.com/in/exemple-fadilath-alao",
+    github: "",
+    website: "",
+    photo: null,
+    summary:
+      "Deux ans de vente en boutique et de prise de commandes à distance. J'aime la relation client et je cherche un poste d'assistante commerciale pour structurer le suivi des clients dans une entreprise de Cotonou ou de Calavi.",
+    education: [
+      {
+        school: "FASEG — Université d'Abomey-Calavi",
+        degree: "Licence en commerce et marketing",
+        startDate: "10/2021",
+        endDate: "07/2024",
+        current: false,
+        detail: "Techniques de vente, marketing digital, relation client.",
+      },
+      {
+        school: "Lycée Béhanzin, Porto-Novo",
+        degree: "Baccalauréat série G2",
+        startDate: "09/2018",
+        endDate: "07/2021",
+        current: false,
+        detail: "Mention assez bien.",
+      },
+    ],
+    certifications: [
+      { name: "Fondamentaux du marketing digital", issuer: "Coursera", year: "2023", link: "" },
+      { name: "Excel pour la gestion", issuer: "OpenClassrooms", year: "2024", link: "" },
+    ],
+    experiences: [
+      {
+        position: "Conseillère de vente",
+        company: "Boutique Mode Hêvié",
+        startDate: "07/2023",
+        endDate: "",
+        current: true,
+        description:
+          "Accueil et conseil d'une trentaine de clients par jour.\nTenue de la caisse et du stock en fin de journée.\nRelance des clientes par WhatsApp après chaque achat.",
+      },
+      {
+        position: "Stagiaire assistante de vente",
+        company: "Distribution Aïzo",
+        startDate: "07/2022",
+        endDate: "09/2022",
+        current: false,
+        description:
+          "Saisie des commandes et suivi des livraisons.\nMise à jour du fichier clients (200 contacts).",
+      },
+    ],
+    projects: [
+      {
+        name: "Catalogue WhatsApp",
+        stack: "WhatsApp Business, Canva",
+        link: "",
+        description:
+          "Catalogue de 40 produits avec photos et prix pour la boutique. Les clientes commandent directement par message.",
+      },
+    ],
+    skills: [
+      { name: "Relation client" },
+      { name: "Vente conseil" },
+      { name: "Excel" },
+      { name: "Canva" },
+      { name: "WhatsApp Business" },
+      { name: "Négociation" },
+    ],
+    languages: [
+      { name: "Français", level: 3 },
+      { name: "Fon", level: 3 },
+      { name: "Anglais", level: 1 },
+    ],
+  },
+
+  reperes: {
+    firstName: "Christian",
+    lastName: "TOGNIFODE",
+    jobTitle: "Responsable logistique",
+    location: "Cotonou, Bénin",
+    phone: "+229 01 97 00 72 15",
+    email: "christian.tognifode@example.com",
+    linkedin: "linkedin.com/in/exemple-christian-tognifode",
+    github: "",
+    website: "",
+    photo: null,
+    summary:
+      "Dix ans dans le transport de marchandises entre le port de Cotonou et les villes du nord. J'organise les flux, je réduis les retards et je forme les équipes de terrain.",
+    education: [
+      {
+        school: "Université de Parakou",
+        degree: "Licence professionnelle en logistique et transport",
+        startDate: "10/2010",
+        endDate: "07/2013",
+        current: false,
+        detail: "",
+      },
+      {
+        school: "Lycée Technique Coulibaly, Cotonou",
+        degree: "Baccalauréat série F4",
+        startDate: "09/2007",
+        endDate: "07/2010",
+        current: false,
+        detail: "",
+      },
+    ],
+    certifications: [
+      { name: "Gestion de la chaîne logistique", issuer: "Formation en ligne", year: "2022", link: "" },
+    ],
+    experiences: [
+      {
+        position: "Responsable logistique",
+        company: "Transports Soglo & Fils",
+        startDate: "01/2020",
+        endDate: "",
+        current: true,
+        description:
+          "Pilotage d'une flotte de 18 camions et de 25 chauffeurs.\nDélai moyen de livraison ramené de quatre à trois jours.\nSuivi des dossiers de transit avec le port de Cotonou.",
+      },
+      {
+        position: "Chef d'équipe entrepôt",
+        company: "Entrepôts Gbèdji",
+        startDate: "03/2016",
+        endDate: "12/2019",
+        current: false,
+        description:
+          "Organisation des réceptions et des expéditions de deux entrepôts.\nInventaire mensuel avec moins de 1 % d'écart.",
+      },
+      {
+        position: "Magasinier",
+        company: "Dossa Import-Export",
+        startDate: "09/2013",
+        endDate: "02/2016",
+        current: false,
+        description: "Réception, rangement et préparation des commandes.\nTenue des fiches de stock.",
+      },
+    ],
+    projects: [],
+    skills: [
+      { name: "Planification des transports" },
+      { name: "Gestion de stock" },
+      { name: "Transit douanier" },
+      { name: "Excel" },
+      { name: "Gestion d'équipe" },
+      { name: "Négociation fournisseurs" },
+    ],
+    languages: [
+      { name: "Français", level: 3 },
+      { name: "Fon", level: 3 },
+      { name: "Anglais", level: 2 },
+    ],
+  },
+
+  aube: {
+    firstName: "Ornella",
+    lastName: "KPOMASSE",
+    jobTitle: "Développeuse full-stack junior",
+    location: "Abomey-Calavi, Bénin",
+    phone: "+229 01 97 00 83 46",
+    email: "ornella.kpomasse@example.com",
+    linkedin: "linkedin.com/in/exemple-ornella-kpomasse",
+    github: "github.com/exemple-ornellakpomasse",
+    website: "",
+    photo: null,
+    summary:
+      "Étudiante en première année de master en génie logiciel, je développe des applications web avec Laravel et React. Je cherche une alternance de douze mois pour travailler sur un produit en équipe et progresser auprès de développeurs expérimentés.",
+    education: [
+      {
+        school: "IFRI — Université d'Abomey-Calavi",
+        degree: "Master en génie logiciel",
+        startDate: "10/2025",
+        endDate: "",
+        current: true,
+        detail: "Architecture logicielle, tests, méthodes agiles.",
+      },
+      {
+        school: "IFRI — Université d'Abomey-Calavi",
+        degree: "Licence en informatique",
+        startDate: "10/2022",
+        endDate: "07/2025",
+        current: false,
+        detail: "",
+      },
+    ],
+    certifications: [],
+    experiences: [
+      {
+        position: "Stagiaire développeuse back-end",
+        company: "Agence Wéma Digital",
+        startDate: "06/2025",
+        endDate: "09/2025",
+        current: false,
+        description:
+          "Création de trois points d'accès API en Laravel pour une application de réservation.\nTests automatisés avec Pest sur les règles de calcul des prix.",
+      },
+      {
+        position: "Développeuse bénévole",
+        company: "Association Jeunes en Action",
+        startDate: "01/2024",
+        endDate: "06/2025",
+        current: false,
+        description:
+          "Site de l'association : agenda des événements et formulaire d'inscription.\nFormation de deux membres à la mise à jour du contenu.",
+      },
+    ],
+    projects: [
+      {
+        name: "Zèmidjan",
+        stack: "Laravel, MySQL",
+        link: "github.com/exemple-ornellakpomasse/zemidjan",
+        description:
+          "Réservation de courses en moto-taxi avec prix estimé à l'avance. Projet de fin de licence.",
+      },
+      {
+        name: "Agenda campus",
+        stack: "React, Vite",
+        link: "github.com/exemple-ornellakpomasse/agenda-campus",
+        description: "Calendrier des cours et des événements, utilisable hors connexion.",
+      },
+    ],
+    skills: [
+      { name: "PHP" },
+      { name: "Laravel" },
+      { name: "React" },
+      { name: "MySQL" },
+      { name: "Git" },
+      { name: "Pest" },
+      { name: "API REST" },
+      { name: "Figma" },
+    ],
+    languages: [
+      { name: "Français", level: 3 },
+      { name: "Fon", level: 3 },
+      { name: "Anglais", level: 2 },
+    ],
+  },
 };
 
 function withText(base, text) {
@@ -731,6 +972,128 @@ export const SAMPLES_EN = {
     skills: [{}, {}, {}, { name: "Accessibility" }, { name: "Design systems" }, {}],
     languages: [{ name: "French" }, { name: "English" }, {}],
   }),
+
+  horizon: withText(SAMPLES.horizon, {
+    jobTitle: "Sales assistant",
+    location: "Porto-Novo, Benin",
+    summary:
+      "Two years of in-store selling and remote order taking. I enjoy customer relations and I am looking for a sales assistant role to organise customer follow-up in a company in Cotonou or Calavi.",
+    education: [
+      {
+        school: "FASEG — University of Abomey-Calavi",
+        degree: "Bachelor's in Business and Marketing",
+        detail: "Sales techniques, digital marketing, customer relations.",
+      },
+      { degree: "Baccalauréat (Series G2)", detail: "Passed with merit." },
+    ],
+    certifications: [{ name: "Digital Marketing Fundamentals" }, { name: "Excel for Management" }],
+    experiences: [
+      {
+        position: "Sales advisor",
+        company: "Mode Hêvié boutique",
+        description:
+          "Welcoming and advising about thirty customers a day.\nRunning the till and the stock at the end of the day.\nFollowing up with customers on WhatsApp after each purchase.",
+      },
+      {
+        position: "Sales assistant intern",
+        company: "Aïzo Distribution",
+        description: "Order entry and delivery follow-up.\nUpdating the customer file (200 contacts).",
+      },
+    ],
+    projects: [
+      {
+        name: "WhatsApp catalogue",
+        description:
+          "Catalogue of 40 products with photos and prices for the shop. Customers order directly by message.",
+      },
+    ],
+    skills: [
+      { name: "Customer relations" },
+      { name: "Consultative selling" },
+      {},
+      {},
+      {},
+      { name: "Negotiation" },
+    ],
+    languages: [{ name: "French" }, { name: "Fon" }, { name: "English" }],
+  }),
+
+  reperes: withText(SAMPLES.reperes, {
+    jobTitle: "Logistics manager",
+    summary:
+      "Ten years in freight transport between the port of Cotonou and the northern cities. I organise flows, cut delays and train the field teams.",
+    education: [
+      { school: "University of Parakou", degree: "Professional Bachelor's in Logistics and Transport" },
+      { school: "Coulibaly Technical High School, Cotonou", degree: "Baccalauréat (Series F4)" },
+    ],
+    certifications: [{ name: "Supply Chain Management", issuer: "Online course" }],
+    experiences: [
+      {
+        position: "Logistics manager",
+        company: "Soglo & Sons Transport",
+        description:
+          "Running a fleet of 18 trucks and 25 drivers.\nAverage delivery time brought down from four days to three.\nFollowing transit files with the port of Cotonou.",
+      },
+      {
+        position: "Warehouse team leader",
+        company: "Gbèdji Warehouses",
+        description:
+          "Organising receipts and dispatches for two warehouses.\nMonthly stocktake with less than 1% variance.",
+      },
+      {
+        position: "Storekeeper",
+        company: "Dossa Import-Export",
+        description: "Receiving, shelving and preparing orders.\nKeeping the stock cards.",
+      },
+    ],
+    skills: [
+      { name: "Transport planning" },
+      { name: "Stock management" },
+      { name: "Customs transit" },
+      {},
+      { name: "Team management" },
+      { name: "Supplier negotiation" },
+    ],
+    languages: [{ name: "French" }, { name: "Fon" }, { name: "English" }],
+  }),
+
+  aube: withText(SAMPLES.aube, {
+    jobTitle: "Junior full-stack developer",
+    location: "Abomey-Calavi, Benin",
+    summary:
+      "First-year master's student in software engineering, I build web applications with Laravel and React. I am looking for a twelve-month work-study placement to work on a product in a team and learn from experienced developers.",
+    education: [
+      {
+        school: "IFRI — University of Abomey-Calavi",
+        degree: "Master's in Software Engineering",
+        detail: "Software architecture, testing, agile methods.",
+      },
+      { school: "IFRI — University of Abomey-Calavi", degree: "Bachelor's in Computer Science" },
+    ],
+    experiences: [
+      {
+        position: "Back-end developer intern",
+        company: "Wéma Digital agency",
+        description:
+          "Built three API endpoints in Laravel for a booking application.\nAutomated tests with Pest on the price calculation rules.",
+      },
+      {
+        position: "Volunteer developer",
+        company: "Jeunes en Action association",
+        description:
+          "Association website: events calendar and sign-up form.\nTrained two members to update the content.",
+      },
+    ],
+    projects: [
+      {
+        description:
+          "Moto-taxi ride booking with a price estimated in advance. Final-year bachelor's project.",
+      },
+      { name: "Campus agenda", description: "Calendar of classes and campus events, usable offline." },
+    ],
+    skills: [{}, {}, {}, {}, {}, {}, { name: "REST API" }, {}],
+    languages: [{ name: "French" }, { name: "Fon" }, { name: "English" }],
+  }),
 };
 
 /**
@@ -749,6 +1112,9 @@ export const SAMPLE_LAYOUTS = {
   vitrine: "colonneSombre",
   sobre: "centre",
   atelier: "colonneDroite",
+  horizon: "ronde",
+  reperes: "datesGauche",
+  aube: "pastel",
 };
 
 export const SAMPLE_TITLE_STYLES = {
@@ -759,6 +1125,9 @@ export const SAMPLE_TITLE_STYLES = {
   vitrine: "pastille",
   sobre: "filet",
   atelier: "barre",
+  horizon: "icone",
+  reperes: "icone",
+  aube: "ruban",
 };
 
 export const SAMPLE_SKILL_STYLES = {
@@ -769,6 +1138,9 @@ export const SAMPLE_SKILL_STYLES = {
   vitrine: "puces",
   sobre: "ligne",
   atelier: "pastilles",
+  horizon: "puces",
+  reperes: "pastilles",
+  aube: "pastilles",
 };
 
 export const SAMPLE_ACCENTS = {
@@ -779,6 +1151,9 @@ export const SAMPLE_ACCENTS = {
   vitrine: "clay",
   sobre: "ink",
   atelier: "copper",
+  horizon: "wine",
+  reperes: "navy",
+  aube: "plum",
 };
 
 /** The sample written for a template, or the student one as a fallback. */

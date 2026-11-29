@@ -11,6 +11,8 @@
 //           "center" titre centré
 // rail    : rail vertical avec pastilles devant les entrées datées
 // inkHeavy: la disposition repose sur un aplat imprimé
+// round   : colonne latérale à bord arrondi, photo cerclée
+// dateCol : les dates occupent une colonne à gauche des entrées
 export const LAYOUTS = {
   classique: { id: "classique", col: "single", header: "left" },
   centre: { id: "centre", col: "single", header: "center" },
@@ -27,6 +29,12 @@ export const LAYOUTS = {
     inkHeavy: true,
   },
   colonneDroite: { id: "colonneDroite", col: "two", side: "right", tone: "light", header: "left" },
+  // colonne sombre dont le bord intérieur est arrondi, photo cerclée
+  ronde: { id: "ronde", col: "two", side: "left", tone: "dark", header: "left", round: true, inkHeavy: true },
+  // dates dans une colonne à gauche, filet vertical avant le détail
+  datesGauche: { id: "datesGauche", col: "single", header: "left", dateCol: true },
+  // bandeau clair teinté, photo en arche à droite
+  pastel: { id: "pastel", col: "single", header: "tint" },
 };
 
 export const LAYOUT_IDS = Object.keys(LAYOUTS);

@@ -27,10 +27,40 @@ function Lines({ text }) {
   );
 }
 
-function Section({ title, children }) {
+// Pictogrammes de rubrique, tracés au trait comme ceux de l'interface. Ils
+// n'apparaissent que dans le style de titre « icone » et sont cachés aux
+// lecteurs d'écran : le texte extrait ne change pas.
+const SECTION_ICONS = {
+  summary: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6",
+  experience: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  education: "M12 5l10 5-10 5-10-5zM6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5",
+  projects: "M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14",
+  skills: "M12 4l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z",
+  certifications: "M12 14a5 5 0 100-10 5 5 0 000 10zM8.5 13.5L7 21l5-3 5 3-1.5-7.5",
+  languages: "M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
+  contact: "M5 5h14v14H5zM5 8l7 5 7-5",
+};
+
+function Section({ title, icon, children }) {
   return (
     <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>{title}</h2>
+      <h2 className={styles.sectionTitle}>
+        {icon && SECTION_ICONS[icon] && (
+          <span className={styles.titleIcon} aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={SECTION_ICONS[icon]} />
+            </svg>
+          </span>
+        )}
+        {title}
+      </h2>
       {children}
     </section>
   );
@@ -56,12 +86,13 @@ function ContactBit({ item }) {
   );
 }
 
-function renderSection(name, { data, labels, template, skillStyle }) {
+function renderSection(name, { data, labels, template, skillStyle, titleStyle }) {
+  const icon = titleStyle === "icone" ? name : null;
   switch (name) {
     case "summary":
       if (!data.summary.trim()) return null;
       return (
-        <Section key={name} title={labels.summary}>
+        <Section key={name} icon={icon} title={labels.summary}>
           <p className={styles.text}>{data.summary.trim()}</p>
         </Section>
       );
@@ -74,7 +105,7 @@ function renderSection(name, { data, labels, template, skillStyle }) {
             ? labels.skillsKey
             : labels.skills;
       return (
-        <Section key={name} title={title}>
+        <Section key={name} icon={icon} title={title}>
           {skillStyle === "pastilles" ? (
             // Les puces arrondies se repèrent plus vite qu'une ligne
             // continue. Le texte extrait reste le même : ce sont des
@@ -101,7 +132,7 @@ function renderSection(name, { data, labels, template, skillStyle }) {
     case "experience":
       if (!data.experiences.length) return null;
       return (
-        <Section key={name} title={labels.experience}>
+        <Section key={name} icon={icon} title={labels.experience}>
           {data.experiences.map((item) => (
             <article key={item.id} className={styles.entry}>
               <div className={styles.entryHead}>
@@ -117,7 +148,7 @@ function renderSection(name, { data, labels, template, skillStyle }) {
     case "education":
       if (!data.education.length) return null;
       return (
-        <Section key={name} title={labels.education}>
+        <Section key={name} icon={icon} title={labels.education}>
           {data.education.map((item) => (
             <article key={item.id} className={styles.entry}>
               <div className={styles.entryHead}>
@@ -133,7 +164,7 @@ function renderSection(name, { data, labels, template, skillStyle }) {
     case "certifications":
       if (!data.certifications.length) return null;
       return (
-        <Section key={name} title={labels.certifications}>
+        <Section key={name} icon={icon} title={labels.certifications}>
           {data.certifications.map((item) => (
             // The year stays inline instead of flush right. On a one-line
             // entry a right-aligned run is lifted out of the reading order,
@@ -158,9 +189,9 @@ function renderSection(name, { data, labels, template, skillStyle }) {
     case "projects":
       if (!data.projects.length) return null;
       return (
-        <Section key={name} title={labels.projects}>
+        <Section key={name} icon={icon} title={labels.projects}>
           {data.projects.map((item) => (
-            <article key={item.id} className={styles.entry}>
+            <article key={item.id} className={`${styles.entry} ${styles.entryPlain}`}>
               <div className={styles.entryHead}>
                 <h3 className={styles.entryTitle}>{item.name}</h3>
                 {item.link && <ExternalLink value={item.link} className={`${styles.dates} ${styles.link}`} />}
@@ -174,7 +205,7 @@ function renderSection(name, { data, labels, template, skillStyle }) {
     case "languages":
       if (!data.languages.length) return null;
       return (
-        <Section key={name} title={labels.languages}>
+        <Section key={name} icon={icon} title={labels.languages}>
           <p className={styles.text}>
             {data.languages
               .map((l) => `${l.name} (${labels.levels[l.level] ?? labels.levels[2]})`)
@@ -231,7 +262,7 @@ export default function CVSheet({
   ].filter((c) => c.text);
   const links = ["linkedin", "github", "website"].filter((k) => data[k].trim());
   const civil = showBenin ? civilLine(data, labels) : "";
-  const ctx = { data, labels, template, skillStyle };
+  const ctx = { data, labels, template, skillStyle, titleStyle };
 
   // A template owns the order of its sections; a layout only decides where
   // that order is poured. Both single- and two-column layouts read from the
@@ -275,6 +306,8 @@ export default function CVSheet({
     layout.side ? styles[`side_${layout.side}`] : "",
     layout.tone ? styles[`tone_${layout.tone}`] : "",
     layout.rail ? styles.rail : "",
+    layout.round ? styles.round : "",
+    layout.dateCol ? styles.dateCol : "",
     styles[`title_${titleStyle}`],
   ]
     .filter(Boolean)
@@ -307,7 +340,23 @@ export default function CVSheet({
         <aside className={styles.aside}>
           {showBenin && data.photo && <img src={data.photo} alt="" className={styles.photoLarge} />}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>{labels.contact}</h2>
+            <h2 className={styles.sectionTitle}>
+              {titleStyle === "icone" && (
+                <span className={styles.titleIcon} aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d={SECTION_ICONS.contact} />
+                  </svg>
+                </span>
+              )}
+              {labels.contact}
+            </h2>
             <ul className={styles.contactList}>
               {contact.map((c) => (
                 <li key={c.text}>

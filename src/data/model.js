@@ -68,7 +68,7 @@ export const DENSITY_IDS = Object.keys(DENSITIES);
 // Le style des titres fait plus pour la personnalité d'un CV que la
 // disposition elle-même : à géométrie identique, une pastille arrondie et
 // un filet sobre ne racontent pas la même chose.
-export const TITLE_STYLES = ["filet", "pastille", "barre", "nu"];
+export const TITLE_STYLES = ["filet", "pastille", "barre", "nu", "icone", "ruban"];
 
 // Les compétences en puces arrondies se lisent mieux qu'une longue ligne
 // séparée par des points, mais la ligne reste la plus sûre à l'extraction.

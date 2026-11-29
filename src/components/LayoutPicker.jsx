@@ -34,6 +34,7 @@ function Thumb({ id }) {
           y="0"
           width={sideW}
           height={H}
+          rx={layout.round ? 3 : 0}
           className={layout.tone === "dark" ? styles.fill : styles.wash}
         />
         <g className={styles.ink}>
@@ -57,6 +58,40 @@ function Thumb({ id }) {
           <rect x={pad} y="7.6" width={inner * 0.45} height={1.6} rx={0.8} />
         </g>
         <g className={styles.ink}>{rows(pad, inner, 15, 6)}</g>
+      </svg>
+    );
+  }
+
+  if (layout.header === "tint") {
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className={styles.thumb} aria-hidden="true">
+        <rect x="0" y="0" width={W} height={H} className={styles.paper} />
+        <rect x="0" y="0" width={W} height="12" className={styles.wash} />
+        <g className={styles.ink}>
+          <rect x={pad} y="3.5" width={inner * 0.55} height={3.2} rx={1} />
+          <rect x={pad} y="8" width={inner * 0.35} height={1.6} rx={0.8} />
+        </g>
+        <rect x={W - pad - 6} y="2.5" width="6" height="8" rx="3" className={styles.fill} />
+        <g className={styles.ink}>{rows(pad, inner, 16, 6)}</g>
+      </svg>
+    );
+  }
+
+  if (layout.dateCol) {
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className={styles.thumb} aria-hidden="true">
+        <rect x="0" y="0" width={W} height={H} className={styles.paper} />
+        <g className={styles.ink}>
+          <rect x={pad} y={pad + 1} width={inner * 0.75} height={3.4} rx={1} />
+          {[0, 1, 2].map((i) => (
+            <g key={i}>
+              <rect x={pad} y={pad + 9 + i * 8.5} width="6" height="1.6" rx="0.8" />
+              <rect x={pad + 10} y={pad + 9 + i * 8.5} width={inner - 10} height="1.8" rx="0.9" />
+              <rect x={pad + 10} y={pad + 12.5 + i * 8.5} width={(inner - 10) * 0.65} height="1.4" rx="0.7" />
+            </g>
+          ))}
+        </g>
+        <rect x={pad + 8} y={pad + 8} width="0.9" height={H - pad - 12} className={styles.rail} />
       </svg>
     );
   }

@@ -7,7 +7,18 @@ const KNOWN = ["summary", "education", "certifications", "projects", "experience
 
 describe("templates", () => {
   it("has the seven models", () => {
-    expect(TEMPLATE_IDS).toEqual(["stage", "chrono", "hybride", "dev", "vitrine", "sobre", "atelier"]);
+    expect(TEMPLATE_IDS).toEqual([
+      "stage",
+      "chrono",
+      "hybride",
+      "dev",
+      "vitrine",
+      "sobre",
+      "atelier",
+      "horizon",
+      "reperes",
+      "aube",
+    ]);
   });
   it("only uses known sections", () => {
     for (const tpl of Object.values(TEMPLATES)) {
@@ -31,7 +42,7 @@ describe("templates", () => {
   });
   it("offers at least one model per situation", () => {
     SITUATIONS.forEach((s) => expect(templatesFor(s).length).toBeGreaterThan(0));
-    expect(templatesFor("all")).toHaveLength(7);
+    expect(templatesFor("all")).toHaveLength(10);
   });
   it("recommends sensibly", () => {
     expect(recommend({ status: "student", field: "other", sendMode: "form" })).toBe("stage");

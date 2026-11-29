@@ -486,3 +486,133 @@
   flex-shrink: 0;
   border: 2.5px solid rgb(255 255 255 / 85%);
 }
+
+/* ------------------------------------------------------------------ *
+ * Titres à pictogramme et en ruban.
+ * ------------------------------------------------------------------ */
+
+/* icone : un rond de la couleur d'accent, le pictogramme dedans, puis le
+   titre et un filet qui prend la largeur restante */
+.title_icone .sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 8px;
+}
+.title_icone .sectionTitle::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid color-mix(in srgb, var(--doc-accent) 35%, transparent);
+}
+.titleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: calc(6.2mm * var(--doc-scale, 1));
+  height: calc(6.2mm * var(--doc-scale, 1));
+  border-radius: 50%;
+  background: var(--doc-accent);
+  color: #fff;
+}
+.titleIcon svg {
+  width: 58%;
+  height: 58%;
+}
+.tone_dark .aside .titleIcon {
+  background: #fff;
+  color: var(--doc-accent);
+}
+.title_icone.tone_dark .aside .sectionTitle::after {
+  border-top-color: rgb(255 255 255 / 40%);
+}
+
+/* ruban : le titre sur une barre arrondie pleine largeur */
+.title_ruban .sectionTitle {
+  display: block;
+  padding: 4px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--doc-accent) 14%, #ffffff);
+  color: var(--doc-ink);
+  margin-bottom: 9px;
+}
+.title_ruban.tone_dark .aside .sectionTitle {
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ *
+ * Colonne sombre arrondie, photo cerclée.
+ * ------------------------------------------------------------------ */
+.round .aside {
+  border-radius: 0 9mm 9mm 0;
+}
+.round .photoLarge {
+  width: 40mm;
+  height: 40mm;
+  border: 2.5px solid rgb(255 255 255 / 85%);
+}
+
+/* ------------------------------------------------------------------ *
+ * Dates dans une colonne à gauche. L'élément qui contient titre et dates
+ * disparaît de la mise en page (display: contents) pour que les deux
+ * s'alignent sur la grille de l'entrée ; l'ordre dans le texte reste
+ * titre, puis dates, donc rien ne change pour un système de suivi.
+ * ------------------------------------------------------------------ */
+.dateCol .entry:not(.entryPlain) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28mm 1fr;
+  column-gap: 7mm;
+}
+.dateCol .entry:not(.entryPlain)::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  bottom: 0;
+  left: calc(28mm + 3.5mm);
+  border-left: 1.5px solid color-mix(in srgb, var(--doc-accent) 38%, transparent);
+}
+.dateCol .entry:not(.entryPlain) .entryHead {
+  display: contents;
+}
+.dateCol .entry:not(.entryPlain) .dates {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  text-align: right;
+  white-space: normal;
+  font-weight: 600;
+}
+.dateCol .entry:not(.entryPlain) .entryTitle,
+.dateCol .entry:not(.entryPlain) .org,
+.dateCol .entry:not(.entryPlain) .text,
+.dateCol .entry:not(.entryPlain) .bullets {
+  grid-column: 2;
+}
+
+/* ------------------------------------------------------------------ *
+ * Bandeau clair teinté, photo en arche.
+ * ------------------------------------------------------------------ */
+.head_tint {
+  padding: 0;
+}
+.head_tint .header {
+  align-items: center;
+  gap: 8mm;
+  padding: 8mm 16mm;
+  margin-bottom: 0;
+  border-bottom: none;
+  background: color-mix(in srgb, var(--doc-accent) 14%, #ffffff);
+}
+.head_tint .photo {
+  width: 32mm;
+  height: 38mm;
+  border-radius: 999px 999px 7mm 7mm;
+  border: 2.5px solid var(--doc-accent);
+}
+.head_tint .body {
+  padding: 2mm 16mm 9mm;
+}
