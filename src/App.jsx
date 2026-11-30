@@ -13,7 +13,15 @@ const Privacy = lazy(() => import("./components/Privacy"));
 
 const ROUTES = ["home", "models", "editor", "privacy"];
 
+const PATH_ROUTES = { "/privacy": "privacy", "/confidentialite": "privacy" };
+
 function readRoute() {
+  const path = window.location.pathname.replace(/\/+$/, "");
+  if (PATH_ROUTES[path]) {
+    // Une adresse directe devient la route habituelle : sans ça, le bouton
+    // « accueil » viderait le hash et resterait sur la page de confidentialité.
+    window.history.replaceState(null, "", `/#/${PATH_ROUTES[path]}`);
+  }
   const name = window.location.hash.replace(/^#\/?/, "");
   return ROUTES.includes(name) ? name : "home";
 }

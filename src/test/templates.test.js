@@ -3,7 +3,17 @@ import { SITUATIONS, TEMPLATES, TEMPLATE_IDS, getTemplate, recommend, templatesF
 import { LAYOUTS, LAYOUT_IDS, getLayout, layoutIsSafe, splitSections } from "../data/layouts";
 import { SAMPLES, SAMPLES_EN, SAMPLE_ACCENTS, SAMPLE_LAYOUTS, sampleFor } from "../data/samples";
 
-const KNOWN = ["summary", "education", "certifications", "projects", "experience", "skills", "languages"];
+const KNOWN = [
+  "summary",
+  "education",
+  "certifications",
+  "projects",
+  "experience",
+  "skills",
+  "languages",
+  "interests",
+  "qualities",
+];
 
 describe("templates", () => {
   it("has the seven models", () => {
@@ -23,6 +33,15 @@ describe("templates", () => {
   it("only uses known sections", () => {
     for (const tpl of Object.values(TEMPLATES)) {
       tpl.sections.forEach((s) => expect(KNOWN).toContain(s));
+    }
+  });
+  it("puts interests on every model, and every sample fills them", () => {
+    for (const tpl of Object.values(TEMPLATES)) expect(tpl.sections, tpl.id).toContain("interests");
+    for (const id of TEMPLATE_IDS) {
+      expect(SAMPLES[id].interests.length, id).toBeGreaterThanOrEqual(3);
+      expect(SAMPLES_EN[id].interests.map((i) => i.name)).not.toContain("");
+      expect(SAMPLES_EN[id].interests.length).toBe(SAMPLES[id].interests.length);
+      expect((SAMPLES_EN[id].qualities ?? []).length).toBe((SAMPLES[id].qualities ?? []).length);
     }
   });
   it("gives every model a real layout", () => {

@@ -112,6 +112,14 @@ describe("export and import", () => {
     expect(back.data.firstName).toBe("Aicha");
     expect(back.data.skills[0].name).toBe("React");
   });
+  it("keeps interests and qualities through an export and an import", () => {
+    const data = normalizeData({ interests: [{ name: "Football" }], qualities: [{ name: "Rigueur" }] });
+    const back = importJson(exportJson(data, DEFAULT_SETTINGS));
+    expect(back.data.interests[0].name).toBe("Football");
+    expect(back.data.qualities[0].name).toBe("Rigueur");
+    expect(normalizeData({}).interests).toEqual([]);
+  });
+
   it("rejects other files", () => {
     expect(() => importJson('{"hello":1}')).toThrow();
     expect(() => importJson("not json")).toThrow();

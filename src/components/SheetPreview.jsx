@@ -65,6 +65,7 @@ export default function SheetPreview({
           layout={layout}
           titleStyle={titleStyle}
           skillStyle={skillStyle}
+          interactive={false}
         />
       </div>
     </div>

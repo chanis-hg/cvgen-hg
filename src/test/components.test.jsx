@@ -40,6 +40,8 @@ const sample = normalizeData({
     { id: "t", name: "Laravel" },
   ],
   languages: [{ id: "l", name: "Français", level: 3 }],
+  interests: [{ id: "i", name: "Football" }],
+  qualities: [],
 });
 
 const headings = (container) => [...container.querySelectorAll("h2")].map((h) => h.textContent);
@@ -56,7 +58,27 @@ describe("CVSheet", () => {
       "Expériences",
       "Compétences",
       "Langues",
+      "Centres d'intérêt",
     ]);
+  });
+
+  it("shows interests on every layout, and qualities only when filled", () => {
+    for (const id of LAYOUT_IDS) {
+      const { container } = sheet({ layout: id });
+      expect(headings(container), id).toContain("Centres d'intérêt");
+      expect(headings(container), id).not.toContain("Qualités");
+    }
+    const withQualities = { ...sample, qualities: [{ id: "q", name: "Rigueur" }] };
+    const { container } = render(
+      <CVSheet data={withQualities} templateId="stage" region="benin" cvLang="en" />,
+    );
+    expect(headings(container)).toContain("Strengths");
+    expect(headings(container)).toContain("Interests");
+  });
+
+  it("renders links as plain text when the sheet is not interactive", () => {
+    const { container } = sheet({ interactive: false });
+    expect(container.querySelector("a")).toBeNull();
   });
 
   it("puts skills first in the hybrid model and renames them", () => {

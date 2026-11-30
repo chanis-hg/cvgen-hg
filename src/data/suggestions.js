@@ -3,6 +3,8 @@ import {
   DEGREES_EN,
   JOB_TITLES_EN,
   LANGUAGES_EN,
+  INTERESTS_EN,
+  QUALITIES_EN,
   SCHOOLS_EN,
   SKILLS_EN,
 } from "./suggestions.en";
@@ -380,6 +382,52 @@ export const TECH_STACK = [
   "Arduino",
 ];
 
+export const INTERESTS = [
+  "Football",
+  "Basketball",
+  "Handball",
+  "Course à pied",
+  "Natation",
+  "Arts martiaux",
+  "Lecture",
+  "Écriture",
+  "Photographie",
+  "Vidéo",
+  "Musique",
+  "Chant choral",
+  "Piano",
+  "Danse",
+  "Théâtre",
+  "Dessin",
+  "Cuisine",
+  "Voyages",
+  "Jeux de stratégie",
+  "Échecs",
+  "Jeux vidéo",
+  "Bénévolat",
+  "Vie associative",
+  "Entrepreneuriat",
+  "Veille technologique",
+  "Mode et couture",
+  "Jardinage",
+  "Cinéma",
+];
+
+export const QUALITIES = [
+  "Esprit d'équipe",
+  "Autonomie",
+  "Sens de l'organisation",
+  "Curiosité",
+  "Rigueur",
+  "Adaptabilité",
+  "Sens de l'écoute",
+  "Persévérance",
+  "Ponctualité",
+  "Créativité",
+  "Sens des responsabilités",
+  "Sens du service",
+];
+
 // Quel champ reçoit quelle liste. Un champ absent d'ici n'a pas de
 // suggestions, et c'est voulu : un résumé personnel, un nom de projet ou
 // un nom d'entreprise n'a rien à faire dans une liste toute faite.
@@ -389,6 +437,8 @@ const JOB_TITLES_IN_ENGLISH = translate(JOB_TITLES, JOB_TITLES_EN);
 
 const SUGGESTIONS_EN = {
   skills: translate(SKILLS, SKILLS_EN),
+  interests: INTERESTS_EN,
+  qualities: QUALITIES_EN,
   languages: translate(LANGUAGES, LANGUAGES_EN),
   school: translate(SCHOOLS, SCHOOLS_EN),
   degree: translate(DEGREES, DEGREES_EN),
@@ -400,6 +450,8 @@ const SUGGESTIONS_EN = {
 
 export const SUGGESTIONS = {
   skills: SKILLS,
+  interests: INTERESTS,
+  qualities: QUALITIES,
   languages: LANGUAGES,
   school: SCHOOLS,
   degree: DEGREES,

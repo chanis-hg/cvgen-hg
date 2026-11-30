@@ -7,7 +7,7 @@ import { suggestionsFor } from "../data/suggestions";
 import Icon from "../components/Icon";
 import styles from "./Editor.module.css";
 
-export default function SkillsEditor({ skills, onChange, lang }) {
+export default function SkillsEditor({ skills, onChange, lang, kind = "skills" }) {
   const { t } = useI18n();
   const [value, setValue] = useState("");
 
@@ -15,8 +15,8 @@ export default function SkillsEditor({ skills, onChange, lang }) {
   // compétence déjà ajoutée n'aide personne et allonge le défilement.
   const options = useMemo(() => {
     const taken = new Set(skills.map((s) => s.name.toLowerCase()));
-    return suggestionsFor("skills", lang).filter((name) => !taken.has(name.toLowerCase()));
-  }, [skills, lang]);
+    return (suggestionsFor(kind, lang) ?? []).filter((name) => !taken.has(name.toLowerCase()));
+  }, [skills, lang, kind]);
 
   const addNames = (raw) => {
     // La saisie séparée par des virgules reste acceptée : quelqu'un qui
@@ -46,9 +46,9 @@ export default function SkillsEditor({ skills, onChange, lang }) {
         }}
       >
         <Suggest
-          label={t("skills.name")}
-          hint={t("skills.hint")}
-          placeholder={t("skills.ph")}
+          label={t(`${kind}.name`)}
+          hint={t(`${kind}.hint`)}
+          placeholder={t(`${kind}.ph`)}
           options={options}
           value={value}
           onChange={setValue}
@@ -56,7 +56,7 @@ export default function SkillsEditor({ skills, onChange, lang }) {
         />
         <Button type="submit" variant="accent" className={styles.inlineButton}>
           <Icon name="plus" size={18} />
-          {t("skills.add")}
+          {t(`${kind}.add`)}
         </Button>
       </form>
       {skills.length === 0 ? (
@@ -69,7 +69,7 @@ export default function SkillsEditor({ skills, onChange, lang }) {
               <button
                 type="button"
                 className={styles.chipRemove}
-                aria-label={t("skills.remove", { name: s.name })}
+                aria-label={t(`${kind}.remove`, { name: s.name })}
                 onClick={() => onChange(skills.filter((x) => x.id !== s.id))}
               >
                 <Icon name="close" size={14} />

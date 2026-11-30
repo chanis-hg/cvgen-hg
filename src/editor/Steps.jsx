@@ -13,6 +13,7 @@ import PhotoField from "./PhotoField";
 import SummaryAssistant from "./SummaryAssistant";
 import FormulaHints from "./FormulaHints";
 import GrammarCheck from "./GrammarCheck";
+import { HELP_URL } from "../lib/config";
 import styles from "./Editor.module.css";
 
 const ERROR_KEYS = { required: "field.required", invalid: null };
@@ -32,6 +33,10 @@ export function IdentityStep({ data, setField, region, showErrors, textLang }) {
   });
   return (
     <div className={styles.stack}>
+      <p className={styles.notice}>
+        <Icon name="info" size={18} />
+        <span>{t("editor.sharedDevice")}</span>
+      </p>
       <Row>
         <TextField
           label={t("field.firstName")}
@@ -353,6 +358,20 @@ export function SkillsStep({ data, setField, textLang }) {
     <div className={styles.stack}>
       <h2 className={styles.subTitle}>{t("skills.title")}</h2>
       <SkillsEditor skills={data.skills} onChange={(v) => setField("skills", v)} lang={textLang} />
+      <h2 className={styles.subTitle}>{t("interests.title")}</h2>
+      <SkillsEditor
+        kind="interests"
+        skills={data.interests}
+        onChange={(v) => setField("interests", v)}
+        lang={textLang}
+      />
+      <h2 className={styles.subTitle}>{t("qualities.title")}</h2>
+      <SkillsEditor
+        kind="qualities"
+        skills={data.qualities}
+        onChange={(v) => setField("qualities", v)}
+        lang={textLang}
+      />
       <h2 className={styles.subTitle}>{t("lang.title")}</h2>
       <ItemEditor
         items={data.languages}
@@ -420,6 +439,11 @@ export function FinishStep({ data, settings, checks, onImport, onReset, onDownlo
   return (
     <div className={styles.stack}>
       <p>{t("finish.text")}</p>
+      <p className={styles.mutedSmall}>
+        <a href={HELP_URL} target="_blank" rel="noreferrer">
+          {t("editor.help")}
+        </a>
+      </p>
 
       {/* The instruction above asks the user to act on the check, so the check
           belongs here and not below a full A4 sheet in the other panel. */}

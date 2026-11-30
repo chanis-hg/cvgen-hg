@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import ThemeToggle from "./ThemeToggle";
-import { AUTHOR, PORTFOLIO_URL, WHATSAPP_URL } from "../lib/config";
+import { AUTHOR, HELP_URL, PORTFOLIO_URL } from "../lib/config";
 import { track } from "../lib/analytics";
 import { Button, LinkButton } from "./ui";
 import Icon from "./Icon";
 import SheetPreview from "./SheetPreview";
 import Mark from "./Mark";
 import { normalizeData } from "../data/model";
+import { TEMPLATE_IDS } from "../data/templates";
 import {
   SAMPLE_ACCENTS,
   SAMPLE_LAYOUTS,
@@ -185,7 +186,7 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
             ))}
           </ul>
           <Button variant="secondary" onClick={() => navigate("models")}>
-            {t("nav.models")}
+            {t("nav.models", { count: TEMPLATE_IDS.length })}
           </Button>
         </section>
 
@@ -256,11 +257,9 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
           <Button variant="ghost" size="small" onClick={() => navigate("privacy")}>
             {t("footer.privacy")}
           </Button>
-          {WHATSAPP_URL && (
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-              {t("footer.feedback")}
-            </a>
-          )}
+          <a href={HELP_URL} target="_blank" rel="noreferrer">
+            {t("footer.feedback")}
+          </a>
         </div>
       </footer>
     </div>

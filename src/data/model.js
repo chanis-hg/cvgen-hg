@@ -28,6 +28,8 @@ export const EMPTY_DATA = {
   projects: [],
   skills: [],
   languages: [],
+  interests: [],
+  qualities: [],
 };
 
 export function hasContent(data) {
@@ -112,6 +114,8 @@ export const LIMITS = {
     projects: 30,
     skills: 60,
     languages: 12,
+    interests: 12,
+    qualities: 12,
   },
 };
 
@@ -140,6 +144,8 @@ const ITEM_SHAPES = {
   projects: { name: "text", stack: "text", link: "text", description: "long" },
   skills: { name: "text" },
   languages: { name: "text", level: "level" },
+  interests: { name: "text" },
+  qualities: { name: "text" },
 };
 
 const LIST_KEYS = Object.keys(ITEM_SHAPES);

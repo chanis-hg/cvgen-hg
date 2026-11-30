@@ -93,6 +93,6 @@ parce qu'ils ne cassaient rien.
 
 ## Présentation orale
 
-30 secondes : j'ai construit un générateur de CV gratuit pour les étudiants béninois. Le CV s'affiche en direct, cinq modèles s'adaptent à la situation, et le PDF garde un texte sélectionnable. Tout reste sur l'appareil.
+30 secondes : j'ai construit un générateur de CV gratuit pour les étudiants béninois. Le CV s'affiche en direct, dix modèles s'adaptent à la situation, et le PDF garde un texte sélectionnable. Tout reste sur l'appareil.
 
 2 minutes : ajouter le choix technique le plus défendable (l'impression CSS à la place de la capture d'image), la preuve (10 PDF vérifiés, 130 tests, accessibilité contrôlée), un défaut que seule la vérification pouvait trouver (les titres de section qui sortaient en `F O R M AT I O N` du PDF et redevenaient illisibles pour un logiciel de tri) et la limite honnête (pas encore testé avec des recruteurs locaux).

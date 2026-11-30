@@ -35,4 +35,14 @@ describe("search engine basics", () => {
     expect(read("index.html")).toContain("application/ld+json");
     expect(read("index.html")).toContain("<noscript>");
   });
+
+  it("opens the privacy page from a direct address and sends security headers", () => {
+    const config = JSON.parse(read("vercel.json"));
+    expect(config.rewrites).toContainEqual({ source: "/privacy", destination: "/index.html" });
+    const all = config.headers.find((h) => h.source === "/(.*)").headers;
+    const names = all.map((h) => h.key);
+    for (const key of ["Content-Security-Policy", "X-Content-Type-Options", "Referrer-Policy"])
+      expect(names).toContain(key);
+    expect(read("index.html")).not.toMatch(/<script>/);
+  });
 });

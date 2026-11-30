@@ -1,0 +1,65 @@
+diff --git a/src/test/seo.test.js b/src/test/seo.test.js
+index 2ae25f4..3862b85 100644
+--- a/src/test/seo.test.js
++++ b/src/test/seo.test.js
+@@ -28,8 +28,10 @@ describe("search engine basics", () => {
+     expect(titles.size).toBe(GUIDES.length + 1);
+   });
+ 
+-  it("serves clean addresses and describes the app to crawlers", () => {
+-    expect(JSON.parse(read("vercel.json")).cleanUrls).toBe(true);
++  it("serves guides on clean addresses without redirecting .html files and describes the app to crawlers", () => {
++    const config = JSON.parse(read("vercel.json"));
++    expect(config.cleanUrls).toBeUndefined();
++    expect(config.rewrites).toContainEqual({ source: "/guides/:slug", destination: "/guides/:slug.html" });
+     expect(read("index.html")).toContain("application/ld+json");
+     expect(read("index.html")).toContain("<noscript>");
+   });
+diff --git a/vercel.json b/vercel.json
+index d595e1e..03cdaf4 100644
+--- a/vercel.json
++++ b/vercel.json
+@@ -3,19 +3,39 @@
+   "buildCommand": "npm run build",
+   "outputDirectory": "dist",
+   "framework": "vite",
+-  "cleanUrls": true,
+   "headers": [
+     {
+       "source": "/sw.js",
+-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
++      "headers": [
++        {
++          "key": "Cache-Control",
++          "value": "public, max-age=0, must-revalidate"
++        }
++      ]
+     },
+     {
+       "source": "/index.html",
+-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
++      "headers": [
++        {
++          "key": "Cache-Control",
++          "value": "public, max-age=0, must-revalidate"
++        }
++      ]
+     },
+     {
+       "source": "/assets/(.*)",
+-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
++      "headers": [
++        {
++          "key": "Cache-Control",
++          "value": "public, max-age=31536000, immutable"
++        }
++      ]
++    }
++  ],
++  "rewrites": [
++    {
++      "source": "/guides/:slug",
++      "destination": "/guides/:slug.html"
+     }
+   ]
+ }

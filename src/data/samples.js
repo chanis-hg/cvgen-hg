@@ -77,6 +77,8 @@ export const SAMPLES = {
       { name: "Fon", level: 3 },
       { name: "Anglais", level: 1 },
     ],
+    interests: [{ name: "Football" }, { name: "Échecs" }, { name: "Bénévolat" }],
+    qualities: [{ name: "Curiosité" }, { name: "Esprit d'équipe" }, { name: "Autonomie" }],
   },
 
   chrono: {
@@ -143,6 +145,7 @@ export const SAMPLES = {
       { name: "Français", level: 3 },
       { name: "Anglais", level: 1 },
     ],
+    interests: [{ name: "Lecture" }, { name: "Natation" }, { name: "Vie associative" }],
   },
 
   hybride: {
@@ -204,6 +207,8 @@ export const SAMPLES = {
       { name: "Anglais", level: 2 },
       { name: "Gun", level: 3 },
     ],
+    interests: [{ name: "Cuisine" }, { name: "Voyages" }, { name: "Bénévolat" }],
+    qualities: [{ name: "Sens de l'écoute" }, { name: "Rigueur" }],
   },
 
   dev: {
@@ -277,6 +282,7 @@ export const SAMPLES = {
       { name: "Français", level: 3 },
       { name: "Anglais", level: 2 },
     ],
+    interests: [{ name: "Échecs" }, { name: "Veille technologique" }, { name: "Basketball" }],
   },
 
   vitrine: {
@@ -345,13 +351,15 @@ export const SAMPLES = {
       { name: "Anglais", level: 1 },
       { name: "Fon", level: 2 },
     ],
+    interests: [{ name: "Dessin" }, { name: "Photographie" }, { name: "Cinéma" }],
+    qualities: [{ name: "Créativité" }, { name: "Adaptabilité" }],
   },
   sobre: {
     firstName: "Pélagie",
     lastName: "TOSSOU",
     jobTitle: "Gestionnaire comptable",
     location: "Porto-Novo, Bénin",
-    phone: "+229 01 95 44 207 18",
+    phone: "+229 01 95 44 20 71",
     email: "pelagie.tossou@example.com",
     linkedin: "linkedin.com/in/exemple-pelagie-tossou",
     github: "",
@@ -423,6 +431,7 @@ export const SAMPLES = {
       { name: "Anglais", level: 1 },
       { name: "Goun", level: 3 },
     ],
+    interests: [{ name: "Lecture" }, { name: "Course à pied" }, { name: "Jardinage" }],
   },
   atelier: {
     firstName: "Kévin",
@@ -499,6 +508,7 @@ export const SAMPLES = {
       { name: "Anglais", level: 2 },
       { name: "Fon", level: 3 },
     ],
+    interests: [{ name: "Cuisine" }, { name: "Mode et couture" }, { name: "Danse" }],
   },
 
   horizon: {
@@ -578,6 +588,7 @@ export const SAMPLES = {
       { name: "Fon", level: 3 },
       { name: "Anglais", level: 1 },
     ],
+    interests: [{ name: "Football" }, { name: "Musique" }, { name: "Entrepreneuriat" }],
   },
 
   reperes: {
@@ -656,6 +667,7 @@ export const SAMPLES = {
       { name: "Fon", level: 3 },
       { name: "Anglais", level: 2 },
     ],
+    interests: [{ name: "Théâtre" }, { name: "Écriture" }, { name: "Bénévolat" }],
   },
 
   aube: {
@@ -740,13 +752,23 @@ export const SAMPLES = {
       { name: "Fon", level: 3 },
       { name: "Anglais", level: 2 },
     ],
+    interests: [{ name: "Basketball" }, { name: "Cinéma" }, { name: "Échecs" }],
   },
 };
 
 function withText(base, text) {
   const out = { ...base, ...text };
-  for (const key of ["education", "certifications", "experiences", "projects", "skills", "languages"]) {
-    if (text[key]) out[key] = base[key].map((item, i) => ({ ...item, ...text[key][i] }));
+  for (const key of [
+    "education",
+    "certifications",
+    "experiences",
+    "projects",
+    "skills",
+    "languages",
+    "interests",
+    "qualities",
+  ]) {
+    if (text[key] && base[key]) out[key] = base[key].map((item, i) => ({ ...item, ...text[key][i] }));
   }
   return out;
 }
@@ -778,6 +800,8 @@ export const SAMPLES_EN = {
       },
     ],
     languages: [{ name: "French" }, {}, { name: "English" }],
+    interests: [{ name: "Football" }, { name: "Chess" }, { name: "Volunteering" }],
+    qualities: [{ name: "Curiosity" }, { name: "Team spirit" }, { name: "Autonomy" }],
   }),
 
   chrono: withText(SAMPLES.chrono, {
@@ -810,6 +834,7 @@ export const SAMPLES_EN = {
     ],
     skills: [{}, {}, { name: "Advanced Excel" }, { name: "Payroll" }, { name: "Tax filings" }],
     languages: [{ name: "French" }, { name: "English" }],
+    interests: [{ name: "Reading" }, { name: "Swimming" }, { name: "Student associations" }],
   }),
 
   hybride: withText(SAMPLES.hybride, {
@@ -838,6 +863,8 @@ export const SAMPLES_EN = {
     ],
     skills: [{ name: "Web writing" }, {}, {}, {}, { name: "Photography" }],
     languages: [{ name: "French" }, { name: "English" }, { name: "Goun" }],
+    interests: [{ name: "Cooking" }, { name: "Travel" }, { name: "Volunteering" }],
+    qualities: [{ name: "Good listener" }, { name: "Rigour" }],
   }),
 
   dev: withText(SAMPLES.dev, {
@@ -865,6 +892,7 @@ export const SAMPLES_EN = {
       { description: "Moto-taxi (zémidjan) fare calculator based on the real distance of the trip." },
     ],
     languages: [{ name: "French" }, { name: "English" }],
+    interests: [{ name: "Chess" }, { name: "Following tech news" }, { name: "Basketball" }],
   }),
 
   vitrine: withText(SAMPLES.vitrine, {
@@ -894,6 +922,8 @@ export const SAMPLES_EN = {
     ],
     skills: [{}, {}, {}, {}, { name: "Typography" }, { name: "Brand identity" }],
     languages: [{ name: "French" }, { name: "English" }, {}],
+    interests: [{ name: "Drawing" }, { name: "Photography" }, { name: "Cinema" }],
+    qualities: [{ name: "Creativity" }, { name: "Adaptability" }],
   }),
 
   sobre: withText(SAMPLES.sobre, {
@@ -940,6 +970,7 @@ export const SAMPLES_EN = {
       { name: "Internal control" },
     ],
     languages: [{ name: "French" }, { name: "English" }, {}],
+    interests: [{ name: "Reading" }, { name: "Running" }, { name: "Gardening" }],
   }),
 
   atelier: withText(SAMPLES.atelier, {
@@ -971,6 +1002,7 @@ export const SAMPLES_EN = {
     ],
     skills: [{}, {}, {}, { name: "Accessibility" }, { name: "Design systems" }, {}],
     languages: [{ name: "French" }, { name: "English" }, {}],
+    interests: [{ name: "Cooking" }, { name: "Fashion and sewing" }, { name: "Dance" }],
   }),
 
   horizon: withText(SAMPLES.horizon, {
@@ -1016,6 +1048,7 @@ export const SAMPLES_EN = {
       { name: "Negotiation" },
     ],
     languages: [{ name: "French" }, { name: "Fon" }, { name: "English" }],
+    interests: [{ name: "Football" }, { name: "Music" }, { name: "Entrepreneurship" }],
   }),
 
   reperes: withText(SAMPLES.reperes, {
@@ -1055,6 +1088,7 @@ export const SAMPLES_EN = {
       { name: "Supplier negotiation" },
     ],
     languages: [{ name: "French" }, { name: "Fon" }, { name: "English" }],
+    interests: [{ name: "Theatre" }, { name: "Writing" }, { name: "Volunteering" }],
   }),
 
   aube: withText(SAMPLES.aube, {
@@ -1093,6 +1127,7 @@ export const SAMPLES_EN = {
     ],
     skills: [{}, {}, {}, {}, {}, {}, { name: "REST API" }, {}],
     languages: [{ name: "French" }, { name: "Fon" }, { name: "English" }],
+    interests: [{ name: "Basketball" }, { name: "Cinema" }, { name: "Chess" }],
   }),
 };
 

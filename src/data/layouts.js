@@ -42,7 +42,7 @@ export const LAYOUT_IDS = Object.keys(LAYOUTS);
 // Les rubriques courtes et énumératives tiennent dans une colonne étroite.
 // Tout le reste — ce qui a des paragraphes et des dates — reste dans le
 // corps, où il garde la place de respirer.
-const ASIDE_PREFERRED = ["skills", "languages", "certifications"];
+const ASIDE_PREFERRED = ["skills", "languages", "qualities", "interests", "certifications"];
 
 export function getLayout(id) {
   return LAYOUTS[id] || LAYOUTS.classique;

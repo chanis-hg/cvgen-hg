@@ -38,6 +38,8 @@ const SECTION_ICONS = {
   skills: "M12 4l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z",
   certifications: "M12 14a5 5 0 100-10 5 5 0 000 10zM8.5 13.5L7 21l5-3 5 3-1.5-7.5",
   languages: "M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
+  interests: "M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z",
+  qualities: "M12 3l2.4 5 5.6.7-4.1 3.9 1 5.6L12 15.5 7.1 18.2l1-5.6L4 8.7 9.6 8z",
   contact: "M5 5h14v14H5zM5 8l7 5 7-5",
 };
 
@@ -66,7 +68,8 @@ function Section({ title, icon, children }) {
   );
 }
 
-function ExternalLink({ value, className }) {
+function ExternalLink({ value, className, interactive = true }) {
+  if (!interactive) return <span className={className}>{displayUrl(value)}</span>;
   return (
     <a href={toHref(value)} className={className} target="_blank" rel="noreferrer">
       {displayUrl(value)}
@@ -77,8 +80,8 @@ function ExternalLink({ value, className }) {
 // Everything clickable carries the same blue, so the reader can tell at a
 // glance what responds to a tap. Plain text, like the city, stays in the ink
 // colour.
-function ContactBit({ item }) {
-  if (!item.href) return item.text;
+function ContactBit({ item, interactive = true }) {
+  if (!item.href || !interactive) return item.text;
   return (
     <a href={item.href} className={styles.link}>
       {item.text}
@@ -86,7 +89,31 @@ function ContactBit({ item }) {
   );
 }
 
-function renderSection(name, { data, labels, template, skillStyle, titleStyle }) {
+function NameList({ items, skillStyle }) {
+  if (skillStyle === "pastilles") {
+    return (
+      <ul className={styles.chips}>
+        {items.map((it) => (
+          <li key={it.id ?? it.name} className={styles.chip}>
+            {it.name}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (skillStyle === "puces") {
+    return (
+      <ul className={styles.bullets}>
+        {items.map((it) => (
+          <li key={it.id ?? it.name}>{it.name}</li>
+        ))}
+      </ul>
+    );
+  }
+  return <p className={styles.text}>{items.map((it) => it.name).join(" · ")}</p>;
+}
+
+function renderSection(name, { data, labels, template, skillStyle, titleStyle, interactive }) {
   const icon = titleStyle === "icone" ? name : null;
   switch (name) {
     case "summary":
@@ -106,29 +133,18 @@ function renderSection(name, { data, labels, template, skillStyle, titleStyle })
             : labels.skills;
       return (
         <Section key={name} icon={icon} title={title}>
-          {skillStyle === "pastilles" ? (
-            // Les puces arrondies se repèrent plus vite qu'une ligne
-            // continue. Le texte extrait reste le même : ce sont des
-            // éléments de liste, pas une image.
-            <ul className={styles.chips}>
-              {data.skills.map((sk) => (
-                <li key={sk.id ?? sk.name} className={styles.chip}>
-                  {sk.name}
-                </li>
-              ))}
-            </ul>
-          ) : skillStyle === "puces" ? (
-            <ul className={styles.bullets}>
-              {data.skills.map((sk) => (
-                <li key={sk.id ?? sk.name}>{sk.name}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className={styles.text}>{data.skills.map((sk) => sk.name).join(" · ")}</p>
-          )}
+          <NameList items={data.skills} skillStyle={skillStyle} />
         </Section>
       );
     }
+    case "interests":
+    case "qualities":
+      if (!data[name].length) return null;
+      return (
+        <Section key={name} icon={icon} title={labels[name]}>
+          <NameList items={data[name]} skillStyle={skillStyle === "pastilles" ? skillStyle : "ligne"} />
+        </Section>
+      );
     case "experience":
       if (!data.experiences.length) return null;
       return (
@@ -194,7 +210,13 @@ function renderSection(name, { data, labels, template, skillStyle, titleStyle })
             <article key={item.id} className={`${styles.entry} ${styles.entryPlain}`}>
               <div className={styles.entryHead}>
                 <h3 className={styles.entryTitle}>{item.name}</h3>
-                {item.link && <ExternalLink value={item.link} className={`${styles.dates} ${styles.link}`} />}
+                {item.link && (
+                  <ExternalLink
+                    value={item.link}
+                    interactive={interactive}
+                    className={`${styles.dates} ${styles.link}`}
+                  />
+                )}
               </div>
               {item.stack && <p className={styles.org}>{item.stack}</p>}
               {item.description && <Lines text={item.description} />}
@@ -241,6 +263,7 @@ export default function CVSheet({
   layout: layoutId = "classique",
   titleStyle = "filet",
   skillStyle = "ligne",
+  interactive = true,
   id,
 }) {
   const template = getTemplate(templateId);
@@ -262,7 +285,7 @@ export default function CVSheet({
   ].filter((c) => c.text);
   const links = ["linkedin", "github", "website"].filter((k) => data[k].trim());
   const civil = showBenin ? civilLine(data, labels) : "";
-  const ctx = { data, labels, template, skillStyle, titleStyle };
+  const ctx = { data, labels, template, skillStyle, titleStyle, interactive };
 
   // A template owns the order of its sections; a layout only decides where
   // that order is poured. Both single- and two-column layouts read from the
@@ -272,7 +295,7 @@ export default function CVSheet({
   const linkRow = links.length > 0 && (
     <p className={styles.links}>
       {links.map((k) => (
-        <ExternalLink key={k} value={data[k]} className={styles.link} />
+        <ExternalLink key={k} value={data[k]} interactive={interactive} className={styles.link} />
       ))}
     </p>
   );
@@ -293,7 +316,7 @@ export default function CVSheet({
       {contact.map((c, i) => (
         <span key={c.text}>
           {i > 0 && " · "}
-          <ContactBit item={c} />
+          <ContactBit item={c} interactive={interactive} />
         </span>
       ))}
     </p>
@@ -360,12 +383,12 @@ export default function CVSheet({
             <ul className={styles.contactList}>
               {contact.map((c) => (
                 <li key={c.text}>
-                  <ContactBit item={c} />
+                  <ContactBit item={c} interactive={interactive} />
                 </li>
               ))}
               {links.map((k) => (
                 <li key={k}>
-                  <ExternalLink value={data[k]} className={styles.link} />
+                  <ExternalLink value={data[k]} interactive={interactive} className={styles.link} />
                 </li>
               ))}
             </ul>

@@ -2,13 +2,13 @@
 
 Générateur de CV en ligne pour les étudiants et jeunes diplômés du Bénin. Gratuit, sans compte, les données restent sur l'appareil.
 
-Démo : https://cv-gen-hg.netlify.app
+Démo : https://wura-cv.vercel.app
 
 ## Ce que fait le site
 
-- Éditeur en 6 étapes (identité, profil, formation, expériences et projets, compétences et langues, finalisation), formulaire à gauche et CV en direct à droite. Sur téléphone : onglets Formulaire et Aperçu, plus un bouton pour afficher l'aperçu en taille réelle.
+- Éditeur en 4 étapes (identité, parcours, compétences/intérêts/langues, finalisation), formulaire à gauche et CV en direct à droite. Sur téléphone : onglets Formulaire et Aperçu, plus un bouton pour afficher l'aperçu en taille réelle.
 - Dates saisies en mois + année : rien à deviner sur le format, et le CV sort toujours en MM/AAAA, la seule écriture que les logiciels de tri lisent de façon fiable. Les anciennes dates en texte libre sont conservées telles quelles.
-- 5 modèles : Premier stage, Chronologique, Hybride, Développeur, Vitrine. Le modèle choisi donne la même mise en page à l'aperçu et dans le PDF.
+- 10 modèles (Premier stage, Chronologique, Hybride, Développeur, Vitrine, Sobre, Atelier, Horizon, Repères, Aube), chacun avec sa mise en page par défaut. Le modèle choisi donne la même mise en page à l'aperçu et dans le PDF.
 - Mode Bénin (photo, état civil, références) ou International (sobre, sans photo ni état civil).
 - PDF A4 par impression du navigateur : texte réel et sélectionnable, fichier nommé CV_Prenom_Nom.
 - Assistant d'écriture local : constructeur d'accroche, suggestions de formules plus soutenues, correcteur du navigateur. La vérification de grammaire LanguageTool est optionnelle et ne s'exécute que sur clic.
@@ -78,7 +78,7 @@ blanc. Pas de vert : « fait » est discret, seul « à faire » ressort.
 | Contraste                 | aucun texte sous le seuil, interface et CV compris                           |
 | Clavier                   | 30 arrêts dans l'éditeur, tous nommés et avec un indicateur de focus visible |
 | Cibles tactiles           | actions de ligne et boutons principaux à 44 px, rien sous 36 px              |
-| PDF                       | 5 modèles × 2 modes : 1 page A4, texte réel, intitulés extraits intacts      |
+| PDF                       | 10 modèles × 2 modes : 1 page A4, texte réel, intitulés extraits intacts     |
 | Poids                     | ~65 Ko de JS compressé à l'accueil                                           |
 | Largeurs                  | pas de défilement horizontal à 360, 390, 900 et 1440 px                      |
 

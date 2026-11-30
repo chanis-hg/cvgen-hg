@@ -1,0 +1,12 @@
+diff --git a/index.html b/index.html
+index 1a5a5d1..98eb5cb 100644
+--- a/index.html
++++ b/index.html
+@@ -24,6 +24,7 @@
+     <meta property="og:locale:alternate" content="en_US" />
+     <meta name="twitter:card" content="summary_large_image" />
+     <meta name="theme-color" content="#3b4bff" />
++    <meta name="google-site-verification" content="Qut1VNUo_NpBbIncpiiEmffHLQcSJO9omFvD8wOO-Ns" />
+     <link rel="manifest" href="/manifest.webmanifest" />
+     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+     <link rel="apple-touch-icon" href="/icon-192.png" />
