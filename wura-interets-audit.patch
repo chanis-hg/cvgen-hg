@@ -1,3 +1,10 @@
+diff --git a/.prettierignore b/.prettierignore
+index 00f3ae1..8a75174 100644
+--- a/.prettierignore
++++ b/.prettierignore
+@@ -1 +1,2 @@
+ public/guides
++google*.html
 diff --git a/README.md b/README.md
 index 8732f07..dd386c0 100644
 --- a/README.md
@@ -76,10 +83,10 @@ index 98eb5cb..45fbd5b 100644
          "@context": "https://schema.org",
 diff --git a/public/theme-init.js b/public/theme-init.js
 new file mode 100644
-index 0000000..6767c67
+index 0000000..533feae
 --- /dev/null
 +++ b/public/theme-init.js
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +// Posé avant la première peinture : sans ça la page s'affiche en clair
 +// une fraction de seconde avant de basculer, et le clignotement se voit.
 +(function () {
@@ -89,7 +96,9 @@ index 0000000..6767c67
 +    var dark = v === "dark" || (!v && matchMedia("(prefers-color-scheme: dark)").matches);
 +    var m = document.querySelector('meta[name="theme-color"]');
 +    if (m) m.setAttribute("content", dark ? "#0b0f2e" : "#f6f7fb");
-+  } catch (e) {}
++  } catch {
++    // sans stockage, le thème suit simplement le système
++  }
 +})();
 diff --git a/src/App.jsx b/src/App.jsx
 index cd309a9..44c37ca 100644
@@ -1378,15 +1387,22 @@ index 03cdaf4..13c143e 100644
        "source": "/guides/:slug",
        "destination": "/guides/:slug.html"
 diff --git a/vite.config.js b/vite.config.js
-index d159701..1b94877 100644
+index d159701..6f7ca17 100644
 --- a/vite.config.js
 +++ b/vite.config.js
-@@ -3,7 +3,7 @@ import { join } from "node:path";
+@@ -3,7 +3,14 @@ import { join } from "node:path";
  import { defineConfig } from "vitest/config";
  import react from "@vitejs/plugin-react";
  
 -const PUBLIC_FILES = ["/", "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png"];
-+const PUBLIC_FILES = ["/", "/theme-init.js", "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png"];
++const PUBLIC_FILES = [
++  "/",
++  "/theme-init.js",
++  "/manifest.webmanifest",
++  "/icon.svg",
++  "/icon-192.png",
++  "/icon-512.png",
++];
  
  function precache() {
    let outDir = "dist";

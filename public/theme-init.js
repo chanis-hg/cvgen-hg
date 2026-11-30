@@ -7,5 +7,7 @@
     var dark = v === "dark" || (!v && matchMedia("(prefers-color-scheme: dark)").matches);
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", dark ? "#0b0f2e" : "#f6f7fb");
-  } catch (e) {}
+  } catch {
+    // sans stockage, le thème suit simplement le système
+  }
 })();
