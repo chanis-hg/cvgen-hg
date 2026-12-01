@@ -4,6 +4,9 @@ export default {
   "meta.title.models": "Modèles — Wura",
   "meta.title.editor": "Éditeur — Wura",
   "meta.title.privacy": "Confidentialité — Wura",
+  "meta.title.legal": "Mentions légales — Wura",
+  "meta.title.terms": "Conditions d'utilisation — Wura",
+  "meta.title.about": "À propos — Wura",
   "meta.description":
     "Wura : créez un CV clair en quelques minutes : dix modèles, mode Bénin ou International, PDF A4 avec texte réel. Gratuit, sans compte.",
   "editor.accent": "Couleur",
@@ -98,6 +101,10 @@ export default {
   "footer.guides": "Guides pour ton CV",
   "share.text": "Wura : crée ton CV en quelques minutes, gratuit, sans compte.",
   "footer.privacy": "Confidentialité",
+  "footer.legal": "Mentions légales",
+  "footer.terms": "Conditions d'utilisation",
+  "footer.about": "À propos",
+  "pages.more": "Autres pages",
   "footer.portfolio": "Voir mon portfolio",
   "footer.feedback": "Signaler un problème ou demander de l'aide",
 

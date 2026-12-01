@@ -208,7 +208,6 @@ export const SAMPLES = {
       { name: "Gun", level: 3 },
     ],
     interests: [{ name: "Cuisine" }, { name: "Voyages" }, { name: "Bénévolat" }],
-    qualities: [{ name: "Sens de l'écoute" }, { name: "Rigueur" }],
   },
 
   dev: {
@@ -718,8 +717,7 @@ export const SAMPLES = {
         startDate: "01/2024",
         endDate: "06/2025",
         current: false,
-        description:
-          "Site de l'association : agenda des événements et formulaire d'inscription.\nFormation de deux membres à la mise à jour du contenu.",
+        description: "Site de l'association : agenda des événements et formulaire d'inscription.",
       },
     ],
     projects: [
@@ -729,12 +727,6 @@ export const SAMPLES = {
         link: "github.com/exemple-ornellakpomasse/zemidjan",
         description:
           "Réservation de courses en moto-taxi avec prix estimé à l'avance. Projet de fin de licence.",
-      },
-      {
-        name: "Agenda campus",
-        stack: "React, Vite",
-        link: "github.com/exemple-ornellakpomasse/agenda-campus",
-        description: "Calendrier des cours et des événements, utilisable hors connexion.",
       },
     ],
     skills: [
@@ -864,7 +856,6 @@ export const SAMPLES_EN = {
     skills: [{ name: "Web writing" }, {}, {}, {}, { name: "Photography" }],
     languages: [{ name: "French" }, { name: "English" }, { name: "Goun" }],
     interests: [{ name: "Cooking" }, { name: "Travel" }, { name: "Volunteering" }],
-    qualities: [{ name: "Good listener" }, { name: "Rigour" }],
   }),
 
   dev: withText(SAMPLES.dev, {
@@ -1114,8 +1105,7 @@ export const SAMPLES_EN = {
       {
         position: "Volunteer developer",
         company: "Jeunes en Action association",
-        description:
-          "Association website: events calendar and sign-up form.\nTrained two members to update the content.",
+        description: "Association website: events calendar and sign-up form.",
       },
     ],
     projects: [
@@ -1123,7 +1113,6 @@ export const SAMPLES_EN = {
         description:
           "Moto-taxi ride booking with a price estimated in advance. Final-year bachelor's project.",
       },
-      { name: "Campus agenda", description: "Calendar of classes and campus events, usable offline." },
     ],
     skills: [{}, {}, {}, {}, {}, {}, { name: "REST API" }, {}],
     languages: [{ name: "French" }, { name: "Fon" }, { name: "English" }],

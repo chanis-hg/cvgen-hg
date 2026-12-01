@@ -11,9 +11,16 @@ const Editor = lazy(() => import("./editor/Editor"));
 const TemplatePicker = lazy(() => import("./components/TemplatePicker"));
 const Privacy = lazy(() => import("./components/Privacy"));
 
-const ROUTES = ["home", "models", "editor", "privacy"];
+const ROUTES = ["home", "models", "editor", "privacy", "legal", "terms", "about"];
+const TEXT_PAGES = ["privacy", "legal", "terms", "about"];
 
-const PATH_ROUTES = { "/privacy": "privacy", "/confidentialite": "privacy" };
+const PATH_ROUTES = {
+  "/privacy": "privacy",
+  "/confidentialite": "privacy",
+  "/mentions-legales": "legal",
+  "/conditions": "terms",
+  "/a-propos": "about",
+};
 
 function readRoute() {
   const path = window.location.pathname.replace(/\/+$/, "");
@@ -101,9 +108,10 @@ export default function App() {
         onToggleTheme={toggleTheme}
       />
     );
-  } else if (route === "privacy") {
+  } else if (TEXT_PAGES.includes(route)) {
     view = (
       <Privacy
+        page={route}
         navigate={navigate}
         onLang={(l) => patchSettings({ lang: l })}
         theme={theme}

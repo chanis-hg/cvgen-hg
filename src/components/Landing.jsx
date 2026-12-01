@@ -254,9 +254,11 @@ export default function Landing({ navigate, lang, onLang, hasSaved, theme, onTog
             {t("footer.share")}
           </Button>
           <a href="/guides/">{t("footer.guides")}</a>
-          <Button variant="ghost" size="small" onClick={() => navigate("privacy")}>
-            {t("footer.privacy")}
-          </Button>
+          {["about", "privacy", "legal", "terms"].map((name) => (
+            <Button key={name} variant="ghost" size="small" onClick={() => navigate(name)}>
+              {t(`footer.${name}`)}
+            </Button>
+          ))}
           <a href={HELP_URL} target="_blank" rel="noreferrer">
             {t("footer.feedback")}
           </a>

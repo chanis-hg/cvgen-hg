@@ -417,6 +417,9 @@ describe("routing", () => {
       ["#/models", "Modèles — Wura"],
       ["#/editor", "Éditeur — Wura"],
       ["#/privacy", "Confidentialité — Wura"],
+      ["#/legal", "Mentions légales — Wura"],
+      ["#/terms", "Conditions d'utilisation — Wura"],
+      ["#/about", "À propos — Wura"],
     ]) {
       window.location.hash = hash;
       const { unmount } = render(<App />);
@@ -493,6 +496,31 @@ describe("routing", () => {
     render(<App />);
     fireEvent.click(within(screen.getByRole("contentinfo")).getByRole("button", { name: "Confidentialité" }));
     expect(window.location.hash).toBe("#/privacy");
+  });
+
+  it("reaches the legal notice, the terms and the about page from the footer", () => {
+    for (const [label, hash] of [
+      ["Mentions légales", "#/legal"],
+      ["Conditions d'utilisation", "#/terms"],
+      ["À propos", "#/about"],
+    ]) {
+      window.location.hash = "";
+      const { unmount } = render(<App />);
+      fireEvent.click(within(screen.getByRole("contentinfo")).getByRole("button", { name: label }));
+      expect(window.location.hash).toBe(hash);
+      unmount();
+    }
+  });
+
+  it("links the text pages to each other", async () => {
+    window.location.hash = "#/terms";
+    render(<App />);
+    const nav = await screen.findByRole("navigation", { name: "Autres pages" });
+    expect(
+      within(nav)
+        .getAllByRole("button")
+        .map((b) => b.textContent),
+    ).toEqual(["Confidentialité", "Mentions légales", "À propos"]);
   });
 
   it("shows the privacy page with the same sections in French and English", async () => {

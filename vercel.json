@@ -55,6 +55,18 @@
   ],
   "rewrites": [
     {
+      "source": "/a-propos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/conditions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "/index.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/index.html"
     },

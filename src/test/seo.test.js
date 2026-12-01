@@ -45,4 +45,12 @@ describe("search engine basics", () => {
       expect(names).toContain(key);
     expect(read("index.html")).not.toMatch(/<script>/);
   });
+
+  it("keeps the text pages, the 404 page and the license in place", () => {
+    const config = JSON.parse(read("vercel.json"));
+    for (const source of ["/mentions-legales", "/conditions", "/a-propos"])
+      expect(config.rewrites).toContainEqual({ source, destination: "/index.html" });
+    expect(read("public/404.html")).toContain("noindex");
+    expect(read("LICENSE")).toContain("Tous droits réservés");
+  });
 });

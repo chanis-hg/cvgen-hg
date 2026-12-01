@@ -56,10 +56,10 @@ export function applyFormula(text, suggestion) {
 }
 
 const FR_LEVELS = {
-  l3: { who: "Actuellement en Licence 3", join: " " },
-  l2: { who: "Actuellement en Licence 2", join: " " },
-  l1: { who: "Actuellement en Licence 1", join: " " },
-  master: { who: "Actuellement en Master", join: " " },
+  l3: { who: "Actuellement en Licence 3", join: ", filière " },
+  l2: { who: "Actuellement en Licence 2", join: ", filière " },
+  l1: { who: "Actuellement en Licence 1", join: ", filière " },
+  master: { who: "Actuellement en Master", join: ", filière " },
   graduate: { who: "Récemment diplômé(e)", join: " en " },
   worker: { who: "Professionnel(le)", join: " en " },
 };
@@ -108,8 +108,8 @@ export function buildSummaries({ level, field, goal, domain, strength }, lang = 
   const goals = fr ? FR_GOALS : EN_GOALS;
   const lv = levels[level] || levels.l3;
   const wants = goals[goal] || goals.internship;
-  const f = clean(field);
   const adapt = fr ? lowerFirst : (text) => text;
+  const f = adapt(clean(field));
   const d = adapt(clean(domain));
   const s = adapt(clean(strength));
   const who = f ? `${lv.who}${lv.join}${f}` : lv.who;

@@ -61,6 +61,13 @@ describe("buildSummaries", () => {
     expect(v[0]).toContain("Mes atouts : facilité d'apprentissage.");
     expect(v[0]).not.toContain("..");
   });
+  it("names the field after the level so the sentence reads naturally", () => {
+    const v = buildSummaries({ ...input, field: "Génie logiciel" }, "fr");
+    expect(v[0]).toContain("Actuellement en Licence 3, filière génie logiciel, je recherche");
+    expect(buildSummaries({ ...input, field: "Génie logiciel" }, "en")[0]).toContain(
+      "student in Génie logiciel",
+    );
+  });
   it("keeps an acronym as typed", () => {
     expect(buildSummaries({ ...input, domain: "IA" }, "fr")[0]).toContain("en IA");
   });

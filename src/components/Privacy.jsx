@@ -1,14 +1,19 @@
 import { useI18n } from "../i18n";
 import { PRIVACY } from "../data/privacy";
+import { ABOUT, LEGAL, TERMS } from "../data/legal";
 import { CONTACT_EMAIL, PORTFOLIO_URL } from "../lib/config";
 import Icon from "./Icon";
 import ThemeToggle from "./ThemeToggle";
 import { LangToggle } from "./Landing";
 import styles from "./Privacy.module.css";
 
-export default function Privacy({ navigate, onLang, theme, onToggleTheme }) {
+const DOCS = { privacy: PRIVACY, legal: LEGAL, terms: TERMS, about: ABOUT };
+const OTHER_PAGES = ["privacy", "legal", "terms", "about"];
+
+export default function Privacy({ page = "privacy", navigate, onLang, theme, onToggleTheme }) {
   const { t, lang } = useI18n();
-  const text = PRIVACY[lang] || PRIVACY.fr;
+  const doc = DOCS[page] || PRIVACY;
+  const text = doc[lang] || doc.fr;
 
   return (
     <div className={styles.page}>
@@ -25,7 +30,7 @@ export default function Privacy({ navigate, onLang, theme, onToggleTheme }) {
       </header>
       <main className={styles.main}>
         <h1 className={styles.title}>{text.title}</h1>
-        <p className={styles.updated}>{text.updated}</p>
+        {text.updated && <p className={styles.updated}>{text.updated}</p>}
         <p className={styles.intro}>{text.intro}</p>
         {text.sections.map((section) => (
           <section key={section.title} className={styles.section}>
@@ -60,6 +65,13 @@ export default function Privacy({ navigate, onLang, theme, onToggleTheme }) {
             </>
           )}
         </p>
+        <nav className={styles.otherPages} aria-label={t("pages.more")}>
+          {OTHER_PAGES.filter((name) => name !== page).map((name) => (
+            <button key={name} type="button" className={styles.otherLink} onClick={() => navigate(name)}>
+              {t(`footer.${name}`)}
+            </button>
+          ))}
+        </nav>
       </main>
     </div>
   );

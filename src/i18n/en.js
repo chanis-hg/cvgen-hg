@@ -4,6 +4,9 @@ export default {
   "meta.title.models": "Templates — Wura",
   "meta.title.editor": "Editor — Wura",
   "meta.title.privacy": "Privacy — Wura",
+  "meta.title.legal": "Legal notice — Wura",
+  "meta.title.terms": "Terms of use — Wura",
+  "meta.title.about": "About — Wura",
   "meta.description":
     "Wura: build a clear resume in minutes: ten templates, Benin or International mode, A4 PDF with real text. Free, no account.",
   "editor.accent": "Colour",
@@ -95,6 +98,10 @@ export default {
   "footer.guides": "CV guides (in French)",
   "share.text": "Wura: build your resume in minutes, free, no account.",
   "footer.privacy": "Privacy",
+  "footer.legal": "Legal notice",
+  "footer.terms": "Terms of use",
+  "footer.about": "About",
+  "pages.more": "More pages",
   "footer.portfolio": "See my portfolio",
   "footer.feedback": "Report a problem or ask for help",
 

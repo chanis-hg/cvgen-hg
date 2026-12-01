@@ -92,6 +92,8 @@ blanc. Pas de vert : « fait » est discret, seul « à faire » ressort.
 
 ## Licences
 
-Code : voir le dépôt. Polices : SIL OFL 1.1 (textes dans `src/assets/fonts` et dans le paquet @fontsource).
+Code, textes et modèles : tous droits réservés (voir `LICENSE`). Polices : SIL OFL 1.1 (textes dans `src/assets/fonts` et dans le paquet @fontsource). Détail des licences : `docs/licences.md`.
+
+Changer de nom de domaine : `docs/domaine.md`. Pistes de revenus : `docs/monetisation.md`.
 
 Fait par [Gaïus Chanis HONTONWAKOU](https://gaiuschanis.vercel.app)
