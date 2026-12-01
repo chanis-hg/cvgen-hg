@@ -1,12 +1,30 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { compressPhoto, exceedsPixels, fitSize } from "../lib/image";
+import { compressPhoto, cropRect, defaultCenter, exceedsPixels, fitSize } from "../lib/image";
 
 describe("fitSize", () => {
   it("crops a landscape image to a centered square and shrinks it to 400", () => {
     expect(fitSize(2000, 1000)).toEqual({ side: 400, sx: 500, sy: 0, sourceSide: 1000 });
   });
   it("does not enlarge small images", () => {
-    expect(fitSize(200, 300)).toEqual({ side: 200, sx: 0, sy: 50, sourceSide: 200 });
+    expect(fitSize(200, 300)).toEqual({ side: 200, sx: 0, sy: 25, sourceSide: 200 });
+  });
+  it("keeps the top of a tall photo rather than its middle", () => {
+    expect(fitSize(1000, 2000).sy).toBe(250);
+  });
+});
+
+describe("cropRect", () => {
+  it("zooms into the chosen center and never leaves the image", () => {
+    expect(cropRect(1000, 1000, 2, 500, 500)).toEqual({ side: 500, sx: 250, sy: 250 });
+    expect(cropRect(1000, 1000, 2, 0, 1000)).toEqual({ side: 500, sx: 0, sy: 500 });
+  });
+  it("limits the zoom between 1 and 4", () => {
+    expect(cropRect(1000, 800, 10).side).toBe(200);
+    expect(cropRect(1000, 800, 0.2).side).toBe(800);
+  });
+  it("starts higher on portrait photos", () => {
+    expect(defaultCenter(1000, 2000)).toEqual({ cx: 500, cy: 750 });
+    expect(defaultCenter(2000, 1000)).toEqual({ cx: 1000, cy: 500 });
   });
 });
 

@@ -72,6 +72,7 @@ export default function Suggest({
   const [active, setActive] = useState(-1);
   const inputRef = useRef(null);
   const wrapRef = useRef(null);
+  const touchStart = useRef(null);
 
   const matches = useMemo(() => rank(options, value).slice(0, 50), [options, value]);
 
@@ -125,6 +126,13 @@ export default function Suggest({
     close();
     if (onCommit) onCommit(choice);
     else inputRef.current?.focus();
+  };
+
+  // Sur téléphone le clavier cache le bas de l'écran : une fois qu'il est
+  // monté, on remonte le champ pour que la liste reste visible.
+  const keepInView = () => {
+    if (!window.matchMedia?.("(pointer: coarse)").matches) return;
+    setTimeout(() => wrapRef.current?.scrollIntoView?.({ block: "start", behavior: "smooth" }), 350);
   };
 
   const onKeyDown = (e) => {
@@ -204,7 +212,10 @@ export default function Suggest({
           value={value}
           onChange={handleChange}
           onKeyDown={onKeyDown}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            setOpen(true);
+            keepInView();
+          }}
           onClick={() => setOpen(true)}
         />
         <ul
@@ -223,12 +234,26 @@ export default function Suggest({
                 role="option"
                 aria-selected={i === active}
                 className={`${styles.option} ${i === active ? styles.optionActive : ""}`}
-                // pointerdown plutôt que click : le champ perdrait le focus
-                // avant que le clic n'arrive, et la liste se refermerait sur
-                // le doigt de la personne.
+                // Souris : on choisit dès l'appui, sinon le champ perd le focus
+                // et la liste se referme. Doigt : on attend le relâchement et on
+                // ne choisit que si le doigt n'a pas bougé, sinon on empêche le
+                // défilement de la liste.
                 onPointerDown={(e) => {
-                  e.preventDefault();
-                  choose(item);
+                  if (e.pointerType === "mouse") {
+                    e.preventDefault();
+                    choose(item);
+                    return;
+                  }
+                  touchStart.current = { x: e.clientX, y: e.clientY };
+                }}
+                onPointerUp={(e) => {
+                  const start = touchStart.current;
+                  touchStart.current = null;
+                  if (e.pointerType === "mouse" || !start) return;
+                  if (Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8) choose(item);
+                }}
+                onPointerCancel={() => {
+                  touchStart.current = null;
                 }}
                 onMouseEnter={() => setActive(i)}
               >

@@ -5,6 +5,7 @@ import { Button, Row, TextField } from "../components/ui";
 import MonthYearField from "../components/MonthYearField";
 import Suggest from "../components/Suggest";
 import { suggestionsFor } from "../data/suggestions";
+import { addTag, tagSuggestions } from "../lib/tags";
 import { yearOptions } from "../lib/dates";
 import Icon from "../components/Icon";
 import FormulaHints from "./FormulaHints";
@@ -28,6 +29,8 @@ export default function ItemEditor({
   textLang,
   emptyTitle,
   emptyText,
+  addMore,
+  tagOptions = [],
 }) {
   const { t } = useI18n();
   const [draft, setDraft] = useState(empty);
@@ -71,6 +74,13 @@ export default function ItemEditor({
     setOpen(true);
   };
 
+  const addLike = (item) => {
+    setDraft({ ...empty, ...addMore.seed(item) });
+    setEditingId(null);
+    setMissing(false);
+    setOpen(true);
+  };
+
   const remove = (item) => {
     onChange(items.filter((i) => i.id !== item.id));
     if (editingId === item.id) reset();
@@ -84,9 +94,13 @@ export default function ItemEditor({
           <input
             type="checkbox"
             checked={Boolean(draft[f.key])}
+            disabled={Boolean(f.disabledWhen?.(draft, items, editingId))}
             onChange={(e) => setValue(f.key, e.target.checked)}
           />
           {t(f.label)}
+          {f.disabledWhen?.(draft, items, editingId) && f.disabledHint && (
+            <span className={styles.mutedSmall}> {t(f.disabledHint)}</span>
+          )}
         </label>
       );
     }
@@ -120,6 +134,37 @@ export default function ItemEditor({
           optional={!f.required && f.showOptional}
           optionalLabel={t("field.optional")}
         />
+      );
+    }
+    if (f.type === "tags") {
+      const proposals = tagSuggestions(draft[f.key] ?? "", tagOptions);
+      return (
+        <div key={f.key}>
+          <TextField
+            label={t(f.label)}
+            hint={t("tags.hint")}
+            placeholder={f.ph ? t(f.ph) : undefined}
+            value={draft[f.key] ?? ""}
+            onChange={(v) => setValue(f.key, v)}
+            optional={!f.required && f.showOptional}
+            optionalLabel={t("field.optional")}
+          />
+          {proposals.length > 0 && (
+            <ul className={styles.tagProposals} aria-label={t("tags.proposals")}>
+              {proposals.map((name) => (
+                <li key={name}>
+                  <button
+                    type="button"
+                    className={styles.tagButton}
+                    onClick={() => setValue(f.key, addTag(draft[f.key] ?? "", name))}
+                  >
+                    + {name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       );
     }
     // Un champ ne reçoit de liste que s'il la déclare lui-même. Se fier au
@@ -250,6 +295,11 @@ export default function ItemEditor({
                   <p className={styles.itemTitle}>{confirming ? t("list.removeAsk") : title}</p>
                   {!confirming && subtitle && <p className={styles.mutedSmall}>{subtitle}</p>}
                   {confirming && <p className={styles.mutedSmall}>{title}</p>}
+                  {!confirming && addMore?.label(item, t) && (
+                    <button type="button" className={styles.linkButton} onClick={() => addLike(item)}>
+                      {addMore.label(item, t)}
+                    </button>
+                  )}
                 </div>
                 {confirming ? (
                   <div className={styles.itemButtons}>

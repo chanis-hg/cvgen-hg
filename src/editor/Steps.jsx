@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useI18n } from "../i18n";
-import { LIMITS, exportJson, importJson } from "../data/model";
+import { LIMITS, MAX_FEATURED, exportJson, importJson } from "../data/model";
 import { validateIdentity } from "../lib/validate";
 import { Button, Row, TextField } from "../components/ui";
 import Icon from "../components/Icon";
@@ -93,6 +93,16 @@ export function IdentityStep({ data, setField, region, showErrors, textLang }) {
           {...field("location")}
         />
       </Row>
+      {data.phone.trim() && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={data.phoneWhatsapp}
+            onChange={(e) => setField("phoneWhatsapp", e.target.checked)}
+          />
+          {t("field.phoneWhatsapp")}
+        </label>
+      )}
       <TextField
         label={t("field.linkedin")}
         optional
@@ -262,6 +272,10 @@ export function EducationStep({ data, setField, textLang }) {
           title: i.name,
           subtitle: [i.issuer, i.year].filter(Boolean).join(" · "),
         })}
+        addMore={{
+          label: (i) => (i.issuer.trim() ? t("cert.addMore", { issuer: i.issuer.trim() }) : null),
+          seed: (i) => ({ issuer: i.issuer.trim() }),
+        }}
         addLabel={t("cert.add")}
         emptyTitle={t("cert.empty")}
         emptyText={t("cert.emptyText")}
@@ -286,11 +300,24 @@ export function ExperienceStep({ data, setField, textLang }) {
       rows: 4,
       suggest: true,
     },
+    { key: "stack", label: "exp.stack", ph: "proj.stack.ph", type: "tags", showOptional: true },
+  ];
+  const tagOptions = [
+    ...new Set([...data.skills.map((s) => s.name), ...(suggestionsFor("stack", textLang) ?? [])]),
   ];
   const projFields = [
     { key: "name", label: "proj.name", ph: "proj.name.ph", required: true },
-    { key: "stack", label: "proj.stack", ph: "proj.stack.ph", suggest: "stack" },
-    { key: "link", label: "proj.link", ph: null, showOptional: true },
+    { key: "stack", label: "proj.stack", ph: "proj.stack.ph", type: "tags", showOptional: true },
+    { key: "link", label: "proj.link", ph: null, showOptional: true, half: true },
+    { key: "context", label: "proj.context", ph: "proj.context.ph", showOptional: true, half: true },
+    {
+      key: "featured",
+      label: "proj.featured",
+      type: "checkbox",
+      disabledHint: "proj.featuredFull",
+      disabledWhen: (draft, items, editingId) =>
+        !draft.featured && items.filter((i) => i.featured && i.id !== editingId).length >= MAX_FEATURED,
+    },
     {
       key: "description",
       label: "proj.description",
@@ -315,7 +342,9 @@ export function ExperienceStep({ data, setField, textLang }) {
           endDate: "",
           current: false,
           description: "",
+          stack: "",
         }}
+        tagOptions={tagOptions}
         describe={(i) => ({
           title: i.position || i.company,
           subtitle: [i.position ? i.company : "", i.startDate, i.current ? "" : i.endDate]
@@ -332,8 +361,12 @@ export function ExperienceStep({ data, setField, textLang }) {
         items={data.projects}
         onChange={(v) => setField("projects", v)}
         fields={projFields}
-        empty={{ name: "", stack: "", link: "", description: "" }}
-        describe={(i) => ({ title: i.name, subtitle: i.stack })}
+        empty={{ name: "", stack: "", link: "", description: "", context: "", featured: false }}
+        tagOptions={tagOptions}
+        describe={(i, tr) => ({
+          title: i.name,
+          subtitle: [i.featured ? tr("proj.featuredBadge") : "", i.stack].filter(Boolean).join(" · "),
+        })}
         addLabel={t("proj.add")}
         emptyTitle={t("proj.empty")}
         emptyText={t("proj.emptyText")}
@@ -343,7 +376,7 @@ export function ExperienceStep({ data, setField, textLang }) {
   );
 }
 
-export function SkillsStep({ data, setField, textLang }) {
+export function SkillsStep({ data, setField, textLang, skillGroups = true, onSkillGroups }) {
   const { t } = useI18n();
   const langFields = [
     { key: "name", label: "lang.name", required: true, half: true, suggest: "languages" },
@@ -358,7 +391,13 @@ export function SkillsStep({ data, setField, textLang }) {
   return (
     <div className={styles.stack}>
       <h2 className={styles.subTitle}>{t("skills.title")}</h2>
-      <SkillsEditor skills={data.skills} onChange={(v) => setField("skills", v)} lang={textLang} />
+      <SkillsEditor
+        skills={data.skills}
+        onChange={(v) => setField("skills", v)}
+        lang={textLang}
+        grouped={skillGroups}
+        onGrouped={onSkillGroups}
+      />
       <h2 className={styles.subTitle}>{t("interests.title")}</h2>
       <SkillsEditor
         kind="interests"
@@ -392,7 +431,16 @@ export function SkillsStep({ data, setField, textLang }) {
   );
 }
 
-export function FinishStep({ data, settings, checks, onImport, onReset, onDownload, onGoToStep }) {
+export function FinishStep({
+  data,
+  settings,
+  checks,
+  onImport,
+  onReset,
+  onDownload,
+  onGoToStep,
+  onWuraMark,
+}) {
   const { t } = useI18n();
   const file = useRef(null);
   const [message, setMessage] = useState("");
@@ -487,6 +535,20 @@ export function FinishStep({ data, settings, checks, onImport, onReset, onDownlo
           </>
         )}
       </div>
+
+      {onWuraMark && (
+        <div>
+          <label className={styles.checkbox}>
+            <input
+              type="checkbox"
+              checked={settings.wuraMark}
+              onChange={(e) => onWuraMark(e.target.checked)}
+            />
+            {t("finish.wuraMark")}
+          </label>
+          <p className={styles.mutedSmall}>{t("finish.wuraMarkHint")}</p>
+        </div>
+      )}
 
       <div className={styles.actions}>
         <Button variant="accent" onClick={download}>

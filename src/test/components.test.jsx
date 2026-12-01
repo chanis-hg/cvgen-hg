@@ -166,7 +166,7 @@ describe("CVSheet", () => {
   it("renders real links and multi-line descriptions as bullets", () => {
     const { container } = sheet({});
     expect(container.querySelector('a[href="https://github.com/aicha"]')).not.toBeNull();
-    expect(container.querySelectorAll("li")).toHaveLength(2);
+    expect(container.querySelectorAll("ul[class*=bullets] li")).toHaveLength(2);
   });
 });
 
@@ -471,7 +471,7 @@ describe("routing", () => {
     await user.click(within(grid).getByRole("button", { name: /Premier stage/ }));
     const dialog = await screen.findByRole("dialog");
     // the sample is a real CV, not a drawing of one
-    expect(within(dialog).getByText(/Aïcha/)).toBeInTheDocument();
+    expect(within(dialog).getAllByText(/Aïcha/).length).toBeGreaterThan(0);
     expect(within(dialog).getByRole("button", { name: "Partir de cet exemple" })).toBeInTheDocument();
     expect(within(dialog).getByRole("button", { name: "Prendre le modèle vide" })).toBeInTheDocument();
   });

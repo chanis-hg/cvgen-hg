@@ -4,12 +4,14 @@ import { newId } from "../data/model";
 import { Button } from "../components/ui";
 import Suggest from "../components/Suggest";
 import { suggestionsFor } from "../data/suggestions";
+import { CATEGORY_IDS, categoryOf, hasRecognizedCategory } from "../data/skillCategories";
 import Icon from "../components/Icon";
 import styles from "./Editor.module.css";
 
-export default function SkillsEditor({ skills, onChange, lang, kind = "skills" }) {
+export default function SkillsEditor({ skills, onChange, lang, kind = "skills", grouped, onGrouped }) {
   const { t } = useI18n();
   const [value, setValue] = useState("");
+  const sortable = kind === "skills";
 
   // Ce qui est déjà sur le CV sort de la liste : proposer à nouveau une
   // compétence déjà ajoutée n'aide personne et allonge le défilement.
@@ -59,6 +61,12 @@ export default function SkillsEditor({ skills, onChange, lang, kind = "skills" }
           {t(`${kind}.add`)}
         </Button>
       </form>
+      {sortable && onGrouped && hasRecognizedCategory(skills) && (
+        <label className={styles.checkbox}>
+          <input type="checkbox" checked={grouped} onChange={(e) => onGrouped(e.target.checked)} />
+          {t("skills.grouped")}
+        </label>
+      )}
       {skills.length === 0 ? (
         <p className={styles.mutedSmall}>{t("list.empty")}</p>
       ) : (
@@ -66,6 +74,22 @@ export default function SkillsEditor({ skills, onChange, lang, kind = "skills" }
           {skills.map((s) => (
             <li key={s.id} className={styles.chip}>
               {s.name}
+              {sortable && (
+                <select
+                  className={styles.chipSelect}
+                  value={categoryOf(s)}
+                  aria-label={t("skills.categoryOf", { name: s.name })}
+                  onChange={(e) =>
+                    onChange(skills.map((x) => (x.id === s.id ? { ...x, category: e.target.value } : x)))
+                  }
+                >
+                  {CATEGORY_IDS.map((id) => (
+                    <option key={id} value={id}>
+                      {t(`skills.cat.${id}`)}
+                    </option>
+                  ))}
+                </select>
+              )}
               <button
                 type="button"
                 className={styles.chipRemove}

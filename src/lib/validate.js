@@ -38,6 +38,19 @@ export function telHref(v) {
   return cleaned ? `tel:${cleaned}` : null;
 }
 
+// wa.me veut le numéro en format international, sans « + » ni zéros de tête.
+// Sans indicatif saisi, on suppose le Bénin (229) quand le CV est en mode Bénin ;
+// ailleurs on ne devine pas et le numéro reste du texte simple.
+export function waHref(v, region) {
+  if (!isPhone(v)) return null;
+  const value = v.trim();
+  const digits = value.replace(/\D/g, "");
+  if (!digits) return null;
+  if (value.startsWith("+")) return `https://wa.me/${digits}`;
+  if (value.startsWith("00")) return `https://wa.me/${digits.slice(2)}`;
+  return region === "benin" ? `https://wa.me/229${digits}` : null;
+}
+
 export function validateIdentity(data) {
   const errors = {};
   if (!data.firstName.trim()) errors.firstName = "required";

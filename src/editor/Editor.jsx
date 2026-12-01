@@ -15,6 +15,8 @@ import { Button, Modal } from "../components/ui";
 import Checks from "./Checks";
 import InAppNotice from "./InAppNotice";
 import { EducationStep, ExperienceStep, FinishStep, IdentityStep, ProfileStep, SkillsStep } from "./Steps";
+import { footerCss } from "../lib/footer";
+import { CV_LABELS } from "../i18n/cv";
 import styles from "./Editor.module.css";
 
 const STEP_KEYS = ["about", "background", "skills", "finish"];
@@ -187,6 +189,7 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
   };
   const showEmptyError = downloadTried && !hasCvContent(data);
   const printRoot = document.getElementById("print-root");
+  const cvLabels = CV_LABELS[settings.cvLang] || CV_LABELS.fr;
 
   const stepContent = () => {
     switch (STEP_KEYS[step]) {
@@ -213,7 +216,15 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
           </div>
         );
       case "skills":
-        return <SkillsStep data={data} setField={setField} textLang={textLang} />;
+        return (
+          <SkillsStep
+            data={data}
+            setField={setField}
+            textLang={textLang}
+            skillGroups={settings.skillGroups}
+            onSkillGroups={(v) => patchSettings({ skillGroups: v })}
+          />
+        );
       default:
         return (
           <FinishStep
@@ -224,6 +235,7 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
             onReset={reset}
             onDownload={download}
             onGoToStep={goStep}
+            onWuraMark={(v) => patchSettings({ wuraMark: v })}
           />
         );
     }
@@ -539,7 +551,7 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
             <div className={styles.sheetWrap} data-preview>
               <FitPage zoom={zoom}>
                 <div
-                  key={`${settings.template}-${settings.region}-${settings.accent}-${settings.density}-${settings.layout}-${settings.titleStyle}-${settings.skillStyle}`}
+                  key={`${settings.template}-${settings.region}-${settings.accent}-${settings.density}-${settings.layout}-${settings.titleStyle}-${settings.skillStyle}-${settings.skillGroups}`}
                   className={styles.sheetSwap}
                 >
                   <CVSheet
@@ -552,6 +564,7 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
                     layout={settings.layout}
                     titleStyle={settings.titleStyle}
                     skillStyle={settings.skillStyle}
+                    skillGroups={settings.skillGroups}
                   />
                 </div>
               </FitPage>
@@ -585,17 +598,27 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
       </Modal>
       {printRoot &&
         createPortal(
-          <CVSheet
-            data={data}
-            templateId={settings.template}
-            region={settings.region}
-            cvLang={settings.cvLang}
-            accent={settings.accent}
-            density={settings.density}
-            layout={settings.layout}
-            titleStyle={settings.titleStyle}
-            skillStyle={settings.skillStyle}
-          />,
+          <>
+            <style>
+              {footerCss({
+                name: `${data.firstName.trim()} ${data.lastName.trim()}`.trim(),
+                mark: settings.wuraMark,
+                markText: cvLabels.madeWith,
+              })}
+            </style>
+            <CVSheet
+              data={data}
+              templateId={settings.template}
+              region={settings.region}
+              cvLang={settings.cvLang}
+              accent={settings.accent}
+              density={settings.density}
+              layout={settings.layout}
+              titleStyle={settings.titleStyle}
+              skillStyle={settings.skillStyle}
+              skillGroups={settings.skillGroups}
+            />
+          </>,
           printRoot,
         )}
     </div>

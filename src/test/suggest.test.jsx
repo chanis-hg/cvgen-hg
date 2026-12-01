@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { I18nProvider } from "../i18n";
@@ -38,6 +38,24 @@ const optionNames = () =>
     .map((n) => n.textContent);
 
 describe("Suggest", () => {
+  it("does not pick an option when a finger scrolls the list", async () => {
+    const { user, input } = setup();
+    await user.click(input);
+    const option = screen.getAllByRole("option")[1];
+    fireEvent.pointerDown(option, { pointerType: "touch", clientX: 50, clientY: 200 });
+    fireEvent.pointerUp(option, { pointerType: "touch", clientX: 50, clientY: 120 });
+    expect(input).toHaveValue("");
+  });
+
+  it("picks an option on a short tap", async () => {
+    const { user, input } = setup();
+    await user.click(input);
+    const option = screen.getAllByRole("option")[1];
+    fireEvent.pointerDown(option, { pointerType: "touch", clientX: 50, clientY: 200 });
+    fireEvent.pointerUp(option, { pointerType: "touch", clientX: 51, clientY: 201 });
+    expect(input).toHaveValue("React Native");
+  });
+
   it("opens the whole list on focus, so nothing has to be typed", async () => {
     const { user, input } = setup();
     expect(screen.queryByRole("listbox")).toBeNull();

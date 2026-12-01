@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_DATA } from "../data/model";
 import {
+  waHref,
   displayUrl,
   kindOf,
   missingImportant,
@@ -238,5 +239,17 @@ describe("nature of each check", () => {
     const bare = { ...EMPTY_DATA, experiences: [{ id: "x", description: "Accueil." }] };
     for (const c of missingImportant(runChecks(bare, { region: "benin" })))
       expect(kindOf(c.id), c.id).toBe("fix");
+  });
+});
+
+describe("waHref", () => {
+  it("builds an international wa.me link", () => {
+    expect(waHref("+229 01 97 00 00 00", "benin")).toBe("https://wa.me/2290197000000");
+    expect(waHref("00229 97 00 00 00", "international")).toBe("https://wa.me/22997000000");
+  });
+  it("assumes Benin only in Benin mode", () => {
+    expect(waHref("97 00 00 00", "benin")).toBe("https://wa.me/22997000000");
+    expect(waHref("97 00 00 00", "international")).toBeNull();
+    expect(waHref("abc", "benin")).toBeNull();
   });
 });

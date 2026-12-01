@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useI18n } from "../i18n";
-import { compressPhoto } from "../lib/image";
+import { compressPhoto, loadImage } from "../lib/image";
+import PhotoCropper from "./PhotoCropper";
 import { Button } from "../components/ui";
 import Icon from "../components/Icon";
 import styles from "./Editor.module.css";
@@ -16,6 +17,17 @@ export default function PhotoField({ photo, onChange }) {
   const { t } = useI18n();
   const input = useRef(null);
   const [error, setError] = useState("");
+  const [cropping, setCropping] = useState(null);
+  const original = useRef(null);
+
+  const startCrop = async () => {
+    try {
+      setCropping(await loadImage(original.current || photo));
+      setError("");
+    } catch {
+      setError(t(ERRORS.read));
+    }
+  };
 
   const pick = async (event) => {
     const file = event.target.files?.[0];
@@ -23,6 +35,8 @@ export default function PhotoField({ photo, onChange }) {
     if (!file) return;
     try {
       onChange(await compressPhoto(file));
+      if (original.current) URL.revokeObjectURL(original.current);
+      original.current = URL.createObjectURL(file);
       setError("");
     } catch (e) {
       setError(t(ERRORS[e.message] || ERRORS.read));
@@ -44,12 +58,34 @@ export default function PhotoField({ photo, onChange }) {
             {photo ? t("field.photo.change") : t("field.photo.add")}
           </Button>
           {photo && (
-            <Button variant="ghost" size="small" onClick={() => onChange(null)}>
+            <Button variant="secondary" size="small" onClick={startCrop}>
+              {t("field.photo.crop")}
+            </Button>
+          )}
+          {photo && (
+            <Button
+              variant="ghost"
+              size="small"
+              onClick={() => {
+                onChange(null);
+                setCropping(null);
+              }}
+            >
               {t("field.photo.remove")}
             </Button>
           )}
         </div>
       </div>
+      {cropping && (
+        <PhotoCropper
+          img={cropping}
+          onCancel={() => setCropping(null)}
+          onApply={(value) => {
+            onChange(value);
+            setCropping(null);
+          }}
+        />
+      )}
       <input ref={input} type="file" accept="image/*" hidden onChange={pick} data-testid="photo-input" />
       <p className={styles.mutedSmall}>{t("field.photo.hint")}</p>
       {error && (

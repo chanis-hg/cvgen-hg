@@ -214,3 +214,32 @@ describe("detectLang", () => {
     expect(detectLang([])).toBe("fr");
   });
 });
+
+describe("featured projects", () => {
+  it("keeps at most two featured projects", () => {
+    const projects = ["a", "b", "c"].map((id) => ({ id, name: id, featured: true }));
+    const data = normalizeData({ projects });
+    expect(data.projects.map((p) => p.featured)).toEqual([true, true, false]);
+  });
+  it("loads older saves without the new fields", () => {
+    const data = normalizeData({
+      projects: [{ id: "a", name: "Wura" }],
+      experiences: [{ id: "e", company: "X" }],
+    });
+    expect(data.projects[0]).toMatchObject({ featured: false, context: "" });
+    expect(data.experiences[0].stack).toBe("");
+  });
+});
+
+describe("skill categories and settings", () => {
+  it("drops an unknown category instead of failing", () => {
+    expect(normalizeData({ skills: [{ id: "a", name: "X", category: "zzz" }] }).skills[0].category).toBe("");
+    expect(normalizeData({ skills: [{ id: "a", name: "X", category: "design" }] }).skills[0].category).toBe(
+      "design",
+    );
+  });
+  it("turns grouping on by default and reads the saved choice", () => {
+    expect(normalizeSettings({}).skillGroups).toBe(true);
+    expect(normalizeSettings({ skillGroups: false }).skillGroups).toBe(false);
+  });
+});

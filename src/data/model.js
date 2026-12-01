@@ -1,6 +1,7 @@
 export const STORAGE_KEY = "cvgen:v2";
 import { TEMPLATE_IDS } from "./templates";
 import { LAYOUT_IDS } from "./layouts";
+import { CATEGORY_IDS } from "./skillCategories";
 import { MIN_YEAR, latestYear, normalizeDate } from "../lib/dates";
 
 let counter = 0;
@@ -12,6 +13,7 @@ export const EMPTY_DATA = {
   jobTitle: "",
   email: "",
   phone: "",
+  phoneWhatsapp: false,
   location: "",
   linkedin: "",
   github: "",
@@ -33,7 +35,9 @@ export const EMPTY_DATA = {
 };
 
 export function hasContent(data) {
-  return Object.values(data).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v)));
+  return Object.entries(data).some(
+    ([key, v]) => key !== "phoneWhatsapp" && (Array.isArray(v) ? v.length > 0 : Boolean(v)),
+  );
 }
 
 /**
@@ -86,6 +90,8 @@ export const DEFAULT_SETTINGS = {
   layout: "classique",
   titleStyle: "filet",
   skillStyle: "ligne",
+  skillGroups: true,
+  wuraMark: true,
   step: 0,
 };
 
@@ -119,6 +125,8 @@ export const LIMITS = {
   },
 };
 
+export const MAX_FEATURED = 2;
+
 const PHOTO_PATTERN = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
 
 const ITEM_SHAPES = {
@@ -140,9 +148,17 @@ const ITEM_SHAPES = {
     endDate: "date",
     current: "flag",
     description: "long",
+    stack: "text",
   },
-  projects: { name: "text", stack: "text", link: "text", description: "long" },
-  skills: { name: "text" },
+  projects: {
+    name: "text",
+    stack: "text",
+    link: "text",
+    description: "long",
+    context: "text",
+    featured: "flag",
+  },
+  skills: { name: "text", category: "skillCategory" },
   languages: { name: "text", level: "level" },
   interests: { name: "text" },
   qualities: { name: "text" },
@@ -178,6 +194,11 @@ function readField(kind, value, strict) {
     if (!valid && value !== undefined && strict) fail();
     return valid ? value : 2;
   }
+  if (kind === "skillCategory") {
+    if (value === undefined || value === "") return "";
+    if (CATEGORY_IDS.includes(value)) return value;
+    return strict ? fail() : "";
+  }
   if (kind === "date") return normalizeDate(readText(value, LIMITS.shortText, strict));
   if (kind === "year") {
     const text = readText(value, LIMITS.shortText, strict).trim();
@@ -209,6 +230,12 @@ function readList(key, value, strict) {
     }
     items.push(item);
   }
+  if (key === "projects") {
+    let featured = 0;
+    for (const item of items) {
+      if (item.featured && ++featured > MAX_FEATURED) item.featured = false;
+    }
+  }
   return items;
 }
 
@@ -218,6 +245,7 @@ function sanitizeData(raw, strict) {
   for (const key of Object.keys(EMPTY_DATA)) {
     if (LIST_KEYS.includes(key)) data[key] = readList(key, raw[key], strict);
     else if (key === "photo") data.photo = readPhoto(raw.photo, strict);
+    else if (key === "phoneWhatsapp") data.phoneWhatsapp = readField("flag", raw.phoneWhatsapp, strict);
     else data[key] = readText(raw[key], key === "summary" ? LIMITS.longText : LIMITS.shortText, strict);
   }
   return data;
@@ -239,6 +267,8 @@ export function normalizeSettings(raw) {
   if (LAYOUT_IDS.includes(raw.layout)) s.layout = raw.layout;
   if (TITLE_STYLES.includes(raw.titleStyle)) s.titleStyle = raw.titleStyle;
   if (SKILL_STYLES.includes(raw.skillStyle)) s.skillStyle = raw.skillStyle;
+  if (typeof raw.skillGroups === "boolean") s.skillGroups = raw.skillGroups;
+  if (typeof raw.wuraMark === "boolean") s.wuraMark = raw.wuraMark;
   if (Number.isInteger(raw.step) && raw.step >= 0 && raw.step <= 5) s.step = Math.min(raw.step, 3);
   return s;
 }

@@ -43,16 +43,49 @@
   color: var(--doc-accent);
 }
 .contact,
-.links,
 .civil {
   margin-top: 6px;
   font-size: calc(9.5pt * var(--doc-scale, 1));
   color: var(--doc-soft);
 }
-.links {
+.contactRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 3px 18px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(9.5pt * var(--doc-scale, 1));
+  color: var(--doc-soft);
+}
+.contactRow li {
+  overflow-wrap: anywhere;
+}
+.contactStack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: calc(9pt * var(--doc-scale, 1));
+  overflow-wrap: anywhere;
+}
+.contactStack li {
+  margin-bottom: 2px;
+  line-height: 1.25;
+}
+.contactStack .contactLabel {
+  display: block;
+  line-height: 1.1;
+}
+.contactPlace {
+  margin: 0 0 4px;
+  font-size: calc(9.5pt * var(--doc-scale, 1));
+}
+.contactLabel {
+  font-size: calc(7pt * var(--doc-scale, 1));
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--doc-accent);
 }
 /* One colour for every clickable thing on the sheet: links, email, phone. */
 .link {
@@ -63,15 +96,15 @@
   margin-top: 4px;
 }
 .photo {
-  width: 30mm;
-  height: 30mm;
+  width: 34mm;
+  height: 34mm;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
 }
 .photoLarge {
-  width: 38mm;
-  height: 38mm;
+  width: 40mm;
+  height: 40mm;
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 14px;
@@ -267,16 +300,6 @@
   color: rgba(255, 255, 255, 0.86);
 }
 
-.contactList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: calc(9.5pt * var(--doc-scale, 1));
-  overflow-wrap: anywhere;
-}
-.contactList li {
-  margin-bottom: 4px;
-}
 .headerTwo {
   padding-bottom: 10px;
   border-bottom: 1.5px solid var(--doc-ink);
@@ -305,9 +328,15 @@
   color: #fff;
 }
 .head_band .contact,
-.head_band .links,
 .head_band .civil {
   color: rgba(255, 255, 255, 0.88);
+}
+.head_band .contactRow,
+.head_band .contactLabel,
+.head_bandPhoto .contactRow,
+.head_bandPhoto .contactLabel,
+.tone_dark .aside .contactLabel {
+  color: rgba(255, 255, 255, 0.82);
 }
 .head_band .link {
   color: #fff;
@@ -324,7 +353,7 @@
   align-items: center;
   text-align: center;
 }
-.head_center .links,
+.head_center .contactRow,
 .head_center .contact {
   justify-content: center;
   text-align: center;
@@ -446,6 +475,49 @@
   color: #fff;
 }
 
+.skillGroups {
+  display: grid;
+  gap: 3px;
+}
+.skillRow {
+  display: grid;
+  grid-template-columns: 24mm 1fr;
+  gap: 0 4mm;
+  align-items: baseline;
+}
+.skillRow .text {
+  margin: 0;
+}
+.skillLabel {
+  margin: 0;
+  font-size: calc(9pt * var(--doc-scale, 1));
+  font-weight: 700;
+  color: var(--doc-accent);
+}
+.col_two .skillRow {
+  grid-template-columns: 1fr;
+}
+.tone_dark .aside .skillLabel {
+  color: #fff;
+}
+
+.techTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.techTag {
+  padding: 0.5px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--doc-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--doc-accent) 6%, #ffffff);
+  font-size: calc(8pt * var(--doc-scale, 1));
+  line-height: 1.4;
+}
+
 /* ------------------------------------------------------------------ *
  * Bandeau avec photo.
  * ------------------------------------------------------------------ */
@@ -466,7 +538,6 @@
   color: #fff;
 }
 .head_bandPhoto .contact,
-.head_bandPhoto .links,
 .head_bandPhoto .civil {
   color: rgb(255 255 255 / 88%);
 }
@@ -479,8 +550,8 @@
   padding: 2mm 16mm 14mm;
 }
 .photoBand {
-  width: 32mm;
-  height: 32mm;
+  width: 38mm;
+  height: 38mm;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -551,8 +622,8 @@
   border-radius: 0 9mm 9mm 0;
 }
 .round .photoLarge {
-  width: 40mm;
-  height: 40mm;
+  width: 43mm;
+  height: 43mm;
   border: 2.5px solid rgb(255 255 255 / 85%);
 }
 
@@ -608,8 +679,8 @@
   background: color-mix(in srgb, var(--doc-accent) 14%, #ffffff);
 }
 .head_tint .photo {
-  width: 32mm;
-  height: 38mm;
+  width: 38mm;
+  height: 46mm;
   border-radius: 999px 999px 7mm 7mm;
   border: 2.5px solid var(--doc-accent);
 }

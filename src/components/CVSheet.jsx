@@ -1,7 +1,11 @@
+import { Fragment } from "react";
 import { CV_LABELS } from "../i18n/cv";
 import { getTemplate } from "../data/templates";
 import { getLayout, splitSections } from "../data/layouts";
-import { displayUrl, mailHref, telHref, toHref } from "../lib/validate";
+import { groupByIssuer } from "../lib/group";
+import { groupSkills, hasRecognizedCategory } from "../data/skillCategories";
+import { splitTags } from "../lib/tags";
+import { displayUrl, mailHref, telHref, toHref, waHref } from "../lib/validate";
 import { ACCENTS, DENSITIES } from "../data/model";
 import styles from "./CVSheet.module.css";
 
@@ -77,15 +81,84 @@ function ExternalLink({ value, className, interactive = true }) {
   );
 }
 
-// Everything clickable carries the same blue, so the reader can tell at a
-// glance what responds to a tap. Plain text, like the city, stays in the ink
-// colour.
-function ContactBit({ item, interactive = true }) {
-  if (!item.href || !interactive) return item.text;
+function CertName({ item }) {
+  if (!item.link) return item.name;
   return (
-    <a href={item.href} className={styles.link}>
-      {item.text}
+    <a href={toHref(item.link)} className={styles.link} target="_blank" rel="noreferrer">
+      {item.name}
     </a>
+  );
+}
+
+// Chaque coordonnée porte son libellé, comme sur un CV soigné : le lecteur sait
+// à quoi sert chaque ligne sans deviner. Le libellé est écrit en casse normale
+// dans le texte et passé en capitales par le style, pour que l'extraction
+// donne « E-mail » et non « E-MAIL ».
+function contactRows(data, labels, region) {
+  const name = `${data.firstName.trim()} ${data.lastName.trim()}`.trim();
+  const phone = data.phone.trim();
+  const rows = [
+    { key: "email", label: labels.labelEmail, text: data.email.trim(), href: mailHref(data.email) },
+    {
+      key: "phone",
+      label: data.phoneWhatsapp ? `${labels.labelPhone} / ${labels.labelWhatsapp}` : labels.labelPhone,
+      text: phone,
+      href: (data.phoneWhatsapp && waHref(data.phone, region)) || telHref(data.phone),
+    },
+    {
+      key: "website",
+      label: labels.labelPortfolio,
+      text: displayUrl(data.website),
+      href: data.website.trim() ? toHref(data.website) : null,
+    },
+    {
+      key: "github",
+      label: labels.labelGithub,
+      text: displayUrl(data.github),
+      href: data.github.trim() ? toHref(data.github) : null,
+    },
+    {
+      key: "linkedin",
+      label: labels.labelLinkedin,
+      text: name || displayUrl(data.linkedin),
+      href: data.linkedin.trim() ? toHref(data.linkedin) : null,
+    },
+  ];
+  return rows.filter((row) => (row.key === "linkedin" ? data.linkedin.trim() : row.text));
+}
+
+function ContactBlock({ data, labels, region, interactive = true, stacked = false }) {
+  const rows = contactRows(data, labels, region);
+  if (!rows.length) return null;
+  return (
+    <ul className={stacked ? styles.contactStack : styles.contactRow}>
+      {rows.map((row) => (
+        <li key={row.key}>
+          <span className={styles.contactLabel}>{row.label}</span>{" "}
+          {row.href && interactive ? (
+            <a href={row.href} className={styles.link} target="_blank" rel="noreferrer">
+              {row.text}
+            </a>
+          ) : (
+            row.text
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function TechTags({ text }) {
+  const tags = splitTags(text);
+  if (!tags.length) return null;
+  return (
+    <ul className={styles.techTags}>
+      {tags.map((tag) => (
+        <li key={tag} className={styles.techTag}>
+          {tag}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -113,7 +186,24 @@ function NameList({ items, skillStyle }) {
   return <p className={styles.text}>{items.map((it) => it.name).join(" · ")}</p>;
 }
 
-function renderSection(name, { data, labels, template, skillStyle, titleStyle, interactive }) {
+function SkillGroups({ skills, labels, skillStyle }) {
+  return (
+    <div className={styles.skillGroups}>
+      {groupSkills(skills).map((group) => (
+        <div key={group.id} className={styles.skillRow}>
+          <h3 className={styles.skillLabel}>{labels.categories[group.id]}</h3>
+          {skillStyle === "pastilles" ? (
+            <NameList items={group.items} skillStyle="pastilles" />
+          ) : (
+            <p className={styles.text}>{group.items.map((it) => it.name).join(" · ")}</p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function renderSection(name, { data, labels, template, skillStyle, skillGroups, titleStyle, interactive }) {
   const icon = titleStyle === "icone" ? name : null;
   switch (name) {
     case "summary":
@@ -133,7 +223,11 @@ function renderSection(name, { data, labels, template, skillStyle, titleStyle, i
             : labels.skills;
       return (
         <Section key={name} icon={icon} title={title}>
-          <NameList items={data.skills} skillStyle={skillStyle} />
+          {skillGroups && hasRecognizedCategory(data.skills) ? (
+            <SkillGroups skills={data.skills} labels={labels} skillStyle={skillStyle} />
+          ) : (
+            <NameList items={data.skills} skillStyle={skillStyle} />
+          )}
         </Section>
       );
     }
@@ -157,6 +251,7 @@ function renderSection(name, { data, labels, template, skillStyle, titleStyle, i
               </div>
               {item.position && item.company && <p className={styles.org}>{item.company}</p>}
               {item.description && <Lines text={item.description} />}
+              <TechTags text={item.stack} />
             </article>
           ))}
         </Section>
@@ -181,49 +276,75 @@ function renderSection(name, { data, labels, template, skillStyle, titleStyle, i
       if (!data.certifications.length) return null;
       return (
         <Section key={name} icon={icon} title={labels.certifications}>
-          {data.certifications.map((item) => (
-            // The year stays inline instead of flush right. On a one-line
-            // entry a right-aligned run is lifted out of the reading order,
-            // and every year lands in a clump at the end of the extracted
-            // text, attached to nothing a tracking system can use.
-            <article key={item.id} className={styles.certEntry}>
-              <h3 className={styles.entryTitle}>
-                {item.link ? (
-                  <a href={toHref(item.link)} className={styles.link} target="_blank" rel="noreferrer">
-                    {item.name}
-                  </a>
-                ) : (
-                  item.name
-                )}
-                {item.issuer && <span className={styles.certMeta}> · {item.issuer}</span>}
-                {item.year && <span className={styles.certMeta}> · {item.year}</span>}
-              </h3>
-            </article>
-          ))}
+          {groupByIssuer(data.certifications).map((group) =>
+            group.items.length > 1 ? (
+              <article key={group.issuer.toLocaleLowerCase()} className={styles.certEntry}>
+                <h3 className={styles.entryTitle}>{group.issuer}</h3>
+                <ul className={styles.bullets}>
+                  {group.items.map((item) => (
+                    <li key={item.id}>
+                      <CertName item={item} />
+                      {item.year && <span className={styles.certMeta}> · {item.year}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ) : (
+              // The year stays inline instead of flush right. On a one-line
+              // entry a right-aligned run is lifted out of the reading order,
+              // and every year lands in a clump at the end of the extracted
+              // text, attached to nothing a tracking system can use.
+              <article key={group.items[0].id} className={styles.certEntry}>
+                <h3 className={styles.entryTitle}>
+                  <CertName item={group.items[0]} />
+                  {group.issuer && <span className={styles.certMeta}> · {group.issuer}</span>}
+                  {group.items[0].year && <span className={styles.certMeta}> · {group.items[0].year}</span>}
+                </h3>
+              </article>
+            ),
+          )}
         </Section>
       );
-    case "projects":
+    case "projects": {
       if (!data.projects.length) return null;
+      const featured = data.projects.filter((p) => p.featured);
+      const others = data.projects.filter((p) => !p.featured);
+      const entries = (list, short) =>
+        list.map((item) => (
+          <article key={item.id} className={`${styles.entry} ${styles.entryPlain}`}>
+            <div className={styles.entryHead}>
+              <h3 className={styles.entryTitle}>{item.name}</h3>
+              {item.context && <span className={styles.dates}>{item.context}</span>}
+            </div>
+            {item.link && (
+              <p className={styles.org}>
+                <ExternalLink value={item.link} interactive={interactive} className={styles.link} />
+              </p>
+            )}
+            {item.description && <Lines text={short ? item.description.split("\n")[0] : item.description} />}
+            <TechTags text={item.stack} />
+          </article>
+        ));
+      if (!featured.length) {
+        return (
+          <Section key={name} icon={icon} title={labels.projects}>
+            {entries(data.projects, false)}
+          </Section>
+        );
+      }
       return (
-        <Section key={name} icon={icon} title={labels.projects}>
-          {data.projects.map((item) => (
-            <article key={item.id} className={`${styles.entry} ${styles.entryPlain}`}>
-              <div className={styles.entryHead}>
-                <h3 className={styles.entryTitle}>{item.name}</h3>
-                {item.link && (
-                  <ExternalLink
-                    value={item.link}
-                    interactive={interactive}
-                    className={`${styles.dates} ${styles.link}`}
-                  />
-                )}
-              </div>
-              {item.stack && <p className={styles.org}>{item.stack}</p>}
-              {item.description && <Lines text={item.description} />}
-            </article>
-          ))}
-        </Section>
+        <Fragment key={name}>
+          <Section icon={icon} title={featured.length > 1 ? labels.projectsFeatured : labels.projectFeatured}>
+            {entries(featured, false)}
+          </Section>
+          {others.length > 0 && (
+            <Section icon={icon} title={labels.projectsOther}>
+              {entries(others, true)}
+            </Section>
+          )}
+        </Fragment>
       );
+    }
     case "languages":
       if (!data.languages.length) return null;
       return (
@@ -263,6 +384,7 @@ export default function CVSheet({
   layout: layoutId = "classique",
   titleStyle = "filet",
   skillStyle = "ligne",
+  skillGroups = false,
   interactive = true,
   id,
 }) {
@@ -278,27 +400,14 @@ export default function CVSheet({
   const labels = CV_LABELS[cvLang] || CV_LABELS.fr;
   const showBenin = region === "benin";
   const name = `${data.firstName.trim()} ${data.lastName.trim()}`.trim();
-  const contact = [
-    { text: data.location.trim(), href: null },
-    { text: data.phone.trim(), href: telHref(data.phone) },
-    { text: data.email.trim(), href: mailHref(data.email) },
-  ].filter((c) => c.text);
-  const links = ["linkedin", "github", "website"].filter((k) => data[k].trim());
+  const location = data.location.trim();
   const civil = showBenin ? civilLine(data, labels) : "";
-  const ctx = { data, labels, template, skillStyle, titleStyle, interactive };
+  const ctx = { data, labels, template, skillStyle, skillGroups, titleStyle, interactive };
 
   // A template owns the order of its sections; a layout only decides where
   // that order is poured. Both single- and two-column layouts read from the
   // same list, so every template works under every layout.
   const { aside: asideSections, main: mainSections } = splitSections(template.sections, layout);
-
-  const linkRow = links.length > 0 && (
-    <p className={styles.links}>
-      {links.map((k) => (
-        <ExternalLink key={k} value={data[k]} interactive={interactive} className={styles.link} />
-      ))}
-    </p>
-  );
 
   const identity = (
     <>
@@ -311,16 +420,8 @@ export default function CVSheet({
     </>
   );
 
-  const contactRow = contact.length > 0 && (
-    <p className={styles.contact}>
-      {contact.map((c, i) => (
-        <span key={c.text}>
-          {i > 0 && " · "}
-          <ContactBit item={c} interactive={interactive} />
-        </span>
-      ))}
-    </p>
-  );
+  const locationLine = location && <p className={styles.contact}>{location}</p>;
+  const contactBlock = <ContactBlock data={data} labels={labels} region={region} interactive={interactive} />;
 
   const sheetClass = [
     styles.sheet,
@@ -353,10 +454,7 @@ export default function CVSheet({
     return (
       <div {...sheetProps}>
         <div className={styles.mainCol}>
-          <header className={styles.headerTwo}>
-            {identity}
-            {layout.tone === "dark" ? null : contactRow}
-          </header>
+          <header className={styles.headerTwo}>{identity}</header>
           {mainSections.map((s) => renderSection(s, ctx))}
           {showBenin && <p className={styles.references}>{labels.references}</p>}
         </div>
@@ -380,18 +478,8 @@ export default function CVSheet({
               )}
               {labels.contact}
             </h2>
-            <ul className={styles.contactList}>
-              {contact.map((c) => (
-                <li key={c.text}>
-                  <ContactBit item={c} interactive={interactive} />
-                </li>
-              ))}
-              {links.map((k) => (
-                <li key={k}>
-                  <ExternalLink value={data[k]} interactive={interactive} className={styles.link} />
-                </li>
-              ))}
-            </ul>
+            {location && <p className={styles.contactPlace}>{location}</p>}
+            <ContactBlock data={data} labels={labels} region={region} interactive={interactive} stacked />
             {civil && <p className={styles.civil}>{civil}</p>}
           </section>
           {asideSections.map((s) => renderSection(s, ctx))}
@@ -409,9 +497,8 @@ export default function CVSheet({
         )}
         <div className={styles.headerText}>
           {identity}
-          {template.showLinksFirst && linkRow}
-          {contactRow}
-          {!template.showLinksFirst && linkRow}
+          {locationLine}
+          {contactBlock}
           {civil && <p className={styles.civil}>{civil}</p>}
         </div>
         {layout.header !== "bandPhoto" && showBenin && data.photo && (
