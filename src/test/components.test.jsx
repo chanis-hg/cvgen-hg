@@ -192,6 +192,19 @@ describe("Editor", () => {
     expect(await screen.findByRole("heading", { name: "Formation et expériences", level: 1 })).toBeTruthy();
   });
 
+  it("offers to share Wura only after the PDF was requested", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, "print").mockImplementation(() => {});
+    localStorage.setItem("cvgen:v2", JSON.stringify({ data: sample, settings: { step: 3 } }));
+    openEditor();
+    await screen.findByRole("heading", { name: /Vérification/ });
+    expect(screen.queryByText("Ce CV vous a servi ?")).toBeNull();
+    const buttons = screen.getAllByRole("button", { name: /Télécharger le PDF/ });
+    await user.click(buttons.find((b) => !b.closest("header")));
+    expect(await screen.findByText("Ce CV vous a servi ?")).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Partager Wura" }).length).toBeGreaterThan(0);
+  });
+
   it("updates the preview as the user types", async () => {
     const user = userEvent.setup();
     const { container } = openEditor();

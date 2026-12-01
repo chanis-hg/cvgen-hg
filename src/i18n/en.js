@@ -369,6 +369,9 @@ export default {
   "editor.langNotice.fr":
     "Titles and labels switch to French, but the text you wrote does not. Rewrite it in French in the form.",
   "editor.langNotice.close": "Close this message",
+  "finish.shareTitle": "Did this resume help?",
+  "finish.shareText":
+    "Does a classmate or friend need an internship? Send them Wura, it is free and needs no account.",
   "editor.help": "A problem, a question? Write to us",
   "lang.title": "Languages",
   "lang.name": "Language",

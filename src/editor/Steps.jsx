@@ -14,6 +14,7 @@ import SummaryAssistant from "./SummaryAssistant";
 import FormulaHints from "./FormulaHints";
 import GrammarCheck from "./GrammarCheck";
 import { HELP_URL } from "../lib/config";
+import { shareWura } from "../lib/share";
 import styles from "./Editor.module.css";
 
 const ERROR_KEYS = { required: "field.required", invalid: null };
@@ -496,6 +497,17 @@ export function FinishStep({ data, settings, checks, onImport, onReset, onDownlo
       <p className={styles.mutedSmall} aria-live="polite">
         {printed ? t("editor.downloadDone") : t("editor.downloadHint")}
       </p>
+      {printed && (
+        <div className={styles.card}>
+          <h2 className={styles.subTitle}>{t("finish.shareTitle")}</h2>
+          <p className={styles.mutedSmall}>{t("finish.shareText")}</p>
+          <div className={styles.actions}>
+            <Button variant="secondary" size="small" onClick={() => shareWura(t, "finish")}>
+              {t("footer.share")}
+            </Button>
+          </div>
+        </div>
+      )}
 
       <div className={styles.card}>
         <h2 className={styles.subTitle}>{t("finish.data")}</h2>

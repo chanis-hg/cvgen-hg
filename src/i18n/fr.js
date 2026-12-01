@@ -389,6 +389,9 @@ export default {
   "editor.langNotice.fr":
     "Les titres et les libellés passent en français, mais pas le texte que vous avez écrit. Réécrivez-le en français dans le formulaire.",
   "editor.langNotice.close": "Fermer ce message",
+  "finish.shareTitle": "Ce CV vous a servi ?",
+  "finish.shareText":
+    "Un camarade ou un ami cherche un stage ? Envoyez-lui Wura, c'est gratuit et sans compte.",
   "editor.help": "Un problème, une question ? Écrivez-nous",
   "lang.title": "Langues",
   "lang.name": "Langue",

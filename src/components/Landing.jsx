@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import ThemeToggle from "./ThemeToggle";
 import { AUTHOR, HELP_URL, PORTFOLIO_URL } from "../lib/config";
-import { track } from "../lib/analytics";
+import { shareWura } from "../lib/share";
 import { Button, LinkButton } from "./ui";
 import Icon from "./Icon";
 import SheetPreview from "./SheetPreview";
@@ -56,20 +56,7 @@ function useLeftTheHero() {
 export default function Landing({ navigate, lang, onLang, hasSaved, theme, onToggleTheme }) {
   const { t } = useI18n();
   const cta = hasSaved ? t("nav.continue") : t("nav.create");
-  const share = async () => {
-    track("share_click");
-    const url = window.location.origin + "/";
-    const text = t("share.text");
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: t("app.name"), text, url });
-        return;
-      }
-    } catch {
-      return;
-    }
-    window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, "_blank", "noopener");
-  };
+  const share = () => shareWura(t, "footer");
   const start = () => navigate(hasSaved ? "editor" : "models");
   const [sentinel, stuck] = useLeftTheHero();
 
