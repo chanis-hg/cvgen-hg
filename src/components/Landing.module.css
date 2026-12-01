@@ -602,6 +602,11 @@
 .footerBottom p {
   margin: 0;
 }
+.footerBottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 
 /* ---------- scroll-driven motion ----------
    `composes` needs a plain class selector, so these sit on their own rather

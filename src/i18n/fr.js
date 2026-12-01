@@ -383,7 +383,12 @@ export default {
   "qualities.hint": "Trois au plus. Si vous pouvez, appuyez-les par un fait dans vos expériences.",
   "qualities.remove": "Retirer {name}",
   "editor.sharedDevice":
-    "Votre CV est enregistré dans ce navigateur. Sur un appareil partagé (cybercafé, salle informatique), effacez-le à la fin, à l'étape Finaliser.",
+    "Votre CV est enregistré dans ce navigateur. Appareil partagé ? Effacez-le à l'étape Finaliser.",
+  "editor.langNotice.en":
+    "Les titres et les libellés passent en anglais, mais pas le texte que vous avez écrit. Réécrivez-le en anglais dans le formulaire.",
+  "editor.langNotice.fr":
+    "Les titres et les libellés passent en français, mais pas le texte que vous avez écrit. Réécrivez-le en français dans le formulaire.",
+  "editor.langNotice.close": "Fermer ce message",
   "editor.help": "Un problème, une question ? Écrivez-nous",
   "lang.title": "Langues",
   "lang.name": "Langue",

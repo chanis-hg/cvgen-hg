@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "../i18n";
 import { track } from "../lib/analytics";
+import { guessLang } from "../lib/guessLang";
 import { getTemplate } from "../data/templates";
 import { ACCENTS, ACCENT_IDS, DENSITY_IDS, SKILL_STYLES, TITLE_STYLES, pdfFileName } from "../data/model";
 import { hasCvContent, missingImportant, runChecks, stepForCheck, validateIdentity } from "../lib/validate";
@@ -83,10 +84,13 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
   const [pages, setPages] = useState(1);
   const [fill, setFill] = useState(0);
   const [downloadTried, setDownloadTried] = useState(false);
+  const [langNoticeClosed, setLangNoticeClosed] = useState(false);
   const step = settings.step;
   const isFinish = STEP_KEYS[step] === "finish";
   const template = getTemplate(settings.template);
   const textLang = settings.cvLang;
+  const contentLang = useMemo(() => guessLang(data), [data]);
+  const showLangNotice = !langNoticeClosed && contentLang !== null && contentLang !== settings.cvLang;
 
   const titleRef = useRef(null);
   const firstStep = useRef(true);
@@ -498,6 +502,20 @@ export default function Editor({ cv, navigate, theme, onToggleTheme }) {
                 </div>
               </div>
             </div>
+            {showLangNotice && (
+              <div className={styles.langNotice} role="status">
+                <Icon name="info" size={18} />
+                <span>{t(`editor.langNotice.${settings.cvLang}`)}</span>
+                <button
+                  type="button"
+                  className={styles.langNoticeClose}
+                  aria-label={t("editor.langNotice.close")}
+                  onClick={() => setLangNoticeClosed(true)}
+                >
+                  ×
+                </button>
+              </div>
+            )}
             <div className={styles.previewBar}>
               <div className={styles.fill}>
                 <span className={styles.fillLabel}>

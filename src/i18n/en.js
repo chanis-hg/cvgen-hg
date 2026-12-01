@@ -363,8 +363,12 @@ export default {
   "qualities.add": "Add",
   "qualities.hint": "Three at most. If you can, back each one with a fact from your experience.",
   "qualities.remove": "Remove {name}",
-  "editor.sharedDevice":
-    "Your resume is saved in this browser. On a shared device (internet cafe, computer room), delete it when you finish, in the Finish step.",
+  "editor.sharedDevice": "Your resume is saved in this browser. Shared device? Delete it in the Finish step.",
+  "editor.langNotice.en":
+    "Titles and labels switch to English, but the text you wrote does not. Rewrite it in English in the form.",
+  "editor.langNotice.fr":
+    "Titles and labels switch to French, but the text you wrote does not. Rewrite it in French in the form.",
+  "editor.langNotice.close": "Close this message",
   "editor.help": "A problem, a question? Write to us",
   "lang.title": "Languages",
   "lang.name": "Language",
