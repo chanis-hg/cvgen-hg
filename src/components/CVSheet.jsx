@@ -5,7 +5,7 @@ import { getLayout, splitSections } from "../data/layouts";
 import { groupByIssuer } from "../lib/group";
 import { groupSkills, hasRecognizedCategory } from "../data/skillCategories";
 import { splitTags } from "../lib/tags";
-import { displayUrl, mailHref, telHref, toHref, waHref } from "../lib/validate";
+import { displayUrl, mailHref, shortUrl, telHref, toHref, waHref } from "../lib/validate";
 import { ACCENTS, DENSITIES } from "../data/model";
 import styles from "./CVSheet.module.css";
 
@@ -73,10 +73,10 @@ function Section({ title, icon, children }) {
 }
 
 function ExternalLink({ value, className, interactive = true }) {
-  if (!interactive) return <span className={className}>{displayUrl(value)}</span>;
+  if (!interactive) return <span className={className}>{shortUrl(value)}</span>;
   return (
     <a href={toHref(value)} className={className} target="_blank" rel="noreferrer">
-      {displayUrl(value)}
+      {shortUrl(value)}
     </a>
   );
 }
@@ -280,14 +280,15 @@ function renderSection(name, { data, labels, template, skillStyle, skillGroups, 
             group.items.length > 1 ? (
               <article key={group.issuer.toLocaleLowerCase()} className={styles.certEntry}>
                 <h3 className={styles.entryTitle}>{group.issuer}</h3>
-                <ul className={styles.bullets}>
-                  {group.items.map((item) => (
-                    <li key={item.id}>
+                <p className={styles.text}>
+                  {group.items.map((item, i) => (
+                    <Fragment key={item.id}>
+                      {i > 0 && " · "}
                       <CertName item={item} />
-                      {item.year && <span className={styles.certMeta}> · {item.year}</span>}
-                    </li>
+                      {item.year && ` (${item.year})`}
+                    </Fragment>
                   ))}
-                </ul>
+                </p>
               </article>
             ) : (
               // The year stays inline instead of flush right. On a one-line

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_DATA } from "../data/model";
 import {
+  shortUrl,
   waHref,
   displayUrl,
   kindOf,
@@ -251,5 +252,16 @@ describe("waHref", () => {
     expect(waHref("97 00 00 00", "benin")).toBe("https://wa.me/22997000000");
     expect(waHref("97 00 00 00", "international")).toBeNull();
     expect(waHref("abc", "benin")).toBeNull();
+  });
+});
+
+describe("shortUrl", () => {
+  it("leaves a normal address alone and cuts a very long one", () => {
+    expect(shortUrl("https://wura-cv.vercel.app/")).toBe("wura-cv.vercel.app");
+    const long = shortUrl(
+      "https://www.figma.com/proto/OiXQKhofngRnMe3F98zqaa/FarmFresh-Benin?node-id=53-124",
+    );
+    expect(long.length).toBe(44);
+    expect(long.endsWith("…")).toBe(true);
   });
 });

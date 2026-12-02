@@ -30,10 +30,11 @@ describe("certifications on the sheet", () => {
         { id: "3", name: "Excel", issuer: "Udemy", year: "2024", link: "" },
       ],
     };
-    render(<CVSheet data={data} templateId="chrono" region="international" cvLang="fr" />);
+    const { container } = render(
+      <CVSheet data={data} templateId="chrono" region="international" cvLang="fr" />,
+    );
     expect(screen.getAllByText("Sololearn")).toHaveLength(1);
-    expect(screen.getByText("Python")).toBeInTheDocument();
-    expect(screen.getByText("HTML")).toBeInTheDocument();
+    expect(container.textContent).toContain("Python (2025) · HTML");
     expect(screen.getByText(/Excel/).closest("h3")).toHaveTextContent("Excel · Udemy · 2024");
   });
 });

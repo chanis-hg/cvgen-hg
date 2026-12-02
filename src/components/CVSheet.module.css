@@ -660,6 +660,7 @@
 .dateCol .entry:not(.entryPlain) .entryTitle,
 .dateCol .entry:not(.entryPlain) .org,
 .dateCol .entry:not(.entryPlain) .text,
+.dateCol .entry:not(.entryPlain) .techTags,
 .dateCol .entry:not(.entryPlain) .bullets {
   grid-column: 2;
 }

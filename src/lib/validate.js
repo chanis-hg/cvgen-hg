@@ -24,6 +24,13 @@ export function displayUrl(v) {
     .replace(/\/$/, "");
 }
 
+// Un lien très long (prototype Figma, par exemple) casserait la mise en page :
+// on en montre le début, le lien lui-même reste complet.
+export function shortUrl(v, max = 44) {
+  const text = displayUrl(v).replace(/^www\./i, "");
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
 // A recruiter reading the PDF on screen should be able to tap the address or
 // the number. Both return null on anything that doesn't look like one, so a
 // half-typed field is printed as plain text rather than as a broken link.
